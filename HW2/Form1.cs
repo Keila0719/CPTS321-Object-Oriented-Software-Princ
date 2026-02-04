@@ -11,9 +11,9 @@ namespace HW2
 		{
 			
 		}
-		private void DistinctNumbersHashSet(int[] randomNumbers)
+		public int DistinctNumbersHashSet(int[] randomNumbers)
 		{
-
+			return 0;
 		}
 
 	}
