@@ -11,5 +11,10 @@ namespace HW2
 		{
 			
 		}
+		private void DistinctNumbersHashSet(int[] randomNumbers)
+		{
+
+		}
+
 	}
 }
