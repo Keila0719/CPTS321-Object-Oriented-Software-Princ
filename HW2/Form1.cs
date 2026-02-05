@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace HW2
 {
 	public partial class Form1 : Form
@@ -9,10 +11,40 @@ namespace HW2
 		}
 		private void RunDistinctIntegers() // this is your method
 		{
-			
+			StringBuilder stringBuilder = new StringBuilder();
+			DistinctNumbers distinctNumbers = new DistinctNumbers();
+			// Get a list with random integer numbers
+			List<int> randomNumbers = distinctNumbers.GetRandomNumbersList();
+
+			// By using that list, find the amount of Distinct number by using HashSet
+			int hashSetDistinctNumber = distinctNumbers.FindDistinctNumberHashSet(randomNumbers);
+			// Print the result 
+			stringBuilder.AppendLine("1. HashSet method: " + hashSetDistinctNumber + " unique number");
+			stringBuilder.AppendLine("HashSet method would have a time complexity of O(n). This is" +
+									 " because when adding a value to a HashSet, each value is added" +
+									 " in O(1) time complexity. Each value of number would have a bucket" +
+									 " where it will be inserted to. When trying to add a value to the" +
+									 " HashSet, it will be able to immediately go to that bucket and insert" +
+									 " that value. Additionally, when trying to add a value that already" +
+									 " exists in the HashSet, it will find the position in O(1) time" +
+									 " complexity and since that space is already occupied, there will be a " +
+									 " collision. After the collision, it will just go to the next value and" +
+									 " try to insert that. This is why each .Add() is a O(1) time complexity and by" +
+									 " repeating that for n numbers, in total, it will have a time complexity" +
+									 " of O(n).");
+
+			// By using that list, find the amount of Distinct number by using nested for loop
+			int nestedForLoopDistinctNumber = distinctNumbers.FindDistinctNumberNestedForLoops(randomNumbers);
+			stringBuilder.AppendLine("2. O(1) storage method: " + nestedForLoopDistinctNumber + " unique number");
+
+			// By using that list, find the amount of Distinct number by sorting the list
+			int sortListDistinctNumber = distinctNumbers.FindDistinctNumberSortList(randomNumbers);
+			stringBuilder.AppendLine("3. SortList method: " + sortListDistinctNumber + " unique number");
+
+			textBox1.Text = stringBuilder.ToString();
 		}
 
-		
+
 
 	}
 }
