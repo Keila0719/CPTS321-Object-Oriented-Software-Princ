@@ -14,7 +14,17 @@ namespace HW2
 		 */
 		public List<int> GetRandomNumbersList()
 		{
-			
+			Random rand = new Random();
+			List<int> randomNumbers = new List<int>();
+			// loop for 10000 times and add 10000 random integers into the list
+			for (int i = 0; i < 10000; i++)
+			{
+				// Get a random number in the range of [0, 20000]
+				int randomInteger = rand.Next(0, 20000);
+				// Store that random integer into the list
+				randomNumbers.Add(randomInteger);
+			}
+			return randomNumbers;
 		}
 
 		/*
