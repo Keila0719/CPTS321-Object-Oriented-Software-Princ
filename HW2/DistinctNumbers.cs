@@ -8,7 +8,7 @@ namespace HW2
     {
 		/*
 		 * <summary> This method will accept a list int that contains random integer number and 
-		 * cound how many distinct numbers are in the list </summary>
+		 * count how many distinct numbers are in the list by using HashSet </summary>
 		 * <param name="randomNumbers"> List of random integer numbers </param>
 		 * <returns> Count the number of distinct numbers in the list </returns>
 		 */
@@ -29,5 +29,7 @@ namespace HW2
 			// Return the distinct number value
 			return distinctCount;
 		}
+
+		
 	}
 }
