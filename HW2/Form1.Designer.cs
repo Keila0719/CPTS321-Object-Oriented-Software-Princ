@@ -39,7 +39,7 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(800, 450);
             textBox1.TabIndex = 0;
-            textBox1.TextChanged += textBox1_TextChanged;
+           // textBox1.TextChanged += textBox1_TextChanged;
             // 
             // Form1
             // 
@@ -49,7 +49,7 @@
             Controls.Add(textBox1);
             Name = "Form1";
             Text = "Keila Holcombe - 011896868";
-            Load += Form1_Load;
+            //Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }
