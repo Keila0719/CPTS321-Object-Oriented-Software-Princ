@@ -30,6 +30,16 @@ namespace HW2
 			return distinctCount;
 		}
 
-		
+		/*
+		 * <summary> This method will accept a list int that contains random numbers and will
+		 * count how many distinct numbers are in the list by using nested for loops. There will
+		 * be a if statement for checking duplicate and will only use O(1) memory. </summary>
+		 * <param name="randomNumbers"> List of random integer numbers </param>
+		 * <returns> Count the number of distinct numbers in the list </returns>
+		 */
+		public int FindDistinctNumberNestedForLoops(List<int> randomNumbers)
+		{
+			return 0;
+		}
 	}
 }
