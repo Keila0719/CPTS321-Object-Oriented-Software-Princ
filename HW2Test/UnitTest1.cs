@@ -27,7 +27,7 @@ namespace HW2Test
 		[Test]
 		public void TestFindDistinctNumbersHashSet_WithDuplicate()
 		{
-			// Having normal values from the range of {0, 20,000}
+			// Having normal values from the range of [0, 20,000]
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultNormalList = distinctNumbers.FindDistinctNumbersHashSet(normalList);
@@ -37,7 +37,7 @@ namespace HW2Test
 
 		/* 
 		 * <summary> Boundary Case: This is a test method to test FindDistinctNumbersHashSet() method. 
-		 * This boundary case method test will test using limits of the oundary of {0, 20000} such as
+		 * This boundary case method test will test using limits of the oundary of [0, 20000] such as
 		 * 0 and 20,000. </summary>
 		 */
 		[Test]
@@ -66,7 +66,6 @@ namespace HW2Test
 			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
 		}
 
-
 		/* 
 		 * <summary> Error Case: This is a test method to test FindDistinctNumbersHashSet() method. 
 		 * This is to test the values that will cause an error or overflow.It will test with values that 
@@ -88,13 +87,13 @@ namespace HW2Test
 		// Tests for FindDistinctNumberNestedForLoops() method
 		/* 
 		 * <summary> Normal Case: This is a test method to test FindDistinctNumberNestedForLoops() method.
-		 * This normal case test will test using expected values that is in the range of {0, 20000}
+		 * This normal case test will test using expected values that is in the range of [0, 20000]
 		 * with duplicated numbers to test if it will give expected result</summary>
          */
 		[Test]
 		public void TestFindDistinctNumberNestedForLoops_WithDuplicate()
 		{
-			// Having normal values from the range of {0, 20,000}
+			// Having normal values from the range of [0, 20,000]
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultNormalList = distinctNumbers.FindDistinctNumberNestedForLoops(normalList);
@@ -104,7 +103,7 @@ namespace HW2Test
 
 		/* 
 		 * <summary> Boundary Case: This is a test method to test FindDistinctNumberNestedForLoops() method. 
-		 * This boundary case method test will test using limits of the oundary of {0, 20000} such as
+		 * This boundary case method test will test using limits of the oundary of [0, 20000] such as
 		 * 0 and 20,000. </summary>
 		 */
 		[Test]
@@ -133,7 +132,6 @@ namespace HW2Test
 			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
 		}
 
-
 		/* 
 		 * <summary> Error Case: This is a test method to test FindDistinctNumberNestedForLoops() method. 
 		 * This is to test the values that will cause an error or overflow.It will test with values that 
@@ -143,10 +141,76 @@ namespace HW2Test
 		[Test]
 		public void TestFindDistinctNumberNestedForLoops_OutBoundary()
 		{
-			// Negative values or something out of the boundary of {0, 20,000}
+			// Negative values or something out of the boundary of [0, 20,000]
 			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultError = distinctNumbers.FindDistinctNumberNestedForLoops(errorList);
+			// Asserting that the result is as expected
+			ClassicAssert.AreEqual(4, resultError);
+		}
+
+
+		// Tests for FindDistinctNumbersSortList() methods
+		/* 
+		 * <summary> Normal Case: This is a test method to test FindDistinctNumbersSortList() method.
+		 * This normal case test will test using expected values that is in the range of [0, 20000]
+		 * with duplicated numbers to test if it will give expected result</summary>
+         */
+		[Test]
+		public void FindDistinctNumbersSortList_WithDuplicate()
+		{
+			// Having normal values from the range of [0, 20,000]
+			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
+			// Calling the method and storing the number of distinct numbers returned
+			int resultNormalList = distinctNumbers.FindDistinctNumbersSortList(normalList);
+			// Asserting that the result is as expected
+			ClassicAssert.AreEqual(6, resultNormalList);
+		}
+
+		/* 
+		 * <summary> Boundary Case: This is a test method to test FindDistinctNumbersSortList() method. 
+		 * This boundary case method test will test using limits of the oundary of [0, 20000] such as
+		 * 0 and 20,000. </summary>
+		 */
+		[Test]
+		public void TestFindDistinctNumbersSortList_LimitNumbers()
+		{
+			// Testing for the numbers at the boundary or the end
+			List<int> boundaryEndList = new List<int> { 0, 20000, 0, 20000 };
+			// Calling the method and storing the number of distinct numbers returned
+			int resultBoundaryEndList = distinctNumbers.FindDistinctNumbersSortList(boundaryEndList);
+			// Asserting that the result is as expected
+			ClassicAssert.AreEqual(2, resultBoundaryEndList);
+		}
+
+		/* 
+		 * <summary> Boundary Case: This is a test method to test FindDistinctNumbersSortList() method.  
+		 * This is to test if the method will still work even with an empty list. </summary>
+		 */
+		[Test]
+		public void TestFindDistinctNumbersSortList_EmptyList()
+		{
+			// Testing for an empty list
+			List<int> boundaryEmptyList = new List<int> { };
+			// Calling the method and storing the number of distinct numbers returned
+			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumbersSortList(boundaryEmptyList);
+			// Asserting that the result is as expected
+			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
+		}
+
+		/* 
+		 * <summary> Error Case: This is a test method to test FindDistinctNumbersSortList() method. 
+		 * This is to test the values that will cause an error or overflow.It will test with values that 
+		 * are out of bound like negative numbers or numbers over 20,000. Since these values are out of 
+		 * bound, the expected result should be 0 </summary>
+		 */
+		[Test]
+		public void TestFindDistinctNumbersSortList_OutBoundary()
+		{
+			// Negative values or something out of the boundary of [0, 20,000]
+			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
+			// Calling the method and storing the number of distinct numbers returned
+			int resultError = distinctNumbers.FindDistinctNumbersSortList(errorList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(4, resultError);
 		}
