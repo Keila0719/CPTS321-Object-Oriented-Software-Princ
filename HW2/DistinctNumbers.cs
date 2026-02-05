@@ -26,7 +26,6 @@ namespace HW2
 
 			// Count the amount of distinct numbers by getting the amount of values inside the hashset
 			int distinctCount = distinctNumbers.Count;
-			// Return the distinct number value
 			return distinctCount;
 		}
 
@@ -39,7 +38,30 @@ namespace HW2
 		 */
 		public int FindDistinctNumberNestedForLoops(List<int> randomNumbers)
 		{
-			return 0;
+			int distinctCount = 0;
+			// Using nested for loop to check for duplicate
+			for (int i = 0; i < randomNumbers.Count; i++)
+			{
+				// make the bool variable as false to indicate the duplicate hasn't been found yet
+				bool duplicateFound = false;
+				for (int j = i+1; j < randomNumbers.Count; j++)
+				{
+					// Checking if there are any duplicated number in the later list
+					if (randomNumbers[j] == randomNumbers[i])
+					{
+						//if yes, let duplicateFound as true and break
+						duplicateFound = true;
+						break;
+					}
+				}
+				// After the second loop, if the duplicateFound was false, increase the distinctCount by one
+				if (duplicateFound == false)
+				{
+					// Since there was no duplicate for the later list, increase distinct Count
+					distinctCount++;
+				}
+			}
+			return distinctCount;
 		}
 	}
 }

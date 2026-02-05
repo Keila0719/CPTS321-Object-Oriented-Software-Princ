@@ -148,7 +148,7 @@ namespace HW2Test
 			// Calling the method and storing the number of distinct numbers returned
 			int resultError = distinctNumbers.FindDistinctNumberNestedForLoops(errorList);
 			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(0, resultError);
+			ClassicAssert.AreEqual(4, resultError);
 		}
 	}
 }
