@@ -33,7 +33,7 @@ namespace HW2
 		 * <param name="randomNumbers"> List of random integer numbers </param>
 		 * <returns> Count the number of distinct numbers in the list </returns>
 		 */
-		public int FindDistinctNumbersHashSet(List<int> randomNumbers)
+		public int FindDistinctNumberHashSet(List<int> randomNumbers)
 		{
 			// Create a HashSet to store distinct numbers
 			HashSet<int> distinctNumbers = new HashSet<int>();
@@ -94,7 +94,26 @@ namespace HW2
 		 */
 		public int FindDistinctNumberSortList(List<int> randomNumbers)
 		{
-			return 0;
+			// Sort the random numbers using the built-in sorting functionality
+			randomNumbers.Sort();
+			int distinctCount = 0;
+			// Loop through the list to find when the current number and the next number is different
+			for (int i = 0; i < randomNumbers.Count(); i++)
+			{
+				// Check if the next number exits or not
+				if (i + 1 == randomNumbers.Count())
+				{
+					// increase the distinctCount since there are no more duplicate of their own
+					distinctCount++;
+				}
+				// Check if the current number is different than the next number
+				else if (randomNumbers[i] != randomNumbers[i + 1])
+				{
+					//When they are different, showing there are another distinct number
+					distinctCount++;
+				}
+			}
+			return distinctCount;
 		}
 	}
 }

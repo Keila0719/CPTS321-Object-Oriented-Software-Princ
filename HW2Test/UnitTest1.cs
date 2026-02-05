@@ -25,12 +25,12 @@ namespace HW2Test
 		 * with duplicated numbers to test if it will give expected result</summary>
          */
 		[Test]
-		public void TestFindDistinctNumbersHashSet_WithDuplicate()
+		public void TestFindDistinctNumberHashSet_WithDuplicate()
 		{
 			// Having normal values from the range of [0, 20,000]
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultNormalList = distinctNumbers.FindDistinctNumbersHashSet(normalList);
+			int resultNormalList = distinctNumbers.FindDistinctNumberHashSet(normalList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(6, resultNormalList);
 		}
@@ -41,12 +41,12 @@ namespace HW2Test
 		 * 0 and 20,000. </summary>
 		 */
 		[Test]
-		public void TestFindDistinctNumbersHashSet_LimitNumbers()
+		public void TestFindDistinctNumberHashSet_LimitNumbers()
 		{
 			// Testing for the numbers at the boundary or the end
 			List<int> boundaryEndList = new List<int> { 0, 20000, 0, 20000 };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultBoundaryEndList = distinctNumbers.FindDistinctNumbersHashSet(boundaryEndList);
+			int resultBoundaryEndList = distinctNumbers.FindDistinctNumberHashSet(boundaryEndList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(2, resultBoundaryEndList);
 		}
@@ -56,29 +56,29 @@ namespace HW2Test
 		 * This is to test if the method will still work even with an empty list. </summary>
 		 */
 		[Test]
-		public void TestFindDistinctNumbersHashSet_EmptyList()
+		public void TestFindDistinctNumberHashSet_EmptyList()
 		{
 			// Testing for an empty list
 			List<int> boundaryEmptyList = new List<int> { };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumbersHashSet(boundaryEmptyList);
+			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumberHashSet(boundaryEmptyList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
 		}
 
 		/* 
-		 * <summary> Error Case: This is a test method to test FindDistinctNumbersHashSet() method. 
+		 * <summary> Error Case: This is a test method to test FindDistinctNumberHashSet() method. 
 		 * This is to test the values that will cause an error or overflow.It will test with values that 
 		 * are out of bound like negative numbers or numbers over 20,000. Since these values are out of 
 		 * bound, the expected result should be 0 </summary>
 		 */
 		[Test]
-		public void TestFindDistinctNumbersHashSet_OutBoundary()
+		public void TestFindDistinctNumberHashSet_OutBoundary()
 		{
 			// Negative values or something out of the boundary of {0, 20,000}
 			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultError = distinctNumbers.FindDistinctNumbersHashSet(errorList);
+			int resultError = distinctNumbers.FindDistinctNumberHashSet(errorList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(4, resultError);
 		}
@@ -157,12 +157,12 @@ namespace HW2Test
 		 * with duplicated numbers to test if it will give expected result</summary>
          */
 		[Test]
-		public void FindDistinctNumbersSortList_WithDuplicate()
+		public void FindDistinctNumberSortList_WithDuplicate()
 		{
 			// Having normal values from the range of [0, 20,000]
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultNormalList = distinctNumbers.FindDistinctNumbersSortList(normalList);
+			int resultNormalList = distinctNumbers.FindDistinctNumberSortList(normalList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(6, resultNormalList);
 		}
@@ -173,12 +173,12 @@ namespace HW2Test
 		 * 0 and 20,000. </summary>
 		 */
 		[Test]
-		public void TestFindDistinctNumbersSortList_LimitNumbers()
+		public void TestFindDistinctNumberSortList_LimitNumbers()
 		{
 			// Testing for the numbers at the boundary or the end
 			List<int> boundaryEndList = new List<int> { 0, 20000, 0, 20000 };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultBoundaryEndList = distinctNumbers.FindDistinctNumbersSortList(boundaryEndList);
+			int resultBoundaryEndList = distinctNumbers.FindDistinctNumberSortList(boundaryEndList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(2, resultBoundaryEndList);
 		}
@@ -188,12 +188,12 @@ namespace HW2Test
 		 * This is to test if the method will still work even with an empty list. </summary>
 		 */
 		[Test]
-		public void TestFindDistinctNumbersSortList_EmptyList()
+		public void TestFindDistinctNumberSortList_EmptyList()
 		{
 			// Testing for an empty list
 			List<int> boundaryEmptyList = new List<int> { };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumbersSortList(boundaryEmptyList);
+			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumberSortList(boundaryEmptyList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
 		}
@@ -205,12 +205,12 @@ namespace HW2Test
 		 * bound, the expected result should be 0 </summary>
 		 */
 		[Test]
-		public void TestFindDistinctNumbersSortList_OutBoundary()
+		public void TestFindDistinctNumberSortList_OutBoundary()
 		{
 			// Negative values or something out of the boundary of [0, 20,000]
 			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
 			// Calling the method and storing the number of distinct numbers returned
-			int resultError = distinctNumbers.FindDistinctNumbersSortList(errorList);
+			int resultError = distinctNumbers.FindDistinctNumberSortList(errorList);
 			// Asserting that the result is as expected
 			ClassicAssert.AreEqual(4, resultError);
 		}
