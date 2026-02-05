@@ -33,7 +33,7 @@ namespace HW2Test
 			// Calling the method and storing the number of distinct numbers returned
 			int resultNormalList = distinctNumbers.FindDistinctNumberHashSet(normalList);
             // Asserting that the result is as expected
-            ClassicAssert.AreEqual(6, resultNormalList);
+            Assert.That(resultNormalList, Is.EqualTo(6));
 		}
 		
 		/// <summary> 
@@ -48,8 +48,8 @@ namespace HW2Test
 			List<int> boundaryEndList = new List<int> { 0, 20000, 0, 20000 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultBoundaryEndList = distinctNumbers.FindDistinctNumberHashSet(boundaryEndList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(2, resultBoundaryEndList);
+            // Asserting that the result is as expected
+            Assert.That(resultBoundaryEndList, Is.EqualTo(2));
 		} 
 		
 		/// <summary> 
@@ -63,8 +63,8 @@ namespace HW2Test
 			List<int> boundaryEmptyList = new List<int> { };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumberHashSet(boundaryEmptyList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
+            // Asserting that the result is as expected
+            Assert.That(resultBoundaryEmptyList, Is.EqualTo(0));
 		} 
 		
 		/// <summary> 
@@ -80,8 +80,8 @@ namespace HW2Test
 			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultError = distinctNumbers.FindDistinctNumberHashSet(errorList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(4, resultError);
+            // Asserting that the result is as expected
+            Assert.That(resultError, Is.EqualTo(4));
 		}
 
 
@@ -99,8 +99,8 @@ namespace HW2Test
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultNormalList = distinctNumbers.FindDistinctNumberNestedForLoops(normalList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(6, resultNormalList);
+            // Asserting that the result is as expected
+            Assert.That(resultNormalList, Is.EqualTo(6));
 		}
  
 		/// <summary> 
@@ -115,8 +115,8 @@ namespace HW2Test
 			List<int> boundaryEndList = new List<int> { 0, 20000, 0, 20000 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultBoundaryEndList = distinctNumbers.FindDistinctNumberNestedForLoops(boundaryEndList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(2, resultBoundaryEndList);
+            // Asserting that the result is as expected
+            Assert.That(resultBoundaryEndList, Is.EqualTo(2));
 		}
  
 		/// <summary> 
@@ -130,8 +130,8 @@ namespace HW2Test
 			List<int> boundaryEmptyList = new List<int> { };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumberNestedForLoops(boundaryEmptyList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
+            // Asserting that the result is as expected
+            Assert.That(resultBoundaryEmptyList, Is.EqualTo(0));
 		}
 
 		/// <summary> 
@@ -147,8 +147,8 @@ namespace HW2Test
 			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultError = distinctNumbers.FindDistinctNumberNestedForLoops(errorList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(4, resultError);
+            // Asserting that the result is as expected
+            Assert.That(resultError, Is.EqualTo(4));
 		}
 
 
@@ -166,8 +166,8 @@ namespace HW2Test
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultNormalList = distinctNumbers.FindDistinctNumberSortList(normalList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(6, resultNormalList);
+            // Asserting that the result is as expected
+            Assert.That(resultNormalList, Is.EqualTo(6));
 		}
 
 		/// <summary> 
@@ -182,8 +182,8 @@ namespace HW2Test
 			List<int> boundaryEndList = new List<int> { 0, 20000, 0, 20000 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultBoundaryEndList = distinctNumbers.FindDistinctNumberSortList(boundaryEndList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(2, resultBoundaryEndList);
+            // Asserting that the result is as expected
+            Assert.That(resultBoundaryEndList, Is.EqualTo(2));
 		}
  
 		/// <summary> 
@@ -197,8 +197,8 @@ namespace HW2Test
 			List<int> boundaryEmptyList = new List<int> { };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultBoundaryEmptyList = distinctNumbers.FindDistinctNumberSortList(boundaryEmptyList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(0, resultBoundaryEmptyList);
+            // Asserting that the result is as expected
+            Assert.That(resultBoundaryEmptyList, Is.EqualTo(0));
 		}
 
 		/// <summary> 
@@ -214,8 +214,8 @@ namespace HW2Test
 			List<int> errorList = new List<int> { -4, -203, 20003, 203213 };
 			// Calling the method and storing the number of distinct numbers returned
 			int resultError = distinctNumbers.FindDistinctNumberSortList(errorList);
-			// Asserting that the result is as expected
-			ClassicAssert.AreEqual(4, resultError);
+            // Asserting that the result is as expected
+            Assert.That(resultError, Is.EqualTo(4));
 		}
 	}
 }
