@@ -5,8 +5,8 @@ using System.Text;
 
 namespace HW2
 {
-    public class DistinctNumbers
-    {
+	public class DistinctNumbers
+	{
 		/*
 		 * <summary> This method will randomly generate 10000 number of integers from the range
 		 * of [0, 20000] and store it into a list and return. </summary>
@@ -65,7 +65,7 @@ namespace HW2
 			{
 				// make the bool variable as false to indicate the duplicate hasn't been found yet
 				bool duplicateFound = false;
-				for (int j = i+1; j < randomNumbers.Count; j++)
+				for (int j = i + 1; j < randomNumbers.Count; j++)
 				{
 					// Checking if there are any duplicated number in the later list
 					if (randomNumbers[j] == randomNumbers[i])
@@ -85,6 +85,16 @@ namespace HW2
 			return distinctCount;
 		}
 
-		
+		/*
+		 * <summary> This method will accept a list int that contains random numbers and will
+		 * count how many distinct numbers are in the list by sorting the list. It will be sorted
+		 * with O(1) storage, no dynamic memory allocation, and O(n) time complexity </summary>
+		 * <param name="randomNumbers"> List of random integer numbers </param>
+		 * <returns> Count the number of distinct numbers in the list </returns>
+		 */
+		public int FindDistinctNumberSortList(List<int> randomNumbers)
+		{
+			return 0;
+		}
 	}
 }
