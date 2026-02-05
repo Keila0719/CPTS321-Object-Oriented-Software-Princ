@@ -1,11 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace HW2
 {
     public class DistinctNumbers
     {
+		/*
+		 * <summary> This method will randomly generate 10000 number of integers from the range
+		 * of [0, 20000] and store it into a list and return. </summary>
+		 * <returns> list of 10000 integer numbers </returns>
+		 */
+		public List<int> GetRandomNumbersList()
+		{
+			
+		}
+
 		/*
 		 * <summary> This method will accept a list int that contains random integer number and 
 		 * count how many distinct numbers are in the list by using HashSet </summary>
