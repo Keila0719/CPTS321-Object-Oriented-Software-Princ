@@ -20,6 +20,7 @@ namespace HW2
 			int hashSetDistinctNumber = distinctNumbers.FindDistinctNumberHashSet(randomNumbers);
 			// Print the result 
 			stringBuilder.AppendLine("1. HashSet method: " + hashSetDistinctNumber + " unique number");
+			// time complexity explanation
 			stringBuilder.AppendLine("HashSet method would have a time complexity of O(n). This is" +
 									 " because when adding a value to a HashSet, each value is added" +
 									 " in O(1) time complexity. Each value of number would have a bucket" +
@@ -41,10 +42,8 @@ namespace HW2
 			int sortListDistinctNumber = distinctNumbers.FindDistinctNumberSortList(randomNumbers);
 			stringBuilder.AppendLine("3. SortList method: " + sortListDistinctNumber + " unique number");
 
+			// Printing the strings to the textBox
 			textBox1.Text = stringBuilder.ToString();
 		}
-
-
-
 	}
 }

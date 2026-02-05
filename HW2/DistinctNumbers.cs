@@ -7,11 +7,14 @@ namespace HW2
 {
 	public class DistinctNumbers
 	{
-		/*
-		 * <summary> This method will randomly generate 10000 number of integers from the range
-		 * of [0, 20000] and store it into a list and return. </summary>
-		 * <returns> list of 10000 integer numbers </returns>
-		 */
+		
+		 /// <summary> 
+		 /// Generate a random 10000 number of integers from the range
+		 /// of [0, 20000] and store it into a list and return. 
+		 /// </summary>
+		 /// <returns> 
+		 /// List of 10000 integer numbers 
+		 /// </returns>
 		public List<int> GetRandomNumbersList()
 		{
 			Random rand = new Random();
@@ -27,12 +30,14 @@ namespace HW2
 			return randomNumbers;
 		}
 
-		/*
-		 * <summary> This method will accept a list int that contains random integer number and 
-		 * count how many distinct numbers are in the list by using HashSet </summary>
-		 * <param name="randomNumbers"> List of random integer numbers </param>
-		 * <returns> Count the number of distinct numbers in the list </returns>
-		 */
+		/// <summary> 
+		/// Accepts a list int that contains random integer number and 
+		/// count how many distinct numbers are in the list by using HashSet 
+		/// </summary>
+		/// <param name="randomNumbers"> List of random integer numbers </param>
+		/// <returns> 
+		/// Count the number of distinct numbers in the list 
+		/// </returns>
 		public int FindDistinctNumberHashSet(List<int> randomNumbers)
 		{
 			// Create a HashSet to store distinct numbers
@@ -50,13 +55,15 @@ namespace HW2
 			return distinctCount;
 		}
 
-		/*
-		 * <summary> This method will accept a list int that contains random numbers and will
-		 * count how many distinct numbers are in the list by using nested for loops. There will
-		 * be a if statement for checking duplicate and will only use O(1) memory. </summary>
-		 * <param name="randomNumbers"> List of random integer numbers </param>
-		 * <returns> Count the number of distinct numbers in the list </returns>
-		 */
+		 /// <summary> 
+		 /// Accept a list int that contains random numbers and will
+		 /// count how many distinct numbers are in the list by using nested for loops. There will
+		 /// be a if statement for checking duplicate and will only use O(1) memory. 
+		 /// </summary>
+		 /// <param name="randomNumbers"> List of random integer numbers </param>
+		 /// <returns> 
+		 /// Count the number of distinct numbers in the list 
+		 /// </returns>
 		public int FindDistinctNumberNestedForLoops(List<int> randomNumbers)
 		{
 			int distinctCount = 0;
@@ -85,13 +92,15 @@ namespace HW2
 			return distinctCount;
 		}
 
-		/*
-		 * <summary> This method will accept a list int that contains random numbers and will
-		 * count how many distinct numbers are in the list by sorting the list. It will be sorted
-		 * with O(1) storage, no dynamic memory allocation, and O(n) time complexity </summary>
-		 * <param name="randomNumbers"> List of random integer numbers </param>
-		 * <returns> Count the number of distinct numbers in the list </returns>
-		 */
+		 /// <summary> 
+		 /// Accept a list int that contains random numbers and will
+		 /// count how many distinct numbers are in the list by sorting the list. It will be sorted
+		 /// with O(1) storage, no dynamic memory allocation, and O(n) time complexity 
+		 /// </summary>
+		 /// <param name="randomNumbers"> List of random integer numbers </param>
+		 /// <returns> 
+		 /// Count the number of distinct numbers in the list 
+		 /// </returns>
 		public int FindDistinctNumberSortList(List<int> randomNumbers)
 		{
 			// Sort the random numbers using the built-in sorting functionality
