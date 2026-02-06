@@ -5,6 +5,11 @@ using System.Text;
 
 namespace HW2
 {
+	/// <summary>
+	/// This class is where the methods were implemented. a method that generates 100000 random 
+	/// integer list where each of the random numbers are in the range of[0, 20000]. We will have 
+	/// three different method to find the distinct numbers, hashset, O(1) storage, and sortlist methods.
+	/// </summary>
 	public class DistinctNumbers
 	{
 		

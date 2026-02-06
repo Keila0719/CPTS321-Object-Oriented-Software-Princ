@@ -9,6 +9,10 @@ using NUnit.Framework.Internal;
 
 namespace HW2Test
 {
+	/// <summary>
+	/// This class contains the three test cases for each methods. THe three test cases are normal, boundary,
+	/// and error cases. These test will test if the methods are working as intended.
+	/// </summary>
     [TestFixture]
     public class Tests
     {

@@ -2,6 +2,18 @@ using System.Text;
 
 namespace HW2
 {
+/*****************************************************************
+* Programmer: Keila Holcombe
+* Class: CptS 321, Spring 2026;
+* Programming Assignment: HW2
+* Date: Feburary 4, 2026
+* 
+* Description: This project is to generate a 100000 random integer list where each of the
+*			   random numbers are in the range of [0, 20000]. We will have three different method
+*			   to find the distinct numbers, hashset, O(1) storage, and sortlist methods. Each
+*			   of the method will have three test cases to test these methods.
+*****************************************************************/
+
 	public partial class Form1 : Form
 	{
 		public Form1()
