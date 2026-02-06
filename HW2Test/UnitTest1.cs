@@ -164,7 +164,7 @@ namespace HW2Test
 		/// with duplicated numbers to test if it will give expected result.
 		/// </summary>
 		[Test]
-		public void FindDistinctNumberSortList_WithDuplicate()
+		public void TestFindDistinctNumberSortList_WithDuplicate()
 		{
 			// Having normal values from the range of [0, 20,000]
 			List<int> normalList = new List<int> { 1, 1, 3, 7, 6, 6, 5, 7, 7, 9 };
