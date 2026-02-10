@@ -16,17 +16,26 @@ namespace HW3
 			// Using ReadToEnd() to load all text from the reader and put it in the text box
 			textBox1.Text = sr.ReadToEnd();
 		}
-        
-        /// <summary>
-        /// Open file and load by calling the LoadText() method.
-        /// </summary>
-        /// 
+
+		/// <summary>
+		/// Open file and load by calling the LoadText() method. I referenced the following links to learn about how to open a file using openFileDialog:
+		/// Referenced https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/how-to-open-files-using-the-openfiledialog-component
+		/// Referenced https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader?view=net-10.0&redirectedfrom=MSDN
+		/// </summary>
+		/// 
 		private void openFileToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Load from file
-            using (StreamReader sr = new StreamReader("TestFile.txt"))
+            // Check if a user chose a valid file
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
-                LoadText(sr);
+                // Get the file name
+                string file = openFileDialog1.FileName;
+                // Open file and save it to sr
+				using (StreamReader sr = new StreamReader(file))
+                {
+                    // Load the file by calling LoadText() method
+                    LoadText(sr);
+                }
             }
         }
 
