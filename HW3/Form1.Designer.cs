@@ -19,7 +19,6 @@
             }
             base.Dispose(disposing);
         }
-
         #region Windows Form Designer generated code
 
         /// <summary>
@@ -31,7 +30,6 @@
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
             openFileToolStripMenuItem = new ToolStripMenuItem();
-            openFileToolStripMenuItem1 = new ToolStripMenuItem();
             loadFibonacciNumbersfirstToolStripMenuItem = new ToolStripMenuItem();
             loadFibonacciNumbersfirst100ToolStripMenuItem = new ToolStripMenuItem();
             saveToFileToolStripMenuItem = new ToolStripMenuItem();
@@ -50,10 +48,11 @@
             menuStrip1.Size = new Size(800, 28);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
+            menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { openFileToolStripMenuItem, openFileToolStripMenuItem1, loadFibonacciNumbersfirstToolStripMenuItem, loadFibonacciNumbersfirst100ToolStripMenuItem, saveToFileToolStripMenuItem });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { openFileToolStripMenuItem, loadFibonacciNumbersfirstToolStripMenuItem, loadFibonacciNumbersfirst100ToolStripMenuItem, saveToFileToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(46, 24);
             fileToolStripMenuItem.Text = "File";
@@ -61,15 +60,9 @@
             // openFileToolStripMenuItem
             // 
             openFileToolStripMenuItem.Name = "openFileToolStripMenuItem";
-            openFileToolStripMenuItem.Size = new Size(224, 26);
+            openFileToolStripMenuItem.Size = new Size(320, 26);
             openFileToolStripMenuItem.Text = "Load from file...";
             openFileToolStripMenuItem.Click += openFileToolStripMenuItem_Click;
-            // 
-            // openFileToolStripMenuItem1
-            // 
-            openFileToolStripMenuItem1.Name = "openFileToolStripMenuItem1";
-            openFileToolStripMenuItem1.Size = new Size(224, 26);
-            openFileToolStripMenuItem1.Text = "Open file...";
             // 
             // loadFibonacciNumbersfirstToolStripMenuItem
             // 
@@ -83,16 +76,23 @@
             loadFibonacciNumbersfirst100ToolStripMenuItem.Name = "loadFibonacciNumbersfirst100ToolStripMenuItem";
             loadFibonacciNumbersfirst100ToolStripMenuItem.Size = new Size(320, 26);
             loadFibonacciNumbersfirst100ToolStripMenuItem.Text = "Load Fibonacci numbers (first 100)";
+            loadFibonacciNumbersfirst100ToolStripMenuItem.Click += loadFibonacciNumbersfirst100ToolStripMenuItem_Click;
             // 
             // saveToFileToolStripMenuItem
             // 
             saveToFileToolStripMenuItem.Name = "saveToFileToolStripMenuItem";
             saveToFileToolStripMenuItem.Size = new Size(320, 26);
             saveToFileToolStripMenuItem.Text = "Save to file...";
+            saveToFileToolStripMenuItem.Click += saveToFileToolStripMenuItem_Click;
             // 
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
+            openFileDialog1.FileOk += openFileDialog1_FileOk;
+            // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.FileOk += saveFileDialog1_FileOk;
             // 
             // textBox1
             // 
@@ -103,6 +103,7 @@
             textBox1.ScrollBars = ScrollBars.Both;
             textBox1.Size = new Size(800, 422);
             textBox1.TabIndex = 1;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // Form1
             // 
@@ -125,7 +126,6 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem fileToolStripMenuItem;
         private ToolStripMenuItem openFileToolStripMenuItem;
-        private ToolStripMenuItem openFileToolStripMenuItem1;
         private ToolStripMenuItem loadFibonacciNumbersfirstToolStripMenuItem;
         private ToolStripMenuItem loadFibonacciNumbersfirst100ToolStripMenuItem;
         private ToolStripMenuItem saveToFileToolStripMenuItem;
