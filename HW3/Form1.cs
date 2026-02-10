@@ -6,5 +6,15 @@ namespace HW3
         {
             InitializeComponent();
         }
+
+        private void openFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void loadFibonacciNumbersfirstToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
