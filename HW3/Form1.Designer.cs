@@ -62,28 +62,28 @@
             openFileToolStripMenuItem.Name = "openFileToolStripMenuItem";
             openFileToolStripMenuItem.Size = new Size(320, 26);
             openFileToolStripMenuItem.Text = "Load from file...";
-            openFileToolStripMenuItem.Click += OpenFileToolStripMenuItem_Click;
+            openFileToolStripMenuItem.Click += OpenFile;
             // 
             // loadFibonacciNumbersfirstToolStripMenuItem
             // 
             loadFibonacciNumbersfirstToolStripMenuItem.Name = "loadFibonacciNumbersfirstToolStripMenuItem";
             loadFibonacciNumbersfirstToolStripMenuItem.Size = new Size(320, 26);
             loadFibonacciNumbersfirstToolStripMenuItem.Text = "Load Fibonacci numbers (first 50)";
-            loadFibonacciNumbersfirstToolStripMenuItem.Click += LoadFibonacciNumbersfirstToolStripMenuItem_Click;
+            loadFibonacciNumbersfirstToolStripMenuItem.Click += LoadFibonacciFifty;
             // 
             // loadFibonacciNumbersfirst100ToolStripMenuItem
             // 
             loadFibonacciNumbersfirst100ToolStripMenuItem.Name = "loadFibonacciNumbersfirst100ToolStripMenuItem";
             loadFibonacciNumbersfirst100ToolStripMenuItem.Size = new Size(320, 26);
             loadFibonacciNumbersfirst100ToolStripMenuItem.Text = "Load Fibonacci numbers (first 100)";
-            loadFibonacciNumbersfirst100ToolStripMenuItem.Click += LoadFibonacciNumbersfirst100ToolStripMenuItem_Click;
+            loadFibonacciNumbersfirst100ToolStripMenuItem.Click += LoadFibonacciHundred;
             // 
             // saveToFileToolStripMenuItem
             // 
             saveToFileToolStripMenuItem.Name = "saveToFileToolStripMenuItem";
             saveToFileToolStripMenuItem.Size = new Size(320, 26);
             saveToFileToolStripMenuItem.Text = "Save to file...";
-            saveToFileToolStripMenuItem.Click += SaveToFileToolStripMenuItem_Click;
+            saveToFileToolStripMenuItem.Click += SaveFile;
             // 
             // openFileDialog1
             // 

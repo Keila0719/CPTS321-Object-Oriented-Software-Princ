@@ -35,7 +35,7 @@ namespace HW3
         /// </summary>
         /// <param name="sender">The menu drop down that will trigger this method.</param>
         /// <param name="e">Contains the event data.</param>
-        private void OpenFileToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenFile(object sender, EventArgs e)
         {
             // Check if a user chose a valid file
             if (this.openFileDialog1.ShowDialog() == DialogResult.OK)
@@ -57,7 +57,7 @@ namespace HW3
         /// </summary>
         /// <param name="sender">The menu drop down that will trigger this method.</param>
         /// <param name="e">Contains the event data.</param>
-        private void LoadFibonacciNumbersfirstToolStripMenuItem_Click(object sender, EventArgs e)
+        private void LoadFibonacciFifty(object sender, EventArgs e)
         {
             // Load first 50 Fibonacci numbers
             FibonacciTextReader fibonacciTextReader = new FibonacciTextReader(50);
@@ -71,7 +71,7 @@ namespace HW3
         /// </summary>
         /// <param name="sender">The menu drop down that will trigger this method.</param>
         /// <param name="e">Contains the event data.</param>
-        private void LoadFibonacciNumbersfirst100ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void LoadFibonacciHundred(object sender, EventArgs e)
         {
             // Load first 100 Fibonacci numbers
             FibonacciTextReader fibonacciTextReader = new FibonacciTextReader(100);
@@ -86,7 +86,7 @@ namespace HW3
         /// </summary>
         /// <param name="sender">The menu drop down that will trigger this method.</param>
         /// <param name="e">Contains the event data.</param>
-        private void SaveToFileToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveFile(object sender, EventArgs e)
         {
             // Save to file...
             SaveFileDialog saveFileDialog1 = new SaveFileDialog();
