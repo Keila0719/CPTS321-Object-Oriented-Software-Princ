@@ -11,7 +11,7 @@ using static System.Windows.Forms.LinkLabel;
     /// <summary>
     /// Contains methods to generate Fibonacci numbers.
     /// </summary>
-public class FibonacciTextReader : TextReader
+    public class FibonacciTextReader : TextReader
     {
         /// <summary>
         /// Stores the maximum number of Fibonacci numbers to generate.
@@ -78,6 +78,21 @@ public class FibonacciTextReader : TextReader
             // Returning the currentline's fibonacci number
             this.currentLine++;
             return fibonacciNumber.ToString();
+        }
+
+        /// <summary>
+        /// Find the max line numbers of fibinocci numbers by calling ReadLine() and return.
+        /// </summary>
+        /// <returns>
+        /// A string that has the full lines of fibonacci numbers. If the maximum line is less then 1 it will return null.
+        /// </returns>
+        public override string ReadToEnd()
+        {
+            // Check if the max line is at least 1, if not it will return a null
+
+            // Loop and call ReadLine() while currentline is less then or equal to maxLine
+
+            // Return the fibonacci strings
         }
     }
 }
