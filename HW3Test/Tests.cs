@@ -1,18 +1,21 @@
-﻿namespace HW3Test
+﻿// <copyright file="Tests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
+
+namespace HW3Test
 {
-    using System;
     using System.Text;
     using HW3;
     using NUnit.Framework.Internal;
 
+    /// <summary>
+    /// Contains the tests of normal, boundary, and error case to test if the methods works as intended.
+    /// </summary>
     public class Tests
     {
-        [SetUp]
-        public void Setup(){}
-
         /// <summary>
         /// Testing ReadLine() method by inputting a positive number to test if it does correctly return the fibonacci value
-        /// for when testing for a positive value
+        /// for when testing for a positive value.
         /// </summary>
         [Test]
         public void TestReadLinePositive()
@@ -36,7 +39,7 @@
             string test = fibonacciTextReader.ReadLine();
 
             // Check how to check the test
-            Assert.That(test, Is.EqualTo(null));
+            Assert.That(test, Is.EqualTo("\0"));
         }
 
         /// <summary>
@@ -50,7 +53,7 @@
             string test = fibonacciTextReader.ReadLine();
 
             // Check how to check the test
-            Assert.That(test, Is.EqualTo(null));
+            Assert.That(test, Is.EqualTo("\0"));
         }
 
         /// <summary>
@@ -64,6 +67,7 @@
             StringBuilder stringBuilder = new StringBuilder();
             FibonacciTextReader fibonacciTextReader = new FibonacciTextReader(5);
             string test = fibonacciTextReader.ReadToEnd();
+
             // Check how to check the test
             Assert.That(test, Is.EqualTo("1: 0\r\n2: 1\r\n3: 1\r\n4: 2\r\n5: 3\r\n"));
         }
@@ -77,8 +81,9 @@
             StringBuilder stringBuilder = new StringBuilder();
             FibonacciTextReader fibonacciTextReader = new FibonacciTextReader(0);
             string test = fibonacciTextReader.ReadToEnd();
+
             // Check how to check the test
-            Assert.That(test, Is.EqualTo(null));
+            Assert.That(test, Is.EqualTo("\0"));
         }
 
         /// <summary>
@@ -92,7 +97,7 @@
             string test = fibonacciTextReader.ReadToEnd();
 
             // Check how to check the test
-            Assert.That(test, Is.EqualTo(null));
+            Assert.That(test, Is.EqualTo("\0"));
         }
     }
 }

@@ -62,28 +62,28 @@
             openFileToolStripMenuItem.Name = "openFileToolStripMenuItem";
             openFileToolStripMenuItem.Size = new Size(320, 26);
             openFileToolStripMenuItem.Text = "Load from file...";
-            openFileToolStripMenuItem.Click += openFileToolStripMenuItem_Click;
+            openFileToolStripMenuItem.Click += OpenFileToolStripMenuItem_Click;
             // 
             // loadFibonacciNumbersfirstToolStripMenuItem
             // 
             loadFibonacciNumbersfirstToolStripMenuItem.Name = "loadFibonacciNumbersfirstToolStripMenuItem";
             loadFibonacciNumbersfirstToolStripMenuItem.Size = new Size(320, 26);
             loadFibonacciNumbersfirstToolStripMenuItem.Text = "Load Fibonacci numbers (first 50)";
-            loadFibonacciNumbersfirstToolStripMenuItem.Click += loadFibonacciNumbersfirstToolStripMenuItem_Click;
+            loadFibonacciNumbersfirstToolStripMenuItem.Click += LoadFibonacciNumbersfirstToolStripMenuItem_Click;
             // 
             // loadFibonacciNumbersfirst100ToolStripMenuItem
             // 
             loadFibonacciNumbersfirst100ToolStripMenuItem.Name = "loadFibonacciNumbersfirst100ToolStripMenuItem";
             loadFibonacciNumbersfirst100ToolStripMenuItem.Size = new Size(320, 26);
             loadFibonacciNumbersfirst100ToolStripMenuItem.Text = "Load Fibonacci numbers (first 100)";
-            loadFibonacciNumbersfirst100ToolStripMenuItem.Click += loadFibonacciNumbersfirst100ToolStripMenuItem_Click;
+            loadFibonacciNumbersfirst100ToolStripMenuItem.Click += LoadFibonacciNumbersfirst100ToolStripMenuItem_Click;
             // 
             // saveToFileToolStripMenuItem
             // 
             saveToFileToolStripMenuItem.Name = "saveToFileToolStripMenuItem";
             saveToFileToolStripMenuItem.Size = new Size(320, 26);
             saveToFileToolStripMenuItem.Text = "Save to file...";
-            saveToFileToolStripMenuItem.Click += saveToFileToolStripMenuItem_Click;
+            saveToFileToolStripMenuItem.Click += SaveToFileToolStripMenuItem_Click;
             // 
             // openFileDialog1
             // 

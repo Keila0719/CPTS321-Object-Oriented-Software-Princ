@@ -1,4 +1,8 @@
-﻿namespace HW3
+﻿// <copyright file="FibonacciTextReader.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
+
+namespace HW3
 {
 using System;
 using System.Collections.Generic;
@@ -11,7 +15,7 @@ using static System.Windows.Forms.LinkLabel;
     /// <summary>
     /// Contains methods to generate Fibonacci numbers.
     /// </summary>
-    public class FibonacciTextReader : TextReader
+public class FibonacciTextReader : TextReader
     {
         /// <summary>
         /// Stores the maximum number of Fibonacci numbers to generate.
@@ -50,7 +54,7 @@ using static System.Windows.Forms.LinkLabel;
             // Check if the maxline is less then 1 or if currentline > max line return null
             if (this.maxLine < 1 || this.currentLine > this.maxLine)
             {
-                return null;
+                return "\0";
             }
 
             // Check if the currentLine is 1, if so return 0 since it is at the first line
@@ -93,13 +97,13 @@ using static System.Windows.Forms.LinkLabel;
             // Check if the max line is at least 1, if not it will return a null
             if (this.maxLine < 1)
             {
-                return null;
+                return "\0";
             }
 
             // Loop and call ReadLine() while currentline is less then or equal to maxLine
             while (this.currentLine <= this.maxLine)
             {
-                // Call the Readline and print the value to the	text file
+                // Call the Readline and print the value to the text file
                 stringBuilder.Append(this.currentLine + ": " + this.ReadLine() + "\r\n");
             }
 
