@@ -48,7 +48,7 @@
             menuStrip1.Size = new Size(800, 28);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
-            menuStrip1.ItemClicked += menuStrip1_ItemClicked;
+            //menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
             // fileToolStripMenuItem
             // 
@@ -88,11 +88,11 @@
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
-            openFileDialog1.FileOk += openFileDialog1_FileOk;
+            //openFileDialog1.FileOk += openFileDialog1_FileOk;
             // 
             // saveFileDialog1
             // 
-            saveFileDialog1.FileOk += saveFileDialog1_FileOk;
+            //saveFileDialog1.FileOk += saveFileDialog1_FileOk;
             // 
             // textBox1
             // 
@@ -103,7 +103,7 @@
             textBox1.ScrollBars = ScrollBars.Both;
             textBox1.Size = new Size(800, 422);
             textBox1.TabIndex = 1;
-            textBox1.TextChanged += textBox1_TextChanged;
+            //textBox1.TextChanged += textBox1_TextChanged;
             // 
             // Form1
             // 
