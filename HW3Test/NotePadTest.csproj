@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HW3\HW3.csproj" />
+    <ProjectReference Include="..\HW3\NotePad.csproj" />
   </ItemGroup>
 
   <ItemGroup>
