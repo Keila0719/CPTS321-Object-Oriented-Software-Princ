@@ -1,4 +1,6 @@
-﻿using System;
+﻿namespace HW3
+{
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
@@ -6,28 +8,51 @@ using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using static System.Windows.Forms.LinkLabel;
 
-namespace HW3
-{
-    public class FibonacciTextReader : TextReader
+    /// <summary>
+    /// Contains methods to generate Fibonacci numbers.
+    /// </summary>
+public class FibonacciTextReader : TextReader
     {
-		/// <summary>
-		/// Stores the maximum number of Fibonacci numbers to generate.
-		/// </summary>
-		private int maxLine;
+        /// <summary>
+        /// Stores the maximum number of Fibonacci numbers to generate.
+        /// </summary>
+        private int maxLine;
 
-		/// <summary>
-		/// Stores the current number of Fibonacci number it generated.
-		/// </summary>
-		private int currentLine;
+        /// <summary>
+        /// Stores the current number of Fibonacci number it generated.
+        /// </summary>
+        private int currentLine;
 
-		/// <summary>
-		/// Creating a constructor that takes an integer as a parameter indicating the maximum number of lines available.
-		/// </summary>
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FibonacciTextReader"/> class. Takes an integer as a parameter
+        /// indicating the maximum number of lines available.
+        /// </summary>
         /// <param name="maxLine"> The maximum number of Fibonacci numbers to generate. </param>
-		public FibonacciTextReader(int maxLine)
+        public FibonacciTextReader(int maxLine)
         {
             this.maxLine = maxLine;
             this.currentLine = 1;
+        }
+
+        /// <summary>
+        /// Find and calculate the current line's fibonacci number.
+        /// </summary>
+        /// <returns>
+        /// A string that has the current line's fibonacci number. If the maximum line is less then 1
+        /// or if it is less then currentline, it will return null.
+        /// </returns>
+        public override string ReadLine()
+        {
+            // Check if the maxline is less then 1 or if currentline > max line return null
+
+            // Check if the currentLine is 1, if so return 0 since it is at the first line
+
+            // Check if the currentLine is 2, if so return 1 since it is the second line
+
+            // if the currentline > 3, loop to calculate the fibonacci number
+
+            // Returning the currentline's fibonacci number
+            return "";
         }
     }
 }
