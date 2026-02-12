@@ -41,18 +41,43 @@ public class FibonacciTextReader : TextReader
         /// A string that has the current line's fibonacci number. If the maximum line is less then 1
         /// or if it is less then currentline, it will return null.
         /// </returns>
-        public override string ReadLine()
+        public override string? ReadLine()
         {
+            BigInteger previous = 0;
+            BigInteger current = 1;
+            BigInteger fibonacciNumber = 0;
+
             // Check if the maxline is less then 1 or if currentline > max line return null
+            if (this.maxLine < 1 || this.currentLine > this.maxLine)
+            {
+                return null;
+            }
 
             // Check if the currentLine is 1, if so return 0 since it is at the first line
+            else if (this.currentLine == 1)
+            {
+                fibonacciNumber = 0;
+            }
 
             // Check if the currentLine is 2, if so return 1 since it is the second line
-
-            // if the currentline > 3, loop to calculate the fibonacci number
+            else if (this.currentLine == 2)
+            {
+                fibonacciNumber = 1;
+            }
+            else // if the currentline > 3, loop to calculate the fibonacci number
+            {
+                // It will loop until it find the appropriate fibonacci number for the current line
+                for (int i = 3; i <= this.currentLine; i++)
+                {
+                    fibonacciNumber = previous + current;
+                    previous = current;
+                    current = fibonacciNumber;
+                }
+            }
 
             // Returning the currentline's fibonacci number
-            return "";
+            this.currentLine++;
+            return fibonacciNumber.ToString();
         }
     }
 }
