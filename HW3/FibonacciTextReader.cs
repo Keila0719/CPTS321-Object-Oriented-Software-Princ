@@ -41,7 +41,7 @@ using static System.Windows.Forms.LinkLabel;
         /// A string that has the current line's fibonacci number. If the maximum line is less then 1
         /// or if it is less then currentline, it will return null.
         /// </returns>
-        public override string? ReadLine()
+        public override string ReadLine()
         {
             BigInteger previous = 0;
             BigInteger current = 1;
@@ -88,11 +88,23 @@ using static System.Windows.Forms.LinkLabel;
         /// </returns>
         public override string ReadToEnd()
         {
+            StringBuilder stringBuilder = new StringBuilder();
+
             // Check if the max line is at least 1, if not it will return a null
+            if (this.maxLine < 1)
+            {
+                return null;
+            }
 
             // Loop and call ReadLine() while currentline is less then or equal to maxLine
+            while (this.currentLine <= this.maxLine)
+            {
+                // Call the Readline and print the value to the	text file
+                stringBuilder.Append(this.currentLine + ": " + this.ReadLine() + "\r\n");
+            }
 
-            // Return the fibonacci strings
+            // return the fibonacci strings
+            return stringBuilder.ToString();
         }
     }
 }
