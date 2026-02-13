@@ -1,9 +1,7 @@
-﻿// <copyright file="FibonacciTextReader.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
+﻿// <copyright file="FibonacciTextReader.cs" company="Keila Holcombe 011896868">
+// Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-namespace HW3
-{
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,6 +10,8 @@ using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using static System.Windows.Forms.LinkLabel;
 
+namespace HW3
+{
     /// <summary>
     /// Contains methods to generate Fibonacci numbers.
     /// </summary>

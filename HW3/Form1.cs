@@ -1,10 +1,11 @@
-// <copyright file="Form1.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
+// <copyright file="Form1.cs" company="Keila Holcombe 011896868">
+// Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+
+using System.Text;
+
 namespace HW3
 {
-    using System.Text;
-
     /// <summary>
     /// Represents the menu of the notepad application with the UI that allows user to navigate the application.
     /// </summary>

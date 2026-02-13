@@ -1,13 +1,13 @@
-﻿// <copyright file="Tests.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
+﻿// <copyright file="Tests.cs" company="Keila Holcombe 011896868">
+// Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+
+using System.Text;
+using HW3;
+using NUnit.Framework.Internal;
 
 namespace HW3Test
 {
-    using System.Text;
-    using HW3;
-    using NUnit.Framework.Internal;
-
     /// <summary>
     /// Contains the tests of normal, boundary, and error case to test if the methods works as intended.
     /// </summary>
