@@ -1,7 +1,7 @@
 ﻿// <copyright file="Tests.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
-
+#pragma warning disable CA1416
 using System.Text;
 using HW3;
 using NUnit.Framework.Internal;
