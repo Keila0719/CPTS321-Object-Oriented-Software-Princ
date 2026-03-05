@@ -3,7 +3,7 @@
 // </copyright>
 namespace SpreadsheetEngine
 {
-	using System;
+    using System;
 	using System.Collections.Generic;
 	using System.ComponentModel;
 	using System.Text;
@@ -19,9 +19,17 @@ namespace SpreadsheetEngine
 		/// </summary>
 		private class SpreadsheetCell : Cell
 		{
-			public SpreadsheetCell(int currentRow, int currentColmn) : base(currentRow, currentColmn) { }
+			/// <summary>
+			/// Initialize the SpreadsheetCell by calling the base class.
+			/// </summary>
+			/// <param name="currentRow">The number of the current row.</param>
+			/// <param name="currentColumn">The number of the current column.</param>
+			public SpreadsheetCell(int currentRow, int currentColumn) : base(currentRow, currentColumn) { }
 
-
+			/// <summary>
+			/// Sets the current's cell's value as the new value.
+			/// </summary>
+			/// <param name="newValue"> New string of the value that will be set to the cell's value.</param>
 			public void SetValue(string newValue)
 			{
 				this.value = newValue;
@@ -35,6 +43,9 @@ namespace SpreadsheetEngine
 		/// </summary>
 		private Cell[,] cells;
 
+		/// <summary>
+		/// Initializing the event of PropertyChangedEventHandler.
+		/// </summary>
 		public event PropertyChangedEventHandler CellPropertyChanged = delegate { };
 
 		/// <summary>
@@ -63,7 +74,14 @@ namespace SpreadsheetEngine
 			}
 		}
 
+		/// <summary>
+		/// Gets the row count of the spreadsheet.
+		/// </summary>
 		public int RowCount { get; }
+
+		/// <summary>
+		/// Gets the column of the spreadsheet.
+		/// </summary>
 		public int ColumnCount { get; }
 
 		/// <summary>
@@ -136,7 +154,12 @@ namespace SpreadsheetEngine
 			return this.GetCell(rowIndex, columnIndex);
 		}
 
-		// Got some guidence from Professor Venera :D
+		/// <summary>
+		/// Spreadsheet event handler that will handle the text and value setters.
+		/// For this section, I have got some guidence from Professor Venera.
+		/// </summary>
+		/// <param name="sender"> The cell that has changed.</param>
+		/// <param name="e">The changing property.</param>
 		private void Spreadsheet_PropertyChanged(object sender, PropertyChangedEventArgs e)
 		{
 			// Get the cell from the sender
