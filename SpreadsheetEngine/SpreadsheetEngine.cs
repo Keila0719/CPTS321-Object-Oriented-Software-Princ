@@ -153,53 +153,56 @@ namespace SpreadsheetEngine
                 return null;
             }
 
-			// Return the cell at the position by calling the other GetCell method
-			return this.GetCell(rowIndex, columnIndex);
-		}
+            // Return the cell at the position by calling the other GetCell method
+            return this.GetCell(rowIndex, columnIndex);
+        }
 
-		/// <summary>
-		/// Spreadsheet event handler that will handle the text and value setters.
-		/// For this section, I have got some guidence from Professor Venera.
-		/// </summary>
-		/// <param name="sender"> The cell that has changed.</param>
-		/// <param name="e">The changing property.</param>
-		private void Spreadsheet_PropertyChanged(object sender, PropertyChangedEventArgs e)
-		{
-			// Get the cell from the sender
-			SpreadsheetCell cell = (SpreadsheetCell)sender;
+        /// <summary>
+        /// Spreadsheet event handler that will handle the text and value setters.
+        /// For this section, I have got some guidence from Professor Venera.
+        /// </summary>
+        /// <param name="sender"> The cell that has changed.</param>
+        /// <param name="e">The changing property.</param>
+        private void Spreadsheet_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            // Get the cell from the sender
+            SpreadsheetCell cell = (SpreadsheetCell)sender;
 
-			// Store the new text of this cell
-			string newText = cell.Text;
+            // Store the new text of this cell
+            string newText = cell.Text;
 
-			// Check if the newtext is the same as the current one
-			if (cell.Value != newText)
-			{
-				// Check if this cell's text starts with '='. Otherwise, the value must be computed based on the formula that comes after the '='
-				if (!string.IsNullOrEmpty(cell.Text))
-				{
-					if (cell.Text.Substring(0, 1).Equals("="))
-					{
-						// Get the rest of the text after '='
-						string text = cell.Text.Substring(1);
-						SpreadsheetCell referenceCell = (SpreadsheetCell)GetCell(text);
-						// Check if that referenced cell exist
-						if (referenceCell != null)
-						{
-							// Get the referenced cell value by calling the GetCell method
-							newText = GetCell(text).Value;
-						}
-						else
-						{
-							// IF the referenced cell does not exist, make the text as empty
-							newText = string.Empty;
-						}
-					}
-				}
-				// Store the new text to the cell's value
-				cell.SetValue(newText);
-			}
-			// After changing the value of the cell, call the event
-			this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
-		}
-	}
+            // Check if the newtext is the same as the current one
+            if (cell.Value != newText)
+            {
+                // Check if this cell's text starts with '='. Otherwise, the value must be computed based on the formula that comes after the '='
+                if (!string.IsNullOrEmpty(cell.Text))
+                {
+                    if (cell.Text.Substring(0, 1).Equals("="))
+                    {
+                        // Get the rest of the text after '='
+                        string text = cell.Text.Substring(1);
+                        SpreadsheetCell referenceCell = (SpreadsheetCell)this.GetCell(text);
+
+                        // Check if that referenced cell exist
+                        if (referenceCell != null)
+                        {
+                            // Get the referenced cell value by calling the GetCell method
+                            newText = this.GetCell(text).Value;
+                        }
+                        else
+                        {
+                            // IF the referenced cell does not exist, make the text as empty
+                            newText = string.Empty;
+                        }
+                    }
+                }
+
+                // Store the new text to the cell's value
+                cell.SetValue(newText);
+            }
+
+            // After changing the value of the cell, call the event
+            this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
+        }
+    }
 }

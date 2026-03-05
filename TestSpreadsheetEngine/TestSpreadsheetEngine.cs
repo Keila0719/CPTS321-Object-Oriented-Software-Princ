@@ -115,8 +115,8 @@ namespace TestSpreadsheetEngine
 		public void TestSetValueOutBoundary()
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
-			// Set the cell at 5,5 to '=Z102', something that is out of the boundary
-			spreadsheet.GetCell(5, 5).Text = "=Z102";
+            // Set the cell at 5,5 to '=Z102', something that is out of the boundary
+            spreadsheet.GetCell(5, 5).Text = "=Z102";
 
 			// Check the Cell at 5,5
 			Assert.That(spreadsheet.GetCell(5, 5).Value, Is.EqualTo(string.Empty));
