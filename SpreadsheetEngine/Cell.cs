@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿// <copyright file="Cell.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SpreadsheetEngine
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+
     /// <summary>
     /// Represets an abstract class of Cells which provides the base structure 
     /// of when dealing with cells. Stores the text and value for a single cell.
@@ -22,12 +26,13 @@ namespace SpreadsheetEngine
 
         public event PropertyChangedEventHandler PropertyChanged = delegate{ };
 
-		/// <summary>
-		/// Initializes the protected variables declared in the class.
-		/// </summary>
-		/// <param name="rowIndex"> The index of the cell's row.</param>
-		/// <param name="columnIndex"> The index of the cell's column.</param>
-		protected Cell(int rowIndex, int columnIndex)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Cell"/> class.
+        /// Initializes the protected variables declared in the class.
+        /// </summary>
+        /// <param name="rowIndex"> The index of the cell's row.</param>
+        /// <param name="columnIndex"> The index of the cell's column.</param>
+        protected Cell(int rowIndex, int columnIndex)
         {
             // Initialize each variables
             this.RowIndex = rowIndex;
@@ -36,18 +41,18 @@ namespace SpreadsheetEngine
             this.value = string.Empty;
         }
 
-		/// <summary>
-		/// Gets the number that the RowIndex is currently storing.
-		/// </summary>
-		public int RowIndex { get; }
-
-		/// <summary>
-		/// Gets the number that the ColumnIndex is currently storing.
-		/// </summary>
-		public int ColumnIndex { get; }
+        /// <summary>
+        /// Gets the number that the RowIndex is currently storing.
+        /// </summary>
+        public int RowIndex { get; }
 
         /// <summary>
-        /// Gets the text variable or sets the text variable after checking with the value.
+        /// Gets the number that the ColumnIndex is currently storing.
+        /// </summary>
+        public int ColumnIndex { get; }
+
+        /// <summary>
+        /// Gets or sets the text variable or sets the text variable after checking with the value.
         /// </summary>
         public string Text
         {

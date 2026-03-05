@@ -9,15 +9,15 @@ namespace Spreadsheet_Keila_Holcombe
 
     public partial class Form1 : Form
     {
-		private Spreadsheet spreadsheet;
-		public Form1()
+        private Spreadsheet spreadsheet;
+        public Form1()
         {
             this.spreadsheet = new Spreadsheet(50, 26);
 
             InitializeComponent();
             this.InitializeDataGrid();
-			this.spreadsheet.CellPropertyChanged += this.CellPropertyChanged;
-		}
+            this.spreadsheet.CellPropertyChanged += this.CellPropertyChanged;
+        }
 
         /// <summary>
         /// Initializes the data grid view. Clear what the grid has for column and row. 
@@ -58,23 +58,52 @@ namespace Spreadsheet_Keila_Holcombe
             }
         }
 
-		/// <summary>
-		/// For the following code, I referenced:
-		/// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.cells?view=windowsdesktop-10.0
-		/// </summary>
-		/// <param name="sender"></param>
-		/// <param name="e"></param>
-		private void CellPropertyChanged(object sender, PropertyChangedEventArgs e)
-		{
-			Cell currentCell = (Cell)sender;
-			int row = currentCell.RowIndex;
-			int column = currentCell.ColumnIndex;
-			// Check if the property name of e is value or text
-			if (e.PropertyName == "Value")
-			{
-				this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
-			}
-		}
+        /// <summary>
+        /// Demo button that will demonstrate the work done for this project.
+        /// </summary>
+        /// <param name="sender"> Object of the button.</param>
+        /// <param name="e">Event data of the button clicked.</param>
+        private void DemoButton(object sender, EventArgs e)
+        {
+            Random rand = new Random();
 
-	}
+            // Get 50 random position and declare them as "Hello World"
+            for (int i = 0; i < 50; i++)
+            {
+                int randomRow = rand.Next(0, 50);
+                int randomCol = rand.Next(0, 26);
+                this.spreadsheet.GetCell(randomRow, randomCol).Text = "Hello World";
+            }
+
+            // Set all cells in column B to "This is cell B#" where # is the number.
+            for (int i = 0; i < 50; i++)
+            {
+                this.spreadsheet.GetCell(i, 1).Text = "This is cell B" + (i + 1);
+            }
+
+            // Then set all the cell in A to "=B#"
+            for (int i = 0; i < 50; i++)
+            {
+                this.spreadsheet.GetCell(i, 0).Text = "=B" + (i + 1);
+            }
+        }
+
+        /// <summary>
+        /// For the following code, I referenced:
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.cells?view=windowsdesktop-10.0
+        /// </summary>
+        /// <param name="sender">Object of the Cell.</param>
+        /// <param name="e"> The changed value.</param>
+        private void CellPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            Cell currentCell = (Cell)sender;
+            int row = currentCell.RowIndex;
+            int column = currentCell.ColumnIndex;
+            // Check if the property name of e is value or text
+            if (e.PropertyName == "Value")
+            {
+                this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
+            }
+        }
+    }
 }
