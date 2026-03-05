@@ -1,13 +1,24 @@
+// <copyright file="Form1.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 namespace Spreadsheet_Keila_Holcombe
 {
-	public partial class Form1 : Form
-	{
+    using System.ComponentModel;
+    using System.Security.Cryptography;
+    using SpreadsheetEngine;
+
+    public partial class Form1 : Form
+    {
+		private Spreadsheet spreadsheet;
 		public Form1()
-		{
-			InitializeComponent();
-			InitializeDataGrid();
+        {
+            this.spreadsheet = new Spreadsheet(50, 26);
+
+            InitializeComponent();
+            this.InitializeDataGrid();
+			this.spreadsheet.CellPropertyChanged += this.CellPropertyChanged;
 		}
-    
+
         /// <summary>
         /// Initializes the data grid view. Clear what the grid has for column and row. 
         /// Then add 26 colums with their name being from A - Z and also
@@ -17,33 +28,59 @@ namespace Spreadsheet_Keila_Holcombe
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.headercell?view=windowsdesktop-10.0
         /// </summary>
         public void InitializeDataGrid()
-		{
-			// Clear what the grid had for column and row
-			dataGridView1.Columns.Clear();
-			dataGridView1.Rows.Clear();
+        {
+            // Clear what the grid had for column and row
+            dataGridView1.Columns.Clear();
+            dataGridView1.Rows.Clear();
 
-			dataGridView1.Size = new Size(300, 200);
+            dataGridView1.Size = new Size(300, 200);
 
-			dataGridView1.ColumnCount = 26;
+            // Create A-Z columns
+            this.dataGridView1.ColumnCount = 26;
 
-			// Set the column header names A-Z
-			for (int i = 0; i < 26; i++)
-			{
-				// inserting letters with ASCII numbers
-				char letter = (char)(65 + i);
-				dataGridView1.Columns[i].Name = letter.ToString();
-			}
+            // Set the column header names A-Z
+            for (int i = 0; i < 26; i++)
+            {
+                // inserting letters with ASCII numbers
+                char letter = (char)(65 + i);
+                dataGridView1.Columns[i].Name = letter.ToString();
+            }
 
-			// Create 1 - 50 rows
-			dataGridView1.RowCount = 50;
-			dataGridView1.RowHeadersVisible = true;
+            // Create 1 - 50 rows
+            this.dataGridView1.RowCount = 50;
+            this.dataGridView1.RowHeadersVisible = true;
 
-			// Set the column header names 1 - 50 rows
+            // Set the column header names 1 - 50 rows
+            for (int i = 0; i < 50; i++)
+            {
+                // inserting letters with ASCII numbers
+                this.dataGridView1.Rows[i].HeaderCell.Value = i.ToString();
+            }
+        }
+
+        private void DemoButton(object sender, EventArgs e)
+        {
+			Random rand = new Random();
+			// Get 50 random position and declare them as "Hello World"
 			for (int i = 0; i < 50; i++)
-			{
-				// inserting letters with ASCII numbers
-				dataGridView1.Rows[i].HeaderCell.Value = (i + 1).ToString();
+            {
+                int randomRow = rand.Next(0, 50);
+                int randomCol = rand.Next(0, 26);
+                this.spreadsheet.GetCell(randomRow, randomCol).Text = "Hello World";
 			}
-		}
+
+			// Set all cells in column B to "This is cell B#" where # is the number.
+			for (int i = 0; i < 50; i++)
+            {
+                this.spreadsheet.GetCell(i, 1).Text = "This is cell B" + (i+1);
+            }
+
+            // Then set all the cell in A to "=B#"
+            for (int i = 0; i < 50; i++)
+            {
+                this.spreadsheet.GetCell(i, 0).Text = "=B" + (i + 1);
+            }
+        }
+
 	}
 }
