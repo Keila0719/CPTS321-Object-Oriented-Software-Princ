@@ -1,5 +1,5 @@
-// <copyright file="Form1.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
+// <copyright file="Spreadsheet.cs" company="Keila Holcombe 011896868">
+// Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 namespace Spreadsheet_Keila_Holcombe
 {
@@ -7,14 +7,21 @@ namespace Spreadsheet_Keila_Holcombe
     using System.Security.Cryptography;
     using SpreadsheetEngine;
 
+    /// <summary>
+    /// Represents the main form the spreadsheet applications and helps assist with the UI.
+    /// </summary>
     public partial class Form1 : Form
     {
         private Spreadsheet spreadsheet;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Form1"/> class.
+        /// </summary>
         public Form1()
         {
             this.spreadsheet = new Spreadsheet(50, 26);
 
-            InitializeComponent();
+            this.InitializeComponent();
             this.InitializeDataGrid();
             this.spreadsheet.CellPropertyChanged += this.CellPropertyChanged;
         }
@@ -30,10 +37,10 @@ namespace Spreadsheet_Keila_Holcombe
         public void InitializeDataGrid()
         {
             // Clear what the grid had for column and row
-            dataGridView1.Columns.Clear();
-            dataGridView1.Rows.Clear();
+            this.dataGridView1.Columns.Clear();
+            this.dataGridView1.Rows.Clear();
 
-            dataGridView1.Size = new Size(300, 200);
+            this.dataGridView1.Size = new Size(300, 200);
 
             // Create A-Z columns
             this.dataGridView1.ColumnCount = 26;
@@ -43,7 +50,7 @@ namespace Spreadsheet_Keila_Holcombe
             {
                 // inserting letters with ASCII numbers
                 char letter = (char)(65 + i);
-                dataGridView1.Columns[i].Name = letter.ToString();
+                this.dataGridView1.Columns[i].Name = letter.ToString();
             }
 
             // Create 1 - 50 rows
@@ -54,7 +61,7 @@ namespace Spreadsheet_Keila_Holcombe
             for (int i = 0; i < 50; i++)
             {
                 // inserting letters with ASCII numbers
-                this.dataGridView1.Rows[i].HeaderCell.Value = i.ToString();
+                this.dataGridView1.Rows[i].HeaderCell.Value = (i+1).ToString();
             }
         }
 
@@ -84,7 +91,7 @@ namespace Spreadsheet_Keila_Holcombe
             // Then set all the cell in A to "=B#"
             for (int i = 0; i < 50; i++)
             {
-                this.spreadsheet.GetCell(i, 0).Text = "=B" + (i + 1);
+                this.spreadsheet.GetCell(i, 0).Text = "=B" + i;
             }
         }
 

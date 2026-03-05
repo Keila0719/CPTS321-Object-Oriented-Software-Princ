@@ -1,71 +1,56 @@
-﻿// <copyright file="Cell.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
+﻿// <copyright file="Cell.cs" company="Keila Holcombe 011896868">
+// Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace SpreadsheetEngine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-
     /// <summary>
     /// Represets an abstract class of Cells which provides the base structure 
     /// of when dealing with cells. Stores the text and value for a single cell.
     /// </summary>
-    public abstract class Cell : INotifyPropertyChanged
+    public abstract class Cell(int rowIndex, int columnIndex) : INotifyPropertyChanged
     {
-        /// <summary>
-        /// Stores the string of text. Represents the exact text that was entered into the cell.
-        /// </summary>
-        protected string text;
-
         /// <summary>
         /// Stores the string of values. Represents the evaluated value of the cell.
         /// </summary>
-        protected string value;
+        protected string value = string.Empty;
 
-        public event PropertyChangedEventHandler PropertyChanged = delegate{ };
+        // Backing event field for PropertyChanged
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Cell"/> class.
-        /// Initializes the protected variables declared in the class.
-        /// </summary>
-        /// <param name="rowIndex"> The index of the cell's row.</param>
-        /// <param name="columnIndex"> The index of the cell's column.</param>
-        protected Cell(int rowIndex, int columnIndex)
-        {
-            // Initialize each variables
-            this.RowIndex = rowIndex;
-            this.ColumnIndex = columnIndex;
-            this.text = string.Empty;
-            this.value = string.Empty;
-        }
+        /// <inheritdoc/>
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         /// <summary>
         /// Gets the number that the RowIndex is currently storing.
         /// </summary>
-        public int RowIndex { get; }
+        public int RowIndex { get; } = rowIndex;
 
         /// <summary>
         /// Gets the number that the ColumnIndex is currently storing.
         /// </summary>
-        public int ColumnIndex { get; }
+        public int ColumnIndex { get; } = columnIndex;
+
+        private string text = string.Empty;
 
         /// <summary>
         /// Gets or sets the text variable or sets the text variable after checking with the value.
         /// </summary>
         public string Text
         {
-            get
-            {
-                return this.text;
-            }
+            get => this.text;
 
             set
             {
-                if (this.text == value) { return; }
-                this.text = value;
-                this.PropertyChanged(this, new PropertyChangedEventArgs("Text"));
+                if (this.text == value)
+                {
+                    return;
+                }
+
+                text = value;
+                this.OnPropertyChanged(nameof(this.Text));
             }
         }
 
@@ -75,6 +60,12 @@ namespace SpreadsheetEngine
         public string Value
         {
             get { return this.value; }
+        }
+
+        // Protected method to raise the event
+        protected void OnPropertyChanged(string propertyName)
+        {
+            this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

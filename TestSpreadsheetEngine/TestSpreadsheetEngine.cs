@@ -1,16 +1,10 @@
-﻿
-namespace TestSpreadsheetEngine
+﻿namespace TestSpreadsheetEngine
 {
 	using NUnit.Framework;
 	using SpreadsheetEngine;
 	public class Tests
 	{
-		private Spreadsheet spreadsheet;
-
-		[SetUp]
-		public void Setup()
-		{
-		}
+		private Spreadsheet? spreadsheet;
 
 		/// <summary>
 		/// Testing normal case of the GetCell(int row, int col) method by using position inside the 
@@ -21,7 +15,7 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Get the cell at position 3, 5
-			Cell testingCell = spreadsheet.GetCell(3, 5);
+			Cell? testingCell = spreadsheet.GetCell(3, 5);
 			Assert.That(testingCell, Is.Not.Null);
 		}
 
@@ -34,7 +28,7 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Get the cell at position 0, 0
-			Cell testingCell = spreadsheet.GetCell(0, 0);
+			Cell? testingCell = spreadsheet.GetCell(0, 0);
 			Assert.That(testingCell, Is.Not.Null);
 		}
 
@@ -47,7 +41,7 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Get the cell outside of the boundary
-			Cell testingCell = spreadsheet.GetCell(-10, -5);
+			Cell?	 testingCell = spreadsheet.GetCell(-10, -5);
 			Assert.That(testingCell, Is.Null);
 		}
 
@@ -60,7 +54,7 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Get the cell with a valid name
-			Cell testingCell = spreadsheet.GetCell("A1");
+			Cell? testingCell = spreadsheet.GetCell("A1");
 			Assert.That(testingCell, Is.Not.Null);
 		}
 
@@ -73,7 +67,7 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Get the cell with an invalid name
-			Cell testingCell = spreadsheet.GetCell("AA90");
+			Cell? testingCell = spreadsheet.GetCell("AA90");
 			Assert.That(testingCell, Is.Null);
 		}
 
@@ -86,7 +80,7 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Get the cell empty name
-			Cell testingCell = spreadsheet.GetCell("");
+			Cell? testingCell = spreadsheet.GetCell("");
 			Assert.That(testingCell, Is.Null);
 		}
 
@@ -99,12 +93,16 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// Let's set the cell at 'A1' as TEst
-			spreadsheet.GetCell("A1").Text = "Test";
+			var cellA1 = spreadsheet.GetCell("A1");
+			Assert.That(cellA1, Is.Not.Null);
+			cellA1!.Text = "Test";
 			// Next, let's set the cell at 5, 5 as '=A1' to see if it was able to copy the value from position A1
-			spreadsheet.GetCell(5, 5).Text = "=A1";
+			var cell55 = spreadsheet.GetCell(5, 5);
+			Assert.That(cell55, Is.Not.Null);
+			cell55!.Text = "=A1";
 
 			// Check if the Cell at 5,5 was actually able to store the value from A1
-			Assert.That(spreadsheet.GetCell(5, 5).Value, Is.EqualTo("Test"));
+			Assert.That(cell55.Value, Is.EqualTo("Test"));
 		}
 
 		/// <summary>
@@ -116,10 +114,12 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             // Set the cell at 5,5 to '=Z102', something that is out of the boundary
-            spreadsheet.GetCell(5, 5).Text = "=Z102";
+            var cell55 = spreadsheet.GetCell(5, 5);
+			Assert.That(cell55, Is.Not.Null);
+            cell55!.Text = "=Z102";
 
 			// Check the Cell at 5,5
-			Assert.That(spreadsheet.GetCell(5, 5).Value, Is.EqualTo(string.Empty));
+			Assert.That(cell55.Value, Is.EqualTo(string.Empty));
 		}
 
 		/// <summary>
@@ -131,10 +131,12 @@ namespace TestSpreadsheetEngine
 		{
 			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 			// let's set the cell at 5, 5 as '=', to an empty equal sign
-			spreadsheet.GetCell(5, 5).Text = "=";
+			var cell55 = spreadsheet.GetCell(5, 5);
+			Assert.That(cell55, Is.Not.Null);
+			cell55!.Text = "=";
 
 			// Check the Cell at 5,5
-			Assert.That(spreadsheet.GetCell(5, 5).Value, Is.EqualTo(string.Empty));
+			Assert.That(cell55.Value, Is.EqualTo(string.Empty));
 		}
 	}
 }

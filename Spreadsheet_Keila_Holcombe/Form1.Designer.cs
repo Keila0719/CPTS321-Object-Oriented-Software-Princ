@@ -55,7 +55,7 @@
             button1.Name = "button1";
             button1.Size = new Size(800, 31);
             button1.TabIndex = 1;
-            button1.Text = "button1";
+            button1.Text = "Demo Button";
             button1.UseVisualStyleBackColor = true;
             button1.Click += DemoButton;
             // 

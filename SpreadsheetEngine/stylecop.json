@@ -1,17 +1,16 @@
 ﻿{
+  // ACTION REQUIRED: This file was automatically added to your project, but it will not take effect until additional steps are taken to enable it. See the
+  // following page for additional information: https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/EnableConfiguration.md
   "$schema": "https://raw.githubusercontent.com/DotNetAnalyzers/StyleCopAnalyzers/master/StyleCop.Analyzers/StyleCop.Analyzers/Settings/stylecop.schema.json",
   "settings": {
     "documentationRules": {
-      "companyName": "Tunnel Vision Laboratories, LLC",
-      "copyrightText": "Copyright (c) {companyName}. All Rights Reserved.\r\nLicensed under the MIT License. See LICENSE in the project root for license information.",
-      "xmlHeader": false,
-      "fileNamingConvention": "metadata"
+      "companyName": "Keila Holcombe 011896868",
+      "copyrightText": "Copyright (c) Keila Holcombe. All rights reserved.",
+      "documentPrivateElements": true,
+      "documentPrivateFields": true
     },
-    "layoutRules": {
-      "newlineAtEndOfFile": "require"
-    },
-    "namingRules": {
-      "tupleElementNameCasing": "camelCase"
+    "orderingRules": {
+      "usingDirectivesPlacement": "outsideNamespace"
     }
   }
 }

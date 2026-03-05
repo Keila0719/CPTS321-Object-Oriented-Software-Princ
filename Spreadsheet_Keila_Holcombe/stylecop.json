@@ -4,8 +4,8 @@
   "$schema": "https://raw.githubusercontent.com/DotNetAnalyzers/StyleCopAnalyzers/master/StyleCop.Analyzers/StyleCop.Analyzers/Settings/stylecop.schema.json",
   "settings": {
     "documentationRules": {
-      "companyName": "Keila Holcombe 11896868",
-      "copyrightText": "Copyright (c) {Keila Holcombe}. All rights reserved.",
+      "companyName": "Keila Holcombe 011896868",
+      "copyrightText": "Copyright (c) Keila Holcombe. All rights reserved.",
       "documentPrivateElements": true,
       "documentPrivateFields": true
     },

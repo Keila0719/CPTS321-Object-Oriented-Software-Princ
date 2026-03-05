@@ -1,53 +1,25 @@
-﻿// <copyright file="SpreadsheetEngine.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
+﻿// <copyright file="Spreadsheet.cs" company="Keila Holcombe 011896868">
+// Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Text;
+using static System.Net.Mime.MediaTypeNames;
+
 namespace SpreadsheetEngine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.Text;
-    using static System.Net.Mime.MediaTypeNames;
-
     /// <summary>
     /// Store the 2D array of cells in the spreadsheet.
     /// </summary>
     public class Spreadsheet
     {
         /// <summary>
-        /// Manages the cell class by inheriting that class and allowing setting values.
-        /// </summary>
-        private class SpreadsheetCell : Cell
-        {
-            /// <summary>
-            /// Initializes a new instance of the <see cref="SpreadsheetCell"/> class.
-            /// Initialize the SpreadsheetCell by calling the base class.
-            /// </summary>
-            /// <param name="currentRow">The number of the current row.</param>
-            /// <param name="currentColumn">The number of the current column.</param>
-            public SpreadsheetCell(int currentRow, int currentColumn) : base(currentRow, currentColumn) { }
-
-            /// <summary>
-            /// Sets the current's cell's value as the new value.
-            /// </summary>
-            /// <param name="newValue"> New string of the value that will be set to the cell's value.</param>
-            public void SetValue(string newValue)
-            {
-                this.value = newValue;
-            }
-        }
-
-        /// <summary>
         /// Create an 2d array where it will store the SpreadSheetCell for each position.
         /// The website that I referenced:
         /// https://stackoverflow.com/questions/549399/c-sharp-creating-an-array-of-arrays
         /// </summary>
-        private Cell[,] cells;
-
-        /// <summary>
-        /// Initializing the event of PropertyChangedEventHandler.
-        /// </summary>
-        public event PropertyChangedEventHandler CellPropertyChanged = delegate { };
+        private readonly Cell[,] cells;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Spreadsheet"/> class.
@@ -72,6 +44,37 @@ namespace SpreadsheetEngine
                     // Got helped by Venera
                     this.cells[row, column].PropertyChanged += this.Spreadsheet_PropertyChanged;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Initializing the event of PropertyChangedEventHandler.
+        /// </summary>
+        public event PropertyChangedEventHandler CellPropertyChanged = static (sender, e) => { };
+
+        /// <summary>
+        /// Manages the cell class by inheriting that class and allowing setting values.
+        /// </summary>
+        private class SpreadsheetCell : Cell
+        {
+            /// <summary>
+            /// Initializes a new instance of the <see cref="SpreadsheetCell"/> class.
+            /// Initialize the SpreadsheetCell by calling the base class.
+            /// </summary>
+            /// <param name="currentRow">The number of the current row.</param>
+            /// <param name="currentColumn">The number of the current column.</param>
+            public SpreadsheetCell(int currentRow, int currentColumn)
+                : base(currentRow, currentColumn)
+            {
+            }
+
+            /// <summary>
+            /// Sets the current's cell's value as the new value.
+            /// </summary>
+            /// <param name="newValue"> New string of the value that will be set to the cell's value.</param>
+            public void SetValue(string newValue)
+            {
+                this.value = newValue;
             }
         }
 
@@ -124,7 +127,7 @@ namespace SpreadsheetEngine
             int rowIndex = 0;
 
             // Check how many letters we need to parse for.
-            int letterAmount = (ColumnCount / 26);
+            int letterAmount = (this.ColumnCount / 26);
 
             // Parsing the string to get the letter for column and number for row
             columnLetter = cellName.Substring(0, letterAmount);
@@ -163,10 +166,10 @@ namespace SpreadsheetEngine
         /// </summary>
         /// <param name="sender"> The cell that has changed.</param>
         /// <param name="e">The changing property.</param>
-        private void Spreadsheet_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void Spreadsheet_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             // Get the cell from the sender
-            SpreadsheetCell cell = (SpreadsheetCell)sender;
+            SpreadsheetCell cell = (SpreadsheetCell)sender!;
 
             // Store the new text of this cell
             string newText = cell.Text;
@@ -181,13 +184,13 @@ namespace SpreadsheetEngine
                     {
                         // Get the rest of the text after '='
                         string text = cell.Text.Substring(1);
-                        SpreadsheetCell referenceCell = (SpreadsheetCell)this.GetCell(text);
+                        SpreadsheetCell? referenceCell = this.GetCell(text) as SpreadsheetCell;
 
                         // Check if that referenced cell exist
                         if (referenceCell != null)
                         {
                             // Get the referenced cell value by calling the GetCell method
-                            newText = this.GetCell(text).Value;
+                            newText = this.GetCell(text)!.Value;
                         }
                         else
                         {
