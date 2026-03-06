@@ -1,11 +1,7 @@
 ﻿// <copyright file="Spreadsheet.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Text;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace SpreadsheetEngine
 {
@@ -101,7 +97,7 @@ namespace SpreadsheetEngine
             int rowIndex = 0;
 
             // Check how many letters we need to parse for.
-            int letterAmount = this.ColumnCount / 26;
+            int letterAmount = (int)Math.Ceiling(this.ColumnCount / 26.0);
 
             // Parsing the string to get the letter for column and number for row
             columnLetter = cellName.Substring(0, letterAmount);

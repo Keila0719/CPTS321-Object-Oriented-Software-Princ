@@ -1,8 +1,6 @@
 ﻿// <copyright file="Cell.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace SpreadsheetEngine
@@ -69,7 +67,7 @@ namespace SpreadsheetEngine
                 }
 
                 this.text = value;
-                this.OnPropertyChanged("Text");
+                this.OnPropertyChanged(nameof(this.Text));
             }
         }
 
