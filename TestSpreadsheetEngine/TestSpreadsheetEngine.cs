@@ -4,8 +4,6 @@
 	using SpreadsheetEngine;
 	public class Tests
 	{
-		private Spreadsheet? spreadsheet;
-
 		/// <summary>
 		/// Testing normal case of the GetCell(int row, int col) method by using position inside the 
 		/// boundary to see if we are able to access those cells.

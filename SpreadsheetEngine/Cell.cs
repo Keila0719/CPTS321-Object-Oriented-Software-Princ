@@ -8,17 +8,38 @@ using System.ComponentModel;
 namespace SpreadsheetEngine
 {
     /// <summary>
-    /// Represets an abstract class of Cells which provides the base structure 
+    /// Represets an abstract class of Cells which provides the base structure
     /// of when dealing with cells. Stores the text and value for a single cell.
     /// </summary>
-    public abstract class Cell(int rowIndex, int columnIndex) : INotifyPropertyChanged
+    public abstract class Cell : INotifyPropertyChanged
     {
         /// <summary>
         /// Stores the string of values. Represents the evaluated value of the cell.
         /// </summary>
-        protected string value = string.Empty;
+        #pragma warning disable SA1401 // Assignment requires protected field
+        protected string value;
+        #pragma warning restore SA1401
 
-        // Backing event field for PropertyChanged
+        /// <summary>
+        /// Stores the string of texts.
+        /// </summary>
+        #pragma warning disable SA1401 // Assignment requires protected field
+        protected string text;
+        #pragma warning restore SA1401
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Cell"/> class.
+        /// This will initialize the RowIndex and Column Index.
+        /// </summary>
+        /// <param name="rowIndex"> The number of row for the cell.</param>
+        /// <param name="columnIndex"> The number of column for the cell.</param>
+        protected Cell(int rowIndex, int columnIndex)
+        {
+            this.RowIndex = rowIndex;
+            this.ColumnIndex = columnIndex;
+            this.value = string.Empty;
+            this.text = string.Empty;
+        }
 
         /// <inheritdoc/>
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -26,14 +47,12 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Gets the number that the RowIndex is currently storing.
         /// </summary>
-        public int RowIndex { get; } = rowIndex;
+        public int RowIndex { get; }
 
         /// <summary>
         /// Gets the number that the ColumnIndex is currently storing.
         /// </summary>
-        public int ColumnIndex { get; } = columnIndex;
-
-        private string text = string.Empty;
+        public int ColumnIndex { get; }
 
         /// <summary>
         /// Gets or sets the text variable or sets the text variable after checking with the value.
@@ -49,8 +68,8 @@ namespace SpreadsheetEngine
                     return;
                 }
 
-                text = value;
-                this.OnPropertyChanged(nameof(this.Text));
+                this.text = value;
+                this.OnPropertyChanged("Text");
             }
         }
 
@@ -62,7 +81,10 @@ namespace SpreadsheetEngine
             get { return this.value; }
         }
 
-        // Protected method to raise the event
+        /// <summary>
+        /// Protected method to raise the event to notify the changes.
+        /// </summary>
+        /// <param name="propertyName"> The name of the property changed.</param>
         protected void OnPropertyChanged(string propertyName)
         {
             this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

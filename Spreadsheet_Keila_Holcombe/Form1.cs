@@ -1,17 +1,20 @@
 // <copyright file="Spreadsheet.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+using System.ComponentModel;
+using System.Security.Cryptography;
+using SpreadsheetEngine;
+
 namespace Spreadsheet_Keila_Holcombe
 {
-    using System.ComponentModel;
-    using System.Security.Cryptography;
-    using SpreadsheetEngine;
-
     /// <summary>
     /// Represents the main form the spreadsheet applications and helps assist with the UI.
     /// </summary>
     public partial class Form1 : Form
     {
+        /// <summary>
+        /// Access the object of spreadsheet.
+        /// </summary>
         private Spreadsheet spreadsheet;
 
         /// <summary>
@@ -27,12 +30,12 @@ namespace Spreadsheet_Keila_Holcombe
         }
 
         /// <summary>
-        /// Initializes the data grid view. Clear what the grid has for column and row. 
+        /// Initializes the data grid view. Clear what the grid has for column and row.
         /// Then add 26 colums with their name being from A - Z and also
         /// having 50 rows for each columns with the name being from 1 - 50.
         /// Referenced the following website to help implement the method:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewcolumn?view=windowsdesktop-10.0
-        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.headercell?view=windowsdesktop-10.0
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.headercell?view=windowsdesktop-10.0.
         /// </summary>
         public void InitializeDataGrid()
         {
@@ -61,7 +64,7 @@ namespace Spreadsheet_Keila_Holcombe
             for (int i = 0; i < 50; i++)
             {
                 // inserting letters with ASCII numbers
-                this.dataGridView1.Rows[i].HeaderCell.Value = (i+1).ToString();
+                this.dataGridView1.Rows[i].HeaderCell.Value = (i + 1).ToString();
             }
         }
 
@@ -97,7 +100,7 @@ namespace Spreadsheet_Keila_Holcombe
 
         /// <summary>
         /// For the following code, I referenced:
-        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.cells?view=windowsdesktop-10.0
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.cells?view=windowsdesktop-10.0.
         /// </summary>
         /// <param name="sender">Object of the Cell.</param>
         /// <param name="e"> The changed value.</param>
@@ -106,6 +109,7 @@ namespace Spreadsheet_Keila_Holcombe
             Cell currentCell = (Cell)sender;
             int row = currentCell.RowIndex;
             int column = currentCell.ColumnIndex;
+
             // Check if the property name of e is value or text
             if (e.PropertyName == "Value")
             {

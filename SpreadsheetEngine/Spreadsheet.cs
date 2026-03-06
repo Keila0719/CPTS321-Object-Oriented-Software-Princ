@@ -17,13 +17,13 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Create an 2d array where it will store the SpreadSheetCell for each position.
         /// The website that I referenced:
-        /// https://stackoverflow.com/questions/549399/c-sharp-creating-an-array-of-arrays
+        /// https://stackoverflow.com/questions/549399/c-sharp-creating-an-array-of-arrays.
         /// </summary>
         private readonly Cell[,] cells;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Spreadsheet"/> class.
-        /// Initializes the spreadsheet with the row count and column. Also 
+        /// Initializes the spreadsheet with the row count and column. Also initialize each cells.
         /// </summary>
         /// <param name="rows"> Number of total amount of rows the shreadsheet would have.</param>
         /// <param name="columns">Number of total amount of columns the shreadsheet would have.</param>
@@ -53,47 +53,21 @@ namespace SpreadsheetEngine
         public event PropertyChangedEventHandler CellPropertyChanged = static (sender, e) => { };
 
         /// <summary>
-        /// Manages the cell class by inheriting that class and allowing setting values.
-        /// </summary>
-        private class SpreadsheetCell : Cell
-        {
-            /// <summary>
-            /// Initializes a new instance of the <see cref="SpreadsheetCell"/> class.
-            /// Initialize the SpreadsheetCell by calling the base class.
-            /// </summary>
-            /// <param name="currentRow">The number of the current row.</param>
-            /// <param name="currentColumn">The number of the current column.</param>
-            public SpreadsheetCell(int currentRow, int currentColumn)
-                : base(currentRow, currentColumn)
-            {
-            }
-
-            /// <summary>
-            /// Sets the current's cell's value as the new value.
-            /// </summary>
-            /// <param name="newValue"> New string of the value that will be set to the cell's value.</param>
-            public void SetValue(string newValue)
-            {
-                this.value = newValue;
-            }
-        }
-
-        /// <summary>
-        /// Gets the row count of the spreadsheet.
-        /// </summary>
-        public int RowCount { get; }
-
-        /// <summary>
-        /// Gets the column of the spreadsheet.
+        /// Gets the number of columns in the spreadsheet.
         /// </summary>
         public int ColumnCount { get; }
+
+        /// <summary>
+        /// Gets the number of rows in the spreadsheet.
+        /// </summary>
+        public int RowCount { get; }
 
         /// <summary>
         /// Gets the cell at the position at the specified column and row indicies.
         /// </summary>
         /// <param name="rowIndex"> The index of row of the finding cell.</param>
         /// <param name="columnIndex">The index of column of the finding cell.</param>
-        /// <returns> returns the cell at the specific column and row indicies </returns>
+        /// <returns> returns the cell at the specific column and row indicies.</returns>
         public Cell? GetCell(int rowIndex, int columnIndex)
         {
             // Check if the current cell is within the boundrary.
@@ -110,10 +84,10 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// Gets the cell's name at the specified column and row indicies
+        /// Gets the cell's name at the specified column and row indicies.
         /// </summary>
         /// <param name="cellName"> The name of the cell.</param>
-        /// <returns> returns the cell by the name</returns>
+        /// <returns> returns the cell by the name.</returns>
         public Cell? GetCell(string cellName)
         {
             // Check if the string is empty or not. If empty, return null.
@@ -127,7 +101,7 @@ namespace SpreadsheetEngine
             int rowIndex = 0;
 
             // Check how many letters we need to parse for.
-            int letterAmount = (this.ColumnCount / 26);
+            int letterAmount = this.ColumnCount / 26;
 
             // Parsing the string to get the letter for column and number for row
             columnLetter = cellName.Substring(0, letterAmount);
@@ -190,7 +164,7 @@ namespace SpreadsheetEngine
                         if (referenceCell != null)
                         {
                             // Get the referenced cell value by calling the GetCell method
-                            newText = this.GetCell(text)!.Value;
+                            newText = referenceCell.Value;
                         }
                         else
                         {
@@ -206,6 +180,32 @@ namespace SpreadsheetEngine
 
             // After changing the value of the cell, call the event
             this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
+        }
+
+        /// <summary>
+        /// Manages the cell class by inheriting that class and allowing setting values.
+        /// </summary>
+        private class SpreadsheetCell : Cell
+        {
+            /// <summary>
+            /// Initializes a new instance of the <see cref="SpreadsheetCell"/> class.
+            /// Initialize the SpreadsheetCell by calling the base class.
+            /// </summary>
+            /// <param name="currentRow">The number of the current row.</param>
+            /// <param name="currentColumn">The number of the current column.</param>
+            public SpreadsheetCell(int currentRow, int currentColumn)
+                : base(currentRow, currentColumn)
+            {
+            }
+
+            /// <summary>
+            /// Sets the current's cell's value as the new value.
+            /// </summary>
+            /// <param name="newValue"> New string of the value that will be set to the cell's value.</param>
+            public void SetValue(string newValue)
+            {
+                this.value = newValue;
+            }
         }
     }
 }
