@@ -1,4 +1,4 @@
-﻿// <copyright file="BaseNodes.cs" company="Keila Holcombe 011896868">
+﻿// <copyright file="Node.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
@@ -14,6 +14,10 @@ namespace SpreadsheetEngine
     /// </summary>
     public abstract class Node
     {
-        
+        /// <summary>
+        /// Outline of the evaluate method so the other node class which is referencing this class can create and use.
+        /// </summary>
+        /// <returns> Evaluated value of the expression.</returns>
+        public abstract double Evaluate();
     }
 }
