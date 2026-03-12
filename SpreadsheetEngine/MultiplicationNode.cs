@@ -14,6 +14,22 @@ namespace SpreadsheetEngine
     /// </summary>
     internal class MultiplicationNode : OperatorNode
     {
-        
-    }
+		/// <summary>
+		/// Initializes the base by storing the character of operator that will store '*'
+		/// Initializes a new instance of the <see cref="MultiplicationNode"/> class.
+		/// </summary>
+		public MultiplicationNode(char operators)
+			: base(operators)
+		{
+		}
+
+		/// <summary>
+		/// Evaluates the expression of when the OperatorNode is a multiplication.
+		/// </summary>
+		/// <returns>Evaluated value of the expression.</returns>
+		public override double Evaluate()
+		{
+			return Left.Evaluate() * Right.Evaluate();
+		}
+	}
 }
