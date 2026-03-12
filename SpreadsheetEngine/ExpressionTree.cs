@@ -30,6 +30,15 @@ namespace SpreadsheetEngine
 			this.root = BuildExpressionTree(expression);
 		}
 
+        /// <summary>
+        /// Getter to get access to the variable dictionary.
+        /// </summary>
+        /// <returns> The current variable dictionary.</returns>
+		public Dictionary<string, double> GetVariable()
+		{
+			return this.variables;
+		}
+
 		/// <summary>
 		/// Initializes a new instance of the <see cref="ExpressionTree"/> class.
 		/// </summary>
@@ -38,6 +47,7 @@ namespace SpreadsheetEngine
         {
             this.root = BuildExpressionTree(expression);
         }
+
 
         /// <summary>
         /// Sets the specified variable within the ExpressionTree variables dictionary.
