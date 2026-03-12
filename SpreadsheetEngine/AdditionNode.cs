@@ -14,7 +14,21 @@ namespace SpreadsheetEngine
 	/// </summary>
 	internal class AdditionNode : OperatorNode
 	{
+		/// <summary>
+		/// Initializes a new instance of the <see cref="AdditionNode"/> class.
+		/// </summary>
+		public AdditionNode(char operators)
+			: base(operators)
+		{
+		}
 
-
+		/// <summary>
+		/// Evaluates the expression when the operatorNode stores an addition.
+		/// </summary>
+		/// <returns></returns>
+		public override double Evaluate()
+		{
+			return Left.Evaluate() + Right.Evaluate();
+		}
 	}
 }
