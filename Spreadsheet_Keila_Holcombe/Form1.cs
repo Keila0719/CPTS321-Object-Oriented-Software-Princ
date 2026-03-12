@@ -1,4 +1,4 @@
-// <copyright file="Spreadsheet.cs" company="Keila Holcombe 011896868">
+// <copyright file="Form1.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 using System.ComponentModel;
