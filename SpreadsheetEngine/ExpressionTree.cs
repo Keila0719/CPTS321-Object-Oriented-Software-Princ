@@ -65,8 +65,13 @@ namespace SpreadsheetEngine
         /// <returns> Value of the evaluated expression.</returns>
         public double? Evaluate()
         {
-            
-        }
+			if (this.root == null)
+			{
+				return null;
+			}
+
+			return this.root.Evaluate();
+		}
 
     }
 }
