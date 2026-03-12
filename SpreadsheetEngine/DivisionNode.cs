@@ -15,6 +15,23 @@ namespace SpreadsheetEngine
 	/// </summary>
 	internal class DivisionNode : OperatorNode
 	{
-		
+		/// <summary>
+		/// Initializes the base by storing the character of operators '/'.
+		/// Initializes a new instance of the <see cref="DivisionNode"/> class.
+		/// </summary>
+		public DivisionNode(char operators)
+			: base(operators)
+		{
+		}
+
+		/// <summary>
+		/// Evaluates the expression of when the OperatorNode is division.
+		/// </summary>
+		/// <returns> The value of the expression.</returns>
+		public override double Evaluate()
+		{
+			return Left.Evaluate() / Right.Evaluate();
+		}
+
 	}
 }

@@ -15,6 +15,7 @@ namespace SpreadsheetEngine
 	internal class AdditionNode : OperatorNode
 	{
 		/// <summary>
+		/// Initializes the base operator by the char operator which is '+'
 		/// Initializes a new instance of the <see cref="AdditionNode"/> class.
 		/// </summary>
 		public AdditionNode(char operators)
@@ -25,7 +26,7 @@ namespace SpreadsheetEngine
 		/// <summary>
 		/// Evaluates the expression when the operatorNode stores an addition.
 		/// </summary>
-		/// <returns></returns>
+		/// <returns> Value of the evaluated number of expression.</returns>
 		public override double Evaluate()
 		{
 			return Left.Evaluate() + Right.Evaluate();
