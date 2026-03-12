@@ -46,7 +46,8 @@ namespace SpreadsheetEngine
         /// <param name="variableValue"> Value of the variable.</param>
         public void SetVariable(string variableName, double variableValue)
         {
-        }
+			this.variables[variableName] = variableValue;
+		}
 
 		/// <summary>
 		/// Builds the expression tree from the expression that is inputted.
