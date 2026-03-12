@@ -14,6 +14,21 @@ namespace SpreadsheetEngine
     /// </summary>
     internal class SubtractionNode : OperatorNode
 	{
-        
+		/// <summary>
+		/// Initializes a new instance of the <see cref="SubtractionNode"/> class.
+		/// </summary>
+		public SubtractionNode(char operators)
+			: base(operators)
+		{
+		}
+
+		/// <summary>
+		/// Evaluates the expression when the Operatornode is a subtraction.
+		/// </summary>
+		/// <returns>Evaluated value of the expression.</returns>
+		public override double Evaluate()
+		{
+			return Left.Evaluate() - Right.Evaluate();
+		}
 	}
 }
