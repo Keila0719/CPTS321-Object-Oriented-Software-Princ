@@ -1,7 +1,6 @@
 ﻿// <copyright file="Menu.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
-using System;
 using SpreadsheetEngine;
 
 namespace ExpressionTreeMenu
@@ -22,7 +21,7 @@ namespace ExpressionTreeMenu
         /// </summary>
         public Menu()
         {
-            this.Expression = string.Empty;
+            this.Expression = "A1+B1+C1"; // Setting default expression
             this.expressionTree = new ExpressionTree(this.Expression);
         }
 
