@@ -1,11 +1,11 @@
 ﻿// <copyright file="Menu.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+using System;
+using SpreadsheetEngine;
+
 namespace ExpressionTreeMenu
 {
-    using System;
-    using SpreadsheetEngine;
-
     /// <summary>
     /// Creates a menu so that the users create expressions and variables and evaluate them.
     /// </summary>

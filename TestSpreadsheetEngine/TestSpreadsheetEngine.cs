@@ -1,11 +1,11 @@
 ﻿// <copyright file="TestSpreadsheetEngine.cs" company="Keila Holcombe 011896868">
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
+using NUnit.Framework;
+using SpreadsheetEngine;
+
 namespace TestSpreadsheetEngine
 {
-    using NUnit.Framework;
-    using SpreadsheetEngine;
-
     /// <summary>
     /// Allow to test methods inside the expression functions.
     /// </summary>

@@ -2,11 +2,11 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
+using System;
+using SpreadsheetEngine;
+
 namespace TestSpreadsheetEngine
 {
-    using System;
-    using SpreadsheetEngine;
-
     /// <summary>
     /// Testing methods in ExpressionTree class such as evaluate() and SetVariable() to make sure they are working correctly.
     /// </summary>

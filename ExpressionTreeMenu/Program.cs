@@ -2,11 +2,11 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
+using System.Linq.Expressions;
+using SpreadsheetEngine;
+
 namespace ExpressionTreeMenu
 {
-    using System.Linq.Expressions;
-    using SpreadsheetEngine;
-
     /// <summary>
     /// Class where it will store the main to start the application.
     /// </summary>
