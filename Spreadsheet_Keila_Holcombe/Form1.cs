@@ -82,19 +82,19 @@ namespace Spreadsheet_Keila_Holcombe
             {
                 int randomRow = rand.Next(0, 50);
                 int randomCol = rand.Next(0, 26);
-                this.spreadsheet.GetCell(randomRow, randomCol).Text = "Hello World";
+                this.spreadsheet?.GetCell(randomRow, randomCol)?.Text = "Hello World";
             }
 
             // Set all cells in column B to "This is cell B#" where # is the number.
             for (int i = 0; i < 50; i++)
             {
-                this.spreadsheet.GetCell(i, 1).Text = "This is cell B" + (i + 1);
+                this.spreadsheet?.GetCell(i, 1)?.Text = "This is cell B" + (i + 1);
             }
 
             // Then set all the cell in A to "=B#"
             for (int i = 0; i < 50; i++)
             {
-                this.spreadsheet.GetCell(i, 0).Text = "=B" + i;
+                this.spreadsheet?.GetCell(i, 0)?.Text = "=B" + i;
             }
         }
 
@@ -104,9 +104,13 @@ namespace Spreadsheet_Keila_Holcombe
         /// </summary>
         /// <param name="sender">Object of the Cell.</param>
         /// <param name="e"> The changed value.</param>
-        private void CellPropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void CellPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            Cell currentCell = (Cell)sender;
+            if (sender is not Cell currentCell)
+            {
+                return;
+            }
+
             int row = currentCell.RowIndex;
             int column = currentCell.ColumnIndex;
 

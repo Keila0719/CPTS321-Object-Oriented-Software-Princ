@@ -2,11 +2,6 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-using System;
-using System.Collections.Generic;
-using System.Text;
-using static SpreadsheetEngine.OperatorNode;
-
 namespace SpreadsheetEngine
 {
     /// <summary>
@@ -14,22 +9,28 @@ namespace SpreadsheetEngine
     /// </summary>
     internal class MultiplicationNode : OperatorNode
     {
-		/// <summary>
-		/// Initializes the base by storing the character of operator that will store '*'
-		/// Initializes a new instance of the <see cref="MultiplicationNode"/> class.
-		/// </summary>
-		public MultiplicationNode(char operators)
-			: base(operators)
-		{
-		}
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MultiplicationNode"/> class.
+        /// Initializes the base by storing the character of operator that will store '*'.
+        /// </summary>
+        /// <param name="operators"> character of the operator.</param>
+        public MultiplicationNode(char operators)
+            : base(operators)
+        {
+        }
 
-		/// <summary>
-		/// Evaluates the expression of when the OperatorNode is a multiplication.
-		/// </summary>
-		/// <returns>Evaluated value of the expression.</returns>
-		public override double Evaluate()
-		{
-			return Left.Evaluate() * Right.Evaluate();
-		}
-	}
+        /// <summary>
+        /// Evaluates the expression of when the OperatorNode is a multiplication.
+        /// </summary>
+        /// <returns>Evaluated value of the expression.</returns>
+        public override double Evaluate()
+        {
+            if (this.Left is null || this.Right is null)
+            {
+                throw new InvalidOperationException("We will need both left and right node");
+            }
+
+            return this.Left.Evaluate() * this.Right.Evaluate();
+        }
+    }
 }

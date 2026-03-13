@@ -2,36 +2,35 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-using static SpreadsheetEngine.OperatorNode;
-
 namespace SpreadsheetEngine
 {
-	/// <summary>
-	/// Deals with when the nodes are dividing it's right and left subtrees.
-	/// </summary>
-	internal class DivisionNode : OperatorNode
-	{
-		/// <summary>
-		/// Initializes the base by storing the character of operators '/'.
-		/// Initializes a new instance of the <see cref="DivisionNode"/> class.
-		/// </summary>
-		public DivisionNode(char operators)
-			: base(operators)
-		{
-		}
+    /// <summary>
+    /// Deals with when the nodes are dividing it's right and left subtrees.
+    /// </summary>
+    internal class DivisionNode : OperatorNode
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DivisionNode"/> class.
+        /// Initializes the base by storing the character of operators '/'.
+        /// </summary>
+        /// <param name="operators"> character of the operator. </param>
+        public DivisionNode(char operators)
+            : base(operators)
+        {
+        }
 
-		/// <summary>
-		/// Evaluates the expression of when the OperatorNode is division.
-		/// </summary>
-		/// <returns> The value of the expression.</returns>
-		public override double Evaluate()
-		{
-			return Left.Evaluate() / Right.Evaluate();
-		}
+        /// <summary>
+        /// Evaluates the expression of when the OperatorNode is division.
+        /// </summary>
+        /// <returns> The value of the expression.</returns>
+        public override double Evaluate()
+        {
+            if (this.Left is null || this.Right is null)
+            {
+                throw new InvalidOperationException("We will need both left and right node");
+            }
 
-	}
+            return this.Left.Evaluate() / this.Right.Evaluate();
+        }
+    }
 }
