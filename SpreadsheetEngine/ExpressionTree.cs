@@ -188,7 +188,7 @@ namespace SpreadsheetEngine
                 // Check if the current character is a operator
                 else if (this.IsOperator(infix[i]))
                 {
-                    while (operators.Count > 0 && Precedence(operators.Peek()[0]) >= Precedence(infix[i]))
+                    while (operators.Count > 0 && this.Precedence(operators.Peek()[0]) >= this.Precedence(infix[i]))
                     {
                         postfix += operators.Pop() + " ";
                     }
@@ -223,6 +223,11 @@ namespace SpreadsheetEngine
             return postfix;
         }
 
+        /// <summary>
+        /// Checks which operator op is and return the level of precedence.
+        /// </summary>
+        /// <param name="op"> The current operator that we are checking.</param>
+        /// <returns> The level of precedence.</returns>
         public int Precedence(char op)
         {
             switch (op)
@@ -255,6 +260,11 @@ namespace SpreadsheetEngine
             return false;
         }
 
+        /// <summary>
+        /// Checks if the char current is a parentheses.
+        /// </summary>
+        /// <param name="current"> The current character that it's checking.</param>
+        /// <returns> true or false of if current is parentheses.</returns>
         public bool IsParentheses(char current)
         {
             if (current == '(' || current == ')')
