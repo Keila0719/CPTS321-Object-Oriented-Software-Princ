@@ -163,37 +163,79 @@ namespace SpreadsheetEngine
             Stack<string> operators = new Stack<string>();
             string postfix = string.Empty;
 
-            // Get the operation that is used in this expression
-            char operation = this.GetOperator(infix);
-
-            // Seprate the expression by the operation
-            string[] token = infix.Split(operation);
-
             // Parse through the token and make a postfix string
-            for (int i = 0; i < token.Length - 1; i++)
+            for (int i = 0; i < infix.Length; i++)
             {
-                // If operand, add to postfix
-                postfix += token[i] + " ";
-
-                // If operator
-                while (operators.Count > 0)
+                // Check if the current letter is a (
+                if (infix[i] == '(')
                 {
-                    postfix += operators.Pop() + " ";
+                    operators.Push(infix[i].ToString());
                 }
 
-                operators.Push(operation.ToString());
+                // Check if the current letter is )
+                else if (infix[i] == ')')
+                {
+                    // pop the letters from the operators until reaching the ( for this bracket and add it to postfix
+                    while (operators.Peek() != "(")
+                    {
+                        postfix += operators.Pop() + " ";
+                    }
+
+                    // Pop the ( out from the operators and discard it
+                    operators.Pop();
+                }
+
+                // Check if the current character is a operator
+                else if (this.IsOperator(infix[i]))
+                {
+                    while (operators.Count > 0 && Precedence(operators.Peek()[0]) >= Precedence(infix[i]))
+                    {
+                        postfix += operators.Pop() + " ";
+                    }
+
+                    operators.Push(infix[i].ToString());
+                }
+
+                // This means that the current letter is a operand
+                else
+                {
+                    string operand = string.Empty;
+
+                    // If operand, get the whole operand from start to end
+                    while (i < infix.Length && char.IsLetterOrDigit(infix[i]))
+                    {
+                        operand += infix[i].ToString();
+                        i++;
+                    }
+
+                    // Add that operand to the postfix
+                    postfix += operand + " ";
+                    i--;
+                }
             }
 
-            // Adding the last operand to the postfix
-            postfix += token[token.Length - 1] + " ";
-
-            // Pop the operators and add it to postfix
+            // Get all the rest of the characters from operators and add it to postfix
             while (operators.Count > 0)
             {
                 postfix += operators.Pop() + " ";
             }
 
-            return postfix.ToString();
+            return postfix;
+        }
+
+        public int Precedence(char op)
+        {
+            switch (op)
+            {
+                case '+':
+                case '-':
+                    return 1;
+                case '*':
+                case '/':
+                    return 2;
+                default:
+                    return 0;
+            }
         }
 
         /// <summary>
@@ -207,6 +249,16 @@ namespace SpreadsheetEngine
             if (current == '+' || current == '-' || current == '*' || current == '/')
             {
                 // return true if the current char is a operator
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool IsParentheses(char current)
+        {
+            if (current == '(' || current == ')')
+            {
                 return true;
             }
 

@@ -79,12 +79,12 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
-        /// Testing a normal case for evaluate() to see if it's able to subtract numbers and variables together.
+        /// Testing a normal case for evaluate() to see if it's able to accept parenthasis, numbers and variables together.
         /// </summary>
         [Test]
         public void TestEvaluateSubtraction()
         {
-            string expression = "10-((A1-3)+4)";
+            string expression = "(10-(((A1-3)+4)))";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             expressionTree.SetVariable("A1", 5);
             double? testValue = expressionTree.Evaluate();
@@ -96,7 +96,7 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
-        /// Testing a normal case for evaluate() tp see of it's able to multiply numbers and variables together.
+        /// Testing a normal case for evaluate() tp see of it's able to multiply and subtract numbers and variables together.
         /// </summary>
         [Test]
         public void TestEvaluateMultiplication()
