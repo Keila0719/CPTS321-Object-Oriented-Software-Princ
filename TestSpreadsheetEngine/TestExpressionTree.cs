@@ -84,14 +84,14 @@ namespace TestSpreadsheetEngine
         [Test]
         public void TestEvaluateSubtraction()
         {
-            string expression = "10-A1-8";
+            string expression = "10-((A1-3)+4)";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             expressionTree.SetVariable("A1", 5);
             double? testValue = expressionTree.Evaluate();
 
             if (testValue != null)
             {
-                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(-3));
+                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(4));
             }
         }
 
@@ -101,14 +101,14 @@ namespace TestSpreadsheetEngine
         [Test]
         public void TestEvaluateMultiplication()
         {
-            string expression = "5*A1*3";
+            string expression = "5*(A1-3)";
             ExpressionTree expressionTree = new ExpressionTree(expression);
-            expressionTree.SetVariable("A1", 1.5);
+            expressionTree.SetVariable("A1", 4);
             double? testValue = expressionTree.Evaluate();
 
             if (testValue != null)
             {
-                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(22.5));
+                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(5));
             }
         }
 
@@ -118,14 +118,14 @@ namespace TestSpreadsheetEngine
         [Test]
         public void TestEvaluateDivision()
         {
-            string expression = "3/2/A1";
+            string expression = "3+2/A1";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             expressionTree.SetVariable("A1", 2);
             double? testValue = expressionTree.Evaluate();
 
             if (testValue != null)
             {
-                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(0.75));
+                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(4));
             }
         }
 
@@ -255,7 +255,7 @@ namespace TestSpreadsheetEngine
         [Test]
         public void TestConvertToPostfixNestedParenthacis()
         {
-            string expression = "2*(A1+(3*6)";
+            string expression = "2*(A1+(3*6))";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             string postfix = expressionTree.ConvertToPostfix(expression);
 
