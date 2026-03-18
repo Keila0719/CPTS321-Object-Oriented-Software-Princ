@@ -2,7 +2,6 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-using System;
 using SpreadsheetEngine;
 
 namespace TestSpreadsheetEngine
@@ -222,6 +221,58 @@ namespace TestSpreadsheetEngine
             double? testValue = expressionTree.Evaluate();
 
             Assert.That(testValue, Is.Null);
+        }
+
+        /// <summary>
+        /// Testing a normal case for ToPostfix() method to see if it's able to handle multiple operand with different precedence.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixMultipleOperator()
+        {
+            string expression = "2+A1*1-7/7";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("2 A1 1 * + 7 7 / - "));
+        }
+
+        /// <summary>
+        /// Testing a normal case for ToPostfix() method to see if it's able to handle parenthacis.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixParenthacis()
+        {
+            string expression = "2+5*(9-3)/3";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("2 5 9 3 - * 3 / + "));
+        }
+
+        /// <summary>
+        /// Testing a boundary case for ToPostfix() method to see if it's able to deal with nested parenthacis.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixNestedParenthacis()
+        {
+            string expression = "2*(A1+(3*6)";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("2 A1 3 6 * + * "));
+        }
+
+        /// <summary>
+        /// Testing edge case for ToPostfix() method to see if it's able to deal with multiple parenthacis.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixMultipleParenthacis()
+        {
+            string expression = "(((((1+5)))))";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("1 5 + "));
         }
     }
 }
