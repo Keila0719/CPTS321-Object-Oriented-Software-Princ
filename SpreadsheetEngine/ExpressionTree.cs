@@ -78,6 +78,9 @@ namespace SpreadsheetEngine
                 return null;
             }
 
+            // Clear all old variables from the dictionary.
+            this.ClearDictionary();
+
             // Get the operation that is used in the expression
             char operation = this.GetOperator(expression);
 
@@ -126,6 +129,16 @@ namespace SpreadsheetEngine
             // Return the tree
             this.root = st.Pop();
             return this.root;
+        }
+
+        /// <summary>
+        /// Clears the dictionary when new expression is created.
+        /// I have referenced the following website to learn how to clear a dictionary:
+        /// https://stackoverflow.com/questions/1978821/how-to-reset-a-dictionary.
+        /// </summary>
+        public void ClearDictionary()
+        {
+            this.variables.Clear();
         }
 
         /// <summary>
