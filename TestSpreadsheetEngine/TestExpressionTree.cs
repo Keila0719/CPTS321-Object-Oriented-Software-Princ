@@ -263,16 +263,16 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
-        /// Testing edge case for ToPostfix() method to see if it's able to deal with multiple parenthacis.
+        /// Testing edge case for ToPostfix() method to see if it's able to deal with invalid parenthacis.
         /// </summary>
         [Test]
         public void TestConvertToPostfixMultipleParenthacis()
         {
-            string expression = "(((((1+5))))";
+            string expression = "()((((1+5)";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             string postfix = expressionTree.ConvertToPostfix(expression);
 
-            Assert.That(postfix, Is.EqualTo("1 5 + "));
+            Assert.That(postfix, Is.EqualTo(string.Empty));
         }
     }
 }
