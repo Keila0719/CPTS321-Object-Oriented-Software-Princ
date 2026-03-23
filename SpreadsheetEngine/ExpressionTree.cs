@@ -87,11 +87,13 @@ namespace SpreadsheetEngine
             // Get the operation that is used in the expression
             char operation = this.GetOperator(expression);
 
-            // If there is no operator, return the current expression as a node
-            if (operation == '\0')
+			// Store the node to the root first and then return the root
+			CellManager cellManager = new CellManager(this);
+
+			// If there is no operator, return the current expression as a node
+			if (operation == '\0')
             {
-                // Store the node to the root first and then return the root
-                this.root = this.ConvertToNode(expression);
+				this.root = cellManager.ConvertToNode(expression);
                 return this.root;
             }
 
@@ -106,8 +108,9 @@ namespace SpreadsheetEngine
                 // Check if current token is a operator
                 if (token.Length == 1 && this.IsOperator(token[0]))
                 {
+
                     // Make that operator into a node
-                    OperatorNode temp = this.CreateOperatorNode(token[0]);
+                    OperatorNode temp = cellManager.CreateOperatorNode(token[0]);
 
                     // Get the right and left node of this operator from the stack
                     Node right = st.Pop();
@@ -123,7 +126,7 @@ namespace SpreadsheetEngine
                 else
                 {
                     // If the current token is value/variable, convert it to a node and add it to the stack
-                    Node temp = this.ConvertToNode(token);
+                    Node temp = cellManager.ConvertToNode(token);
                     st.Push(temp);
                 }
             }
@@ -346,48 +349,6 @@ namespace SpreadsheetEngine
             return false;
         }
 
-        /// <summary>
-        /// Create a operator node for each type of operator.
-        /// </summary>
-        /// <param name="operators"> character of operator.</param>
-        /// <returns>The node of the new created node for that operator.</returns>
-        /// <exception cref="NotSupportedException"> If there are other operator, return a exception.</exception>
-        public OperatorNode CreateOperatorNode(char operators)
-        {
-            // Check which operator it is and create a node for it.
-            switch (operators)
-            {
-                case '+':
-                    return new AdditionNode(operators);
-                case '-':
-                    return new SubtractionNode(operators);
-                case '*':
-                    return new MultiplicationNode(operators);
-                case '/':
-                    return new DivisionNode(operators);
-                default: // if it is not any of the operators that we support, throw an exception:
-                    throw new NotSupportedException(
-                        "Operator " + operators.ToString() + " not supported.");
-            }
-        }
-
-        /// <summary>
-        /// Converts the string inputted to a variable node or a constantnode.
-        /// Referenced the following to check how to see if a string is a number or not.
-        /// https://stackoverflow.com/questions/894263/identify-if-a-string-is-a-number.
-        /// </summary>
-        /// <param name="expression"> Expression of the part where it will be converted to node.</param>
-        /// <returns> The converted node.</returns>
-        public Node ConvertToNode(string expression)
-        {
-            if (double.TryParse(expression, out double doubleValue))
-            {
-                return new ConstantNode(doubleValue);
-            }
-            else
-            {
-                return new VariableNode(expression, this);
-            }
-        }
+        
     }
 }
