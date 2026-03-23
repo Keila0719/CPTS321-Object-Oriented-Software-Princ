@@ -134,6 +134,50 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
+        /// Checks if the current expression has valid parenthasis. Meaning for every (, there is a ). Or if there is )(.
+        /// </summary>
+        /// <param name="expression"> Current expression that it's checking.</param>
+        /// <returns> The bool condition that tells if the current expression is valid or not.</returns>
+        public bool IsValidExpression(string expression)
+        {
+            int num = 0;
+
+            // loop for all the letters in the expression
+            for (int i = 0; i < expression.Length; i++)
+            {
+                // Check if the current letter is a (, if yes, increase num by one
+                if (expression[i] == '(')
+                {
+                    num++;
+                }
+
+                // Check if the current letter is a ), if yes, decrease num by one
+                else if (expression[i] == ')')
+                {
+                    num--;
+                }
+
+                // If the current number ever goes below 0, that means ) came before ( so return false
+                if (num < 0)
+                {
+                    return false;
+                }
+            }
+
+            // At the end, if the num is 0, that mean there was a start and end parenthasis for all
+            if (num == 0)
+            {
+                return true;
+            }
+
+            // Meaning it was not valid so return false
+            else
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
         /// Clears the dictionary when new expression is created.
         /// I have referenced the following website to learn how to clear a dictionary:
         /// https://stackoverflow.com/questions/1978821/how-to-reset-a-dictionary.
@@ -175,6 +219,12 @@ namespace SpreadsheetEngine
         /// <returns> expression in postfix form.</returns>
         public string ConvertToPostfix(string infix)
         {
+            // Check if the current infix expresion is valid or not
+            if (!IsValidExpression(infix))
+            {
+                return string.Empty;
+            }
+
             Stack<string> operators = new Stack<string>();
             string postfix = string.Empty;
 

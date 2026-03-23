@@ -64,15 +64,24 @@ namespace ExpressionTreeMenu
                     // If the user choose if they want to create expression
                     case "1":
                         // Get the user's expression
+                        string? current = this.Expression;
                         Console.WriteLine("Enter new expression: ");
                         string? expression = Console.ReadLine();
-                        if (expression != null)
+
+						this.Expression = expression;
+
+                        if (string.IsNullOrEmpty(this.expressionTree.ConvertToPostfix(this.Expression ?? string.Empty)))
                         {
-                            this.Expression = expression;
+                            // If it returns null, ask them to re-enter
+                            Console.WriteLine("Invalid expression, please re-enter\n");
+                            this.Expression = current;
+                        }
+                        else
+                        {
+                            // If not invalid, create the tree
+                            this.expressionTree.BuildExpressionTree(this.Expression ?? string.Empty);
                         }
 
-                        // New expression came in so create the tree
-                        this.expressionTree.BuildExpressionTree(this.Expression ?? string.Empty);
                         break;
 
                     // If the user choose if they want to create variable
