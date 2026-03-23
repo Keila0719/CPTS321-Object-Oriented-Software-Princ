@@ -268,7 +268,7 @@ namespace TestSpreadsheetEngine
         [Test]
         public void TestConvertToPostfixMultipleParenthacis()
         {
-            string expression = "(((((1+5)))))";
+            string expression = "(((((1+5))))";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             string postfix = expressionTree.ConvertToPostfix(expression);
 

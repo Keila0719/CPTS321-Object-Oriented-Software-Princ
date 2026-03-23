@@ -72,8 +72,11 @@ namespace SpreadsheetEngine
         /// <returns> Root of the expression tree.</returns>
         public Node? BuildExpressionTree(string expression)
         {
+            // Converting the expression to a postfix expression
+            string postfix = this.ConvertToPostfix(expression);
+
             // Check if the expression is empty or not
-            if (string.IsNullOrEmpty(expression))
+            if (string.IsNullOrEmpty(postfix))
             {
                 return null;
             }
@@ -93,7 +96,6 @@ namespace SpreadsheetEngine
             }
 
             Stack<Node> st = new Stack<Node>();
-            string postfix = this.ConvertToPostfix(expression);
 
             // Split the postfix by the spaces and delete any empty entries because it can create them and cause errors
             string[] splittedPostfix = postfix.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -231,6 +233,12 @@ namespace SpreadsheetEngine
             while (operators.Count > 0)
             {
                 postfix += operators.Pop() + " ";
+            }
+
+            // Check if there are any invalid parenthasis, if there is, return empty string to indicate that it is invalid
+            if (postfix.Contains('(') || postfix.Contains(')'))
+            {
+                return string.Empty;
             }
 
             return postfix;
