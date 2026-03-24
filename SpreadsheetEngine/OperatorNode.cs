@@ -28,11 +28,17 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Gets or sets references the left node of the tree and allow to get and set the node.
         /// </summary>
-        public Node? Left { get; set; }
+        protected Node? Left { get; set; }
 
         /// <summary>
         /// Gets or sets references the right node of the tree and allow to get and set the node.
         /// </summary>
-        public Node? Right { get; set; }
+        protected Node? Right { get; set; }
+
+        public void SetChild(Node left, Node right)
+        {
+            this.Left = left;
+            this.Right = right;
+        }
     }
 }

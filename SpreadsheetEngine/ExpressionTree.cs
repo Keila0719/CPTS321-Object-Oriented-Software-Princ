@@ -116,8 +116,7 @@ namespace SpreadsheetEngine
                     Node left = st.Pop();
 
                     // Store these right and left nodes to temp's right and left child.
-                    temp.Left = left;
-                    temp.Right = right;
+                    temp.SetChild(left, right);
 
                     // Add the operator node to the stack
                     st.Push(temp);
