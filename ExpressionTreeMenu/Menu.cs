@@ -68,7 +68,7 @@ namespace ExpressionTreeMenu
                         Console.WriteLine("Enter new expression: ");
                         string? expression = Console.ReadLine();
 
-						this.Expression = expression;
+                        this.Expression = expression;
 
                         if (string.IsNullOrEmpty(this.expressionTree.ConvertToPostfix(this.Expression ?? string.Empty)))
                         {

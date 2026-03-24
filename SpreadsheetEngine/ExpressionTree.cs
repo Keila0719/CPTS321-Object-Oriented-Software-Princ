@@ -87,13 +87,13 @@ namespace SpreadsheetEngine
             // Get the operation that is used in the expression
             char operation = this.GetOperator(expression);
 
-			// Store the node to the root first and then return the root
-			CellManager cellManager = new CellManager(this);
+            // Store the node to the root first and then return the root
+            CellManager cellManager = new CellManager(this);
 
-			// If there is no operator, return the current expression as a node
-			if (operation == '\0')
+            // If there is no operator, return the current expression as a node
+            if (operation == '\0')
             {
-				this.root = cellManager.ConvertToNode(expression);
+                this.root = cellManager.ConvertToNode(expression);
                 return this.root;
             }
 
@@ -108,7 +108,6 @@ namespace SpreadsheetEngine
                 // Check if current token is a operator
                 if (token.Length == 1 && this.IsOperator(token[0]))
                 {
-
                     // Make that operator into a node
                     OperatorNode temp = cellManager.CreateOperatorNode(token[0]);
 
@@ -223,7 +222,7 @@ namespace SpreadsheetEngine
         public string ConvertToPostfix(string infix)
         {
             // Check if the current infix expresion is valid or not
-            if (!IsValidExpression(infix))
+            if (!this.IsValidExpression(infix))
             {
                 return string.Empty;
             }
@@ -348,7 +347,5 @@ namespace SpreadsheetEngine
 
             return false;
         }
-
-        
     }
 }
