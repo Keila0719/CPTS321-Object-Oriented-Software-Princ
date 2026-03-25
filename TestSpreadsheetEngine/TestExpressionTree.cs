@@ -2,7 +2,6 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-using System;
 using SpreadsheetEngine;
 
 namespace TestSpreadsheetEngine
@@ -80,36 +79,36 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
-        /// Testing a normal case for evaluate() to see if it's able to subtract numbers and variables together.
+        /// Testing a normal case for evaluate() to see if it's able to accept parenthasis, numbers and variables together.
         /// </summary>
         [Test]
         public void TestEvaluateSubtraction()
         {
-            string expression = "10-A1-8";
+            string expression = "(10-(((A1-3)+4)))";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             expressionTree.SetVariable("A1", 5);
             double? testValue = expressionTree.Evaluate();
 
             if (testValue != null)
             {
-                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(-3));
+                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(4));
             }
         }
 
         /// <summary>
-        /// Testing a normal case for evaluate() tp see of it's able to multiply numbers and variables together.
+        /// Testing a normal case for evaluate() tp see of it's able to multiply and subtract numbers and variables together.
         /// </summary>
         [Test]
         public void TestEvaluateMultiplication()
         {
-            string expression = "5*A1*3";
+            string expression = "5*(A1-3)";
             ExpressionTree expressionTree = new ExpressionTree(expression);
-            expressionTree.SetVariable("A1", 1.5);
+            expressionTree.SetVariable("A1", 4);
             double? testValue = expressionTree.Evaluate();
 
             if (testValue != null)
             {
-                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(22.5));
+                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(5));
             }
         }
 
@@ -119,14 +118,14 @@ namespace TestSpreadsheetEngine
         [Test]
         public void TestEvaluateDivision()
         {
-            string expression = "3/2/A1";
+            string expression = "3+2/A1";
             ExpressionTree expressionTree = new ExpressionTree(expression);
             expressionTree.SetVariable("A1", 2);
             double? testValue = expressionTree.Evaluate();
 
             if (testValue != null)
             {
-                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(0.75));
+                Assert.That(Math.Round((double)testValue, 4), Is.EqualTo(4));
             }
         }
 
@@ -222,6 +221,58 @@ namespace TestSpreadsheetEngine
             double? testValue = expressionTree.Evaluate();
 
             Assert.That(testValue, Is.Null);
+        }
+
+        /// <summary>
+        /// Testing a normal case for ToPostfix() method to see if it's able to handle multiple operand with different precedence.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixMultipleOperator()
+        {
+            string expression = "2+A1*1-7/7";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("2 A1 1 * + 7 7 / - "));
+        }
+
+        /// <summary>
+        /// Testing a normal case for ToPostfix() method to see if it's able to handle parenthacis.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixParenthacis()
+        {
+            string expression = "2+5*(9-3)/3";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("2 5 9 3 - * 3 / + "));
+        }
+
+        /// <summary>
+        /// Testing a boundary case for ToPostfix() method to see if it's able to deal with nested parenthacis.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixNestedParenthacis()
+        {
+            string expression = "2*(A1+(3*6))";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo("2 A1 3 6 * + * "));
+        }
+
+        /// <summary>
+        /// Testing edge case for ToPostfix() method to see if it's able to deal with invalid parenthacis.
+        /// </summary>
+        [Test]
+        public void TestConvertToPostfixMultipleParenthacis()
+        {
+            string expression = "()((((1+5)";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            string postfix = expressionTree.ConvertToPostfix(expression);
+
+            Assert.That(postfix, Is.EqualTo(string.Empty));
         }
     }
 }

@@ -10,6 +10,20 @@ namespace SpreadsheetEngine
     public abstract class OperatorNode : Node
     {
         /// <summary>
+        /// The node that stores the current node's left subtree.
+        /// </summary>
+#pragma warning disable SA1401 // Assignment requires protected field
+        protected Node? left;
+#pragma warning restore SA1401
+
+        /// <summary>
+        /// The node that stores the current node's right subtree.
+        /// </summary>
+#pragma warning disable SA1401 // Assignment requires protected field
+        protected Node? right;
+#pragma warning restore SA1401
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="OperatorNode"/> class.
         /// </summary>
         /// <param name="c"> New character of the operation that is stored in the Operator.</param>
@@ -28,11 +42,33 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Gets or sets references the left node of the tree and allow to get and set the node.
         /// </summary>
-        public Node? Left { get; set; }
+        public Node? Left
+        {
+            get
+            {
+                return this.left;
+            }
+
+            set
+            {
+                this.left = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets references the right node of the tree and allow to get and set the node.
         /// </summary>
-        public Node? Right { get; set; }
+        public Node? Right
+        {
+            get
+            {
+                return this.right;
+            }
+
+            set
+            {
+                this.right = value;
+            }
+        }
     }
 }

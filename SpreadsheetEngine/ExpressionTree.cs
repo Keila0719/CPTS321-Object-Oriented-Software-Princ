@@ -72,8 +72,11 @@ namespace SpreadsheetEngine
         /// <returns> Root of the expression tree.</returns>
         public Node? BuildExpressionTree(string expression)
         {
+            // Converting the expression to a postfix expression
+            string postfix = this.ConvertToPostfix(expression);
+
             // Check if the expression is empty or not
-            if (string.IsNullOrEmpty(expression))
+            if (string.IsNullOrEmpty(postfix))
             {
                 return null;
             }
@@ -84,16 +87,17 @@ namespace SpreadsheetEngine
             // Get the operation that is used in the expression
             char operation = this.GetOperator(expression);
 
+            // Store the node to the root first and then return the root
+            OperatorNodeFactory nodeFactory = new OperatorNodeFactory();
+
             // If there is no operator, return the current expression as a node
             if (operation == '\0')
             {
-                // Store the node to the root first and then return the root
-                this.root = this.ConvertToNode(expression);
+                this.root = this.CreateNode(expression);
                 return this.root;
             }
 
             Stack<Node> st = new Stack<Node>();
-            string postfix = this.ConvertToPostfix(expression);
 
             // Split the postfix by the spaces and delete any empty entries because it can create them and cause errors
             string[] splittedPostfix = postfix.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -105,7 +109,7 @@ namespace SpreadsheetEngine
                 if (token.Length == 1 && this.IsOperator(token[0]))
                 {
                     // Make that operator into a node
-                    OperatorNode temp = this.CreateOperatorNode(token[0]);
+                    OperatorNode temp = nodeFactory.CreateOperatorNode(token[0]);
 
                     // Get the right and left node of this operator from the stack
                     Node right = st.Pop();
@@ -121,7 +125,7 @@ namespace SpreadsheetEngine
                 else
                 {
                     // If the current token is value/variable, convert it to a node and add it to the stack
-                    Node temp = this.ConvertToNode(token);
+                    Node temp = this.CreateNode(token);
                     st.Push(temp);
                 }
             }
@@ -129,6 +133,50 @@ namespace SpreadsheetEngine
             // Return the tree
             this.root = st.Pop();
             return this.root;
+        }
+
+        /// <summary>
+        /// Checks if the current expression has valid parenthasis. Meaning for every (, there is a ). Or if there is )(.
+        /// </summary>
+        /// <param name="expression"> Current expression that it's checking.</param>
+        /// <returns> The bool condition that tells if the current expression is valid or not.</returns>
+        public bool IsValidExpression(string expression)
+        {
+            int num = 0;
+
+            // loop for all the letters in the expression
+            for (int i = 0; i < expression.Length; i++)
+            {
+                // Check if the current letter is a (, if yes, increase num by one
+                if (expression[i] == '(')
+                {
+                    num++;
+                }
+
+                // Check if the current letter is a ), if yes, decrease num by one
+                else if (expression[i] == ')')
+                {
+                    num--;
+                }
+
+                // If the current number ever goes below 0, that means ) came before ( so return false
+                if (num < 0)
+                {
+                    return false;
+                }
+            }
+
+            // At the end, if the num is 0, that mean there was a start and end parenthasis for all
+            if (num == 0)
+            {
+                return true;
+            }
+
+            // Meaning it was not valid so return false
+            else
+            {
+                return false;
+            }
         }
 
         /// <summary>
@@ -173,40 +221,99 @@ namespace SpreadsheetEngine
         /// <returns> expression in postfix form.</returns>
         public string ConvertToPostfix(string infix)
         {
+            // Check if the current infix expresion is valid or not
+            if (!this.IsValidExpression(infix))
+            {
+                return string.Empty;
+            }
+
             Stack<string> operators = new Stack<string>();
             string postfix = string.Empty;
 
-            // Get the operation that is used in this expression
-            char operation = this.GetOperator(infix);
-
-            // Seprate the expression by the operation
-            string[] token = infix.Split(operation);
-
             // Parse through the token and make a postfix string
-            for (int i = 0; i < token.Length - 1; i++)
+            for (int i = 0; i < infix.Length; i++)
             {
-                // If operand, add to postfix
-                postfix += token[i] + " ";
-
-                // If operator
-                while (operators.Count > 0)
+                // Check if the current letter is a (
+                if (infix[i] == '(')
                 {
-                    postfix += operators.Pop() + " ";
+                    operators.Push(infix[i].ToString());
                 }
 
-                operators.Push(operation.ToString());
+                // Check if the current letter is )
+                else if (infix[i] == ')')
+                {
+                    // pop the letters from the operators until reaching the ( for this bracket and add it to postfix
+                    while (operators.Peek() != "(")
+                    {
+                        postfix += operators.Pop() + " ";
+                    }
+
+                    // Pop the ( out from the operators and discard it
+                    operators.Pop();
+                }
+
+                // Check if the current character is a operator
+                else if (this.IsOperator(infix[i]))
+                {
+                    while (operators.Count > 0 && this.Precedence(operators.Peek()[0]) >= this.Precedence(infix[i]))
+                    {
+                        postfix += operators.Pop() + " ";
+                    }
+
+                    operators.Push(infix[i].ToString());
+                }
+
+                // This means that the current letter is a operand
+                else
+                {
+                    string operand = string.Empty;
+
+                    // If operand, get the whole operand from start to end
+                    while (i < infix.Length && char.IsLetterOrDigit(infix[i]))
+                    {
+                        operand += infix[i].ToString();
+                        i++;
+                    }
+
+                    // Add that operand to the postfix
+                    postfix += operand + " ";
+                    i--;
+                }
             }
 
-            // Adding the last operand to the postfix
-            postfix += token[token.Length - 1] + " ";
-
-            // Pop the operators and add it to postfix
+            // Get all the rest of the characters from operators and add it to postfix
             while (operators.Count > 0)
             {
                 postfix += operators.Pop() + " ";
             }
 
-            return postfix.ToString();
+            // Check if there are any invalid parenthasis, if there is, return empty string to indicate that it is invalid
+            if (postfix.Contains('(') || postfix.Contains(')'))
+            {
+                return string.Empty;
+            }
+
+            return postfix;
+        }
+
+        /// <summary>
+        /// Checks which operator op is and return the level of precedence.
+        /// </summary>
+        /// <param name="op"> The current operator that we are checking.</param>
+        /// <returns> The level of precedence.</returns>
+        public int Precedence(char op)
+        {
+            switch (op)
+            {
+                case '+':
+                case '-':
+                    return 1;
+                case '*':
+                case '/':
+                    return 2;
+                default:
+                    return 0;
+            }
         }
 
         /// <summary>
@@ -227,28 +334,18 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// Create a operator node for each type of operator.
+        /// Checks if the char current is a parentheses.
         /// </summary>
-        /// <param name="operators"> character of operator.</param>
-        /// <returns>The node of the new created node for that operator.</returns>
-        /// <exception cref="NotSupportedException"> If there are other operator, return a exception.</exception>
-        public OperatorNode CreateOperatorNode(char operators)
+        /// <param name="current"> The current character that it's checking.</param>
+        /// <returns> true or false of if current is parentheses.</returns>
+        public bool IsParentheses(char current)
         {
-            // Check which operator it is and create a node for it.
-            switch (operators)
+            if (current == '(' || current == ')')
             {
-                case '+':
-                    return new AdditionNode(operators);
-                case '-':
-                    return new SubtractionNode(operators);
-                case '*':
-                    return new MultiplicationNode(operators);
-                case '/':
-                    return new DivisionNode(operators);
-                default: // if it is not any of the operators that we support, throw an exception:
-                    throw new NotSupportedException(
-                        "Operator " + operators.ToString() + " not supported.");
+                return true;
             }
+
+            return false;
         }
 
         /// <summary>
@@ -258,8 +355,9 @@ namespace SpreadsheetEngine
         /// </summary>
         /// <param name="expression"> Expression of the part where it will be converted to node.</param>
         /// <returns> The converted node.</returns>
-        public Node ConvertToNode(string expression)
+        public Node CreateNode(string expression)
         {
+            // If we are able to make the expression as double, it's a number so convert it to constantNode, otherwise, variableNOde
             if (double.TryParse(expression, out double doubleValue))
             {
                 return new ConstantNode(doubleValue);
