@@ -88,12 +88,12 @@ namespace SpreadsheetEngine
             char operation = this.GetOperator(expression);
 
             // Store the node to the root first and then return the root
-            CellManager cellManager = new CellManager(this);
+            OperatorNodeFactory nodeFactory = new OperatorNodeFactory();
 
             // If there is no operator, return the current expression as a node
             if (operation == '\0')
             {
-                this.root = cellManager.ConvertToNode(expression);
+                this.root = this.CreateNode(expression);
                 return this.root;
             }
 
@@ -109,14 +109,15 @@ namespace SpreadsheetEngine
                 if (token.Length == 1 && this.IsOperator(token[0]))
                 {
                     // Make that operator into a node
-                    OperatorNode temp = cellManager.CreateOperatorNode(token[0]);
+                    OperatorNode temp = nodeFactory.CreateOperatorNode(token[0]);
 
                     // Get the right and left node of this operator from the stack
                     Node right = st.Pop();
                     Node left = st.Pop();
 
                     // Store these right and left nodes to temp's right and left child.
-                    temp.SetChild(left, right);
+                    temp.Left = left;
+                    temp.Right = right;
 
                     // Add the operator node to the stack
                     st.Push(temp);
@@ -124,7 +125,7 @@ namespace SpreadsheetEngine
                 else
                 {
                     // If the current token is value/variable, convert it to a node and add it to the stack
-                    Node temp = cellManager.ConvertToNode(token);
+                    Node temp = this.CreateNode(token);
                     st.Push(temp);
                 }
             }
@@ -345,6 +346,26 @@ namespace SpreadsheetEngine
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Converts the string inputted to a variable node or a constantnode.
+        /// Referenced the following to check how to see if a string is a number or not.
+        /// https://stackoverflow.com/questions/894263/identify-if-a-string-is-a-number.
+        /// </summary>
+        /// <param name="expression"> Expression of the part where it will be converted to node.</param>
+        /// <returns> The converted node.</returns>
+        public Node CreateNode(string expression)
+        {
+            // If we are able to make the expression as double, it's a number so convert it to constantNode, otherwise, variableNOde
+            if (double.TryParse(expression, out double doubleValue))
+            {
+                return new ConstantNode(doubleValue);
+            }
+            else
+            {
+                return new VariableNode(expression, this);
+            }
         }
     }
 }
