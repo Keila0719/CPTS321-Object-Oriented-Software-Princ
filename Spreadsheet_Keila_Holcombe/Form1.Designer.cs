@@ -46,6 +46,8 @@
             dataGridView1.RowHeadersWidth = 80;
             dataGridView1.Size = new Size(800, 451);
             dataGridView1.TabIndex = 0;
+            dataGridView1.CellBeginEdit += dataGridView1_CellBeginEdit;
+            dataGridView1.CellEndEdit += dataGridView1_CellEndEdit;
             // 
             // button1
             // 
