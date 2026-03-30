@@ -2,8 +2,6 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-using System.Linq.Expressions;
-
 namespace SpreadsheetEngine
 {
     /// <summary>
@@ -362,11 +360,11 @@ namespace SpreadsheetEngine
             // If we are able to make the expression as double, it's a number so convert it to constantNode, otherwise, variableNOde
             if (double.TryParse(expression, out double doubleValue))
             {
-				return new ConstantNode(doubleValue);
+                return new ConstantNode(doubleValue);
             }
             else
             {
-				return new VariableNode(expression, this);
+                return new VariableNode(expression, this);
             }
         }
     }
