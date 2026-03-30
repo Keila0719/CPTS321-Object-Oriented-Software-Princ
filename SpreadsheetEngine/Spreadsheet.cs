@@ -92,42 +92,124 @@ namespace SpreadsheetEngine
                 return null;
             }
 
-            // Initialize the variables that will be used later
-            string columnLetter = string.Empty;
-            int rowIndex = 0;
+            int index = 0;
 
-            // Check how many letters we need to parse for.
-            int letterAmount = (int)Math.Ceiling(this.ColumnCount / 26.0);
+            // Count how many letters are in the cell name
+            while (index < cellName.Length && char.IsLetter(cellName[index]))
+            {
+                index++;
+            }
 
-            // Parsing the string to get the letter for column and number for row
-            columnLetter = cellName.Substring(0, letterAmount);
-            string rowLetter = cellName.Substring(letterAmount);
-            char firstLetter = (char)rowLetter[0];
+            // Parsing the string seprate the column and row
+            string columnPart = cellName.Substring(0, index);
+            string rowPart = cellName.Substring(index);
 
-            // Check if there is no extra letter in the number portion
-            if (char.IsLetter(firstLetter))
+            // Try to convert the string row to int row
+            if (!int.TryParse(rowPart, out int rowIndex))
             {
                 return null;
             }
 
-            // If not make the rowLetter to integer
-            rowIndex = int.Parse(rowLetter);
+            // Since the spreadsheet starts by 1 but array starts from 0, decrease the row index by 1
+            rowIndex -= 1;
 
-            // After getting the string of it, change it to ASCII number for each letter and subtract it by 'A' to get the rowIndex
             int columnIndex = 0;
-            for (int i = 0; i < letterAmount; i++)
+
+            // Since we have a string of column, change it to ASCII number for each letter and subtract it by 'A' to get the columnIndex
+            for (int i = 0; i < columnPart.Length; i++)
             {
-                columnIndex += columnLetter[0] - 'A';
+                columnIndex *= 26;
+                columnIndex += (columnPart[i] - 'A' + 1);
             }
 
-            // Check if this cell exist. If not return null
-            if (this.GetCell(rowIndex, columnIndex) == null)
-            {
-                return null;
-            }
+            // Same reason as rowIndex, decrease by 1 to set it the first to be 0.
+            columnIndex -= 1;
 
             // Return the cell at the position by calling the other GetCell method
             return this.GetCell(rowIndex, columnIndex);
+        }
+
+        public void throwException(string exceptionType)
+        {
+            if (exceptionType == "#REF!")
+            {
+
+            }
+            else if (exceptionType == "#VALUE!")
+            {
+
+            }
+            else if (exceptionType == "#NAME?")
+            {
+
+            }
+            else
+            {
+                return;
+            }
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="exoression"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public string? EvaluateCell(string expression)
+        {
+            // If the string is empty, it means it only had the =
+            if (string.IsNullOrEmpty(expression))
+            {
+                return string.Empty;
+            }
+
+            // From the expression, build a tree
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+
+            // Get the list of Cell that this tree is referencing
+            List<string> reference = expressionTree.GetVariableNames();
+
+            // For each cell that this tree is referencing, get the value and set that variable
+            for (int i = 0; i < reference.Count; i++)
+            {
+                // Get the current cell that is referencing
+                Cell? currentCell = this.GetCell(reference[i]);
+
+                // Check if the referencing cell is a invalid reference or not
+                if (currentCell == null)
+                {
+                    // This will mean that cell doesn't exist in the spreadsheet, invalid reference
+                    return "#REF!";
+                }
+
+                // Get the current cell's value
+                string currentValue = currentCell.Value;
+
+                // Check if the string currentValue is able to convert to a numerical value
+                if (!double.TryParse(currentValue, out double doubleValue))
+                {
+                    // This will mean wrong data type
+                    return "#VALUE!";
+                }
+
+                // Set that reference name and value as variable
+                expressionTree.SetVariable(reference[i], doubleValue);
+            }
+
+            // Evaluate the tree
+            double? testValue = expressionTree.Evaluate();
+
+            // Check if it was an invalid formula
+            if (testValue == null)
+            {
+                // This will mean the entered formula was invalid
+                return "#NAME?";
+            }
+
+            // Return the evaluated value
+            string newValue = testValue.ToString();
+            return newValue;
         }
 
         /// <summary>
@@ -141,37 +223,37 @@ namespace SpreadsheetEngine
             // Get the cell from the sender
             SpreadsheetCell cell = (SpreadsheetCell)sender!;
 
-            // Store the new text of this cell
-            string newText = cell.Text;
-
-            // Check if the newtext is the same as the current one
-            if (cell.Value != newText)
+            // Check if the property name is text, if not return
+            if (e.PropertyName != "Text")
             {
-                // Check if this cell's text starts with '='. Otherwise, the value must be computed based on the formula that comes after the '='
-                if (!string.IsNullOrEmpty(cell.Text))
-                {
-                    if (cell.Text.Substring(0, 1).Equals("="))
-                    {
-                        // Get the rest of the text after '='
-                        string text = cell.Text.Substring(1);
-                        SpreadsheetCell? referenceCell = this.GetCell(text) as SpreadsheetCell;
+                return;
+            }
 
-                        // Check if that referenced cell exist
-                        if (referenceCell != null)
-                        {
-                            // Get the referenced cell value by calling the GetCell method
-                            newText = referenceCell.Value;
-                        }
-                        else
-                        {
-                            // IF the referenced cell does not exist, make the text as empty
-                            newText = string.Empty;
-                        }
+            // Store the new text of this cell
+            string newValue = cell.Text;
+
+            // Check if this cell's text starts with '='. Otherwise, the value must be computed based on the formula that comes after the '='
+            if (!string.IsNullOrEmpty(cell.Text))
+            {
+                if (cell.Text.Substring(0, 1).Equals("="))
+                {
+                    // Get the rest of the text after '='
+                    string expression = cell.Text.Substring(1);
+
+                    // Check if it's null or empty, if it is, throw exception
+                    if (string.IsNullOrEmpty(expression))
+                    {
+                        newValue = "=";
+                    }
+                    else
+                    {
+                        // Evaluate the current cell
+                        newValue = this.EvaluateCell(expression);
                     }
                 }
 
                 // Store the new text to the cell's value
-                cell.SetValue(newText);
+                cell.SetValue(newValue);
             }
 
             // After changing the value of the cell, call the event

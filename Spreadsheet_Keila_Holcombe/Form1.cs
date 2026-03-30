@@ -125,8 +125,8 @@ namespace Spreadsheet_Keila_Holcombe
         /// Referenced the following:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.cellbeginedit?view=windowsdesktop-10.0&redirectedfrom=MSDN.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">The DataGridView object.</param>
+        /// <param name="e">Object of the Cell.</param>
         private void dataGridView1_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
         {
             // Get current the row and col
@@ -140,6 +140,14 @@ namespace Spreadsheet_Keila_Holcombe
             this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Text;
         }
 
+        /// <summary>
+        /// Referenced the following:
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.cellendedit?view=windowsdesktop-10.0&redirectedfrom=MSDN
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.cellendedit?view=windowsdesktop-10.0&redirectedfrom=MSDN
+        /// https://stackoverflow.com/questions/16118085/best-practices-for-mapping-one-object-to-another.
+        /// </summary>
+        /// <param name="sender">The DataGribView object.</param>
+        /// <param name="e">Object of the Cell.</param>
         private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
             // Get the current row and col

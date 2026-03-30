@@ -20,11 +20,24 @@ namespace SpreadsheetEngine
         private Dictionary<string, double> variables = new Dictionary<string, double>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExpressionTree"/> class.
-        /// Initializes the root by building the tree from the new expression.
+        /// Stores each name of the cell that is referencing.
         /// </summary>
-        /// <param name="expression"> a string of math expression.</param>
-        public ExpressionTree(string expression)
+        private List<string> referencedCells = new List<string>();
+
+        /// <summary>
+        /// Gets the list of cell references that are used by this cell.
+        /// </summary>
+        public List<string> GetVariableNames()
+        {
+            return this.referencedCells;
+        }
+
+		/// <summary>
+		/// Initializes a new instance of the <see cref="ExpressionTree"/> class.
+		/// Initializes the root by building the tree from the new expression.
+		/// </summary>
+		/// <param name="expression"> a string of math expression.</param>
+		public ExpressionTree(string expression)
         {
             Node? current = this.BuildExpressionTree(expression);
             this.root = current;
@@ -83,6 +96,9 @@ namespace SpreadsheetEngine
 
             // Clear all old variables from the dictionary.
             this.ClearDictionary();
+
+            // Clear all old references
+            this.referencedCells.Clear();
 
             // Get the operation that is used in the expression
             char operation = this.GetOperator(expression);
@@ -364,6 +380,12 @@ namespace SpreadsheetEngine
             }
             else
             {
+                // Check if it starts with a letter valid variable name
+                if (char.IsLetter(expression[0]))
+                {
+                    this.referencedCells.Add(expression);
+                }
+
                 return new VariableNode(expression, this);
             }
         }
