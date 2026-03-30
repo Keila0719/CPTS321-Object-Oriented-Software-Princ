@@ -32,12 +32,12 @@ namespace SpreadsheetEngine
             return this.referencedCells;
         }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ExpressionTree"/> class.
-		/// Initializes the root by building the tree from the new expression.
-		/// </summary>
-		/// <param name="expression"> a string of math expression.</param>
-		public ExpressionTree(string expression)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ExpressionTree"/> class.
+        /// Initializes the root by building the tree from the new expression.
+        /// </summary>
+        /// <param name="expression"> a string of math expression.</param>
+        public ExpressionTree(string expression)
         {
             Node? current = this.BuildExpressionTree(expression);
             this.root = current;

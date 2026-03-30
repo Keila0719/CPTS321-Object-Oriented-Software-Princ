@@ -157,11 +157,8 @@ namespace Spreadsheet_Keila_Holcombe
             // Get the cell at the current position
             Cell currentCell = this.spreadsheet.GetCell(row, column);
 
-            // Get the expression the user typed
-            string expression = this.dataGridView1.Rows[row].Cells[column].Value.ToString();
-
-            // Set the expression to this cell's text so the cell will evaluate the value
-            currentCell.Text = expression;
+            // Set the expression of what user typed to this cell's text so the cell will evaluate the value
+            currentCell.Text = this.dataGridView1.Rows[row].Cells[column].Value.ToString();
 
             // Display the evaluated value
             this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;

@@ -18,6 +18,32 @@ namespace SpreadsheetEngine
         private readonly Cell[,] cells;
 
         /// <summary>
+        /// Stores each cell name and what they are referencing
+        /// </summary>
+        private Dictionary<string, HashSet<string>> dependency = new Dictionary<string, HashSet<string>>();
+
+        /// <summary>
+        /// Store the current cell's reference list to dependency.
+        /// </summary>
+        /// <param name="currentCell"> The cell name of the current cell.</param>
+        /// <param name="reference"> A list of referencing cells.</param>
+        public void SetDependency(string currentCell, HashSet<string> reference)
+        {
+            // Set the current parentCell and what it's referencing into dependency
+            this.dependency[currentCell] = reference;
+        }
+
+        /// <summary>
+        /// Get the referencing cells of the current cell from the dependency dictionary.
+        /// </summary>
+        /// <param name="currentCell"> The cell name of the current cell.</param>
+        /// <returns> Return the current cell's referencing cells.</returns>
+        public HashSet<string> GetDependency(string currentCell)
+        {
+            return this.dependency[currentCell];
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="Spreadsheet"/> class.
         /// Initializes the spreadsheet with the row count and column. Also initialize each cells.
         /// </summary>
@@ -119,7 +145,7 @@ namespace SpreadsheetEngine
             for (int i = 0; i < columnPart.Length; i++)
             {
                 columnIndex *= 26;
-                columnIndex += (columnPart[i] - 'A' + 1);
+                columnIndex += columnPart[i] - 'A' + 1;
             }
 
             // Same reason as rowIndex, decrease by 1 to set it the first to be 0.
@@ -258,6 +284,11 @@ namespace SpreadsheetEngine
 
             // After changing the value of the cell, call the event
             this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
+        }
+
+        private void Spreadsheet_ReferenceChanged(object? sender, PropertyChangedEventArgs e)
+        {
+
         }
 
         /// <summary>
