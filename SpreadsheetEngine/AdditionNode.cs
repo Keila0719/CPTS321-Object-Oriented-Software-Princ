@@ -14,16 +14,18 @@ namespace SpreadsheetEngine
         /// Initializes the base operator by the char operator which is '+'.
         /// </summary>
         /// <param name="operators"> character of the current operator.</param>
-        public AdditionNode(char operators)
-            : base(operators)
+        public AdditionNode()
+            : base('+')
         {
         }
 
-        /// <summary>
-        /// Evaluates the expression when the operatorNode stores an addition.
-        /// </summary>
-        /// <returns> Value of the evaluated number of expression.</returns>
-        public override double Evaluate()
+		public override char Operator => '+';
+
+		/// <summary>
+		/// Evaluates the expression when the operatorNode stores an addition.
+		/// </summary>
+		/// <returns> Value of the evaluated number of expression.</returns>
+		public override double Evaluate()
         {
             if (this.Left is null || this.Right is null)
             {

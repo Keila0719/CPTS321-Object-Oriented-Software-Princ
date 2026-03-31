@@ -2,6 +2,8 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
+using System.Numerics;
+
 namespace SpreadsheetEngine
 {
     /// <summary>
@@ -27,17 +29,14 @@ namespace SpreadsheetEngine
         /// Initializes a new instance of the <see cref="OperatorNode"/> class.
         /// </summary>
         /// <param name="c"> New character of the operation that is stored in the Operator.</param>
-        public OperatorNode(char c)
+        protected OperatorNode(char c)
         {
-            this.Operator = c;
-            this.Left = null;
-            this.Right = null;
         }
 
         /// <summary>
         /// Gets or sets stores the operator char like +, -, *, /, etc by setting and getting the variable.
         /// </summary>
-        public char Operator { get; set; }
+        public abstract char Operator { get; }
 
         /// <summary>
         /// Gets or sets references the left node of the tree and allow to get and set the node.

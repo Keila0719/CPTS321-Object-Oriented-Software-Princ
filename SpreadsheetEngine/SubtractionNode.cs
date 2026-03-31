@@ -14,16 +14,18 @@ namespace SpreadsheetEngine
         /// Initializes the base with the operators.
         /// </summary>
         /// <param name="operators"> character of the current operator.</param>
-        public SubtractionNode(char operators)
-            : base(operators)
+        public SubtractionNode()
+            : base('-')
         {
         }
 
-        /// <summary>
-        /// Evaluates the expression when the Operatornode is a subtraction.
-        /// </summary>
-        /// <returns>Evaluated value of the expression.</returns>
-        public override double Evaluate()
+		public override char Operator => '-';
+
+		/// <summary>
+		/// Evaluates the expression when the Operatornode is a subtraction.
+		/// </summary>
+		/// <returns>Evaluated value of the expression.</returns>
+		public override double Evaluate()
         {
             if (this.Left is null || this.Right is null)
             {

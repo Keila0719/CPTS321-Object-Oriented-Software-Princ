@@ -14,16 +14,18 @@ namespace SpreadsheetEngine
         /// Initializes the base by storing the character of operators '/'.
         /// </summary>
         /// <param name="operators"> character of the operator. </param>
-        public DivisionNode(char operators)
-            : base(operators)
+        public DivisionNode()
+            : base('/')
         {
         }
 
-        /// <summary>
-        /// Evaluates the expression of when the OperatorNode is division.
-        /// </summary>
-        /// <returns> The value of the expression.</returns>
-        public override double Evaluate()
+		public override char Operator => '/';
+
+		/// <summary>
+		/// Evaluates the expression of when the OperatorNode is division.
+		/// </summary>
+		/// <returns> The value of the expression.</returns>
+		public override double Evaluate()
         {
             if (this.Left is null || this.Right is null)
             {

@@ -14,16 +14,18 @@ namespace SpreadsheetEngine
         /// Initializes the base by storing the character of operator that will store '*'.
         /// </summary>
         /// <param name="operators"> character of the operator.</param>
-        public MultiplicationNode(char operators)
-            : base(operators)
+        public MultiplicationNode()
+            : base('*')
         {
         }
 
-        /// <summary>
-        /// Evaluates the expression of when the OperatorNode is a multiplication.
-        /// </summary>
-        /// <returns>Evaluated value of the expression.</returns>
-        public override double Evaluate()
+		public override char Operator => '*';
+
+		/// <summary>
+		/// Evaluates the expression of when the OperatorNode is a multiplication.
+		/// </summary>
+		/// <returns>Evaluated value of the expression.</returns>
+		public override double Evaluate()
         {
             if (this.Left is null || this.Right is null)
             {
