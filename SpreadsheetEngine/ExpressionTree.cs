@@ -254,6 +254,7 @@ namespace SpreadsheetEngine
                 {
                     continue;
                 }
+
                 // Check if the current letter is a (
                 if (infix[i] == '(')
                 {
@@ -324,6 +325,7 @@ namespace SpreadsheetEngine
         /// <returns> The level of precedence.</returns>
         public int Precedence(char op)
         {
+            // Check which level precedence the current operand is
             switch (op)
             {
                 case '+':
@@ -361,6 +363,7 @@ namespace SpreadsheetEngine
         /// <returns> true or false of if current is parentheses.</returns>
         public bool IsParentheses(char current)
         {
+            // Check if current char is a parenthasis
             if (current == '(' || current == ')')
             {
                 return true;

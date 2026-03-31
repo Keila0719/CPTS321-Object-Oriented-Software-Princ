@@ -355,7 +355,7 @@ namespace TestSpreadsheetEngine
             cell1!.Text = "=A2";
 
             // Check if it was able to return the correct error type
-            Assert.That(cell2.Value, Is.EqualTo("#Circular Reference!"));
+            Assert.That(cell1.Value, Is.EqualTo("#Circular Reference!"));
         }
     }
 }

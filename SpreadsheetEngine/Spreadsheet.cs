@@ -156,6 +156,41 @@ namespace SpreadsheetEngine
             }
         }
 
+        public bool CheckCircularReference(string referenceCellName, string currentCellName, HashSet<string> visitedCell)
+        {
+            // Check if currentCellName is referenceCellName
+            if (currentCellName == referenceCellName)
+            {
+                return true;
+
+            }
+
+            // Check if the referenceCell has a reference
+            if (visitedCell.Contains(referenceCellName))
+            {
+                return false;
+            }
+
+            //add the currect referencing cell into the visit cell
+            visitedCell.Add(referenceCellName);
+
+            if (!this.reference.ContainsKey(referenceCellName))
+            {
+                return false;
+            }
+
+            foreach (string checkCell in this.reference[referenceCellName])
+            {
+                // recursively check for the checkCell's reference hashSet cells
+                if (this.CheckCircularReference(currentCellName, checkCell, visitedCell))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>
         /// Evaluate the current cell by using expressionTree class to help evaluate the expression. Checks if it's actually an expression by checking
         /// for = and replace the value with error case when it's doing some invalid things.
@@ -179,6 +214,16 @@ namespace SpreadsheetEngine
             List<string> referenceList = expressionTree.GetVariableNames();
 
             // For each cell that this tree is referencing, get the value and set that variable
+            for (int i = 0; i < referenceList.Count; i++)
+            {
+                HashSet<string> visited = new HashSet<string>();
+                if (CheckCircularReference(currentCellName, referenceList[i], visited))
+                {
+                    return "#Circular Reference!";
+
+                }
+            }
+
             for (int i = 0; i < referenceList.Count; i++)
             {
                 // Get the current cell that is referencing
@@ -323,9 +368,14 @@ namespace SpreadsheetEngine
                 cell.SetValue(newValue);
             }
 
-            // Re-calculate the cells that was referencing the current cell
-            this.UpdateReferenceCellValue(currentCellName);
-
+            if (!string.IsNullOrEmpty(newValue))
+            {
+                if (newValue.Substring(0, 1) != "#")
+                {
+                    // Re-calculate the cells that was referencing the current cell
+                    this.UpdateReferenceCellValue(currentCellName);
+                }
+            }
             // After changing the value of the cell, call the event
             this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
         }
