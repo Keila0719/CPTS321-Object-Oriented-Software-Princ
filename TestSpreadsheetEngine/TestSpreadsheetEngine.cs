@@ -259,12 +259,11 @@ namespace TestSpreadsheetEngine
             cellA1!.Text = "hello";
 
             // Create an expression that has a variable with string
-            var cell55 = spreadsheet.GetCell(5, 5);
-            Assert.That(cell55, Is.Not.Null);
-            cell55!.Text = "=A1+2";
+            var cell1 = spreadsheet.GetCell(5, 5);
+            cell1!.Text = "=A1+2";
 
             // Check if it was able to return the correct error type
-            Assert.That(cell55.Value, Is.EqualTo("#VALUE!"));
+            Assert.That(cell1.Value, Is.EqualTo("#VALUE!"));
         }
 
         /// <summary>
@@ -276,12 +275,87 @@ namespace TestSpreadsheetEngine
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
 
             // Create an expression with invalid expression
-            var cell55 = spreadsheet.GetCell(5, 5);
-            Assert.That(cell55, Is.Not.Null);
-            cell55!.Text = "=)(";
+            var cell1 = spreadsheet.GetCell(5, 5);
+            cell1!.Text = "=)(";
 
             // Check if it was able to return the correct error type
-            Assert.That(cell55.Value, Is.EqualTo("#NAME?"));
+            Assert.That(cell1.Value, Is.EqualTo("#NAME?"));
+        }
+
+        /// <summary>
+        /// Testing normal case of checking if a variable that is dependent to another variable will change after the refering variable changes.
+        /// </summary>
+        [Test]
+        public void TestDependentVariables()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+
+            // Create an expression with invalid expression
+            var cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+
+            var cell2 = spreadsheet.GetCell(0, 1);
+            cell2!.Text = "=A1";
+            cell1!.Text = "=5";
+
+            // Check if it was able to return the correct error type
+            Assert.That(cell2.Value, Is.EqualTo("5"));
+        }
+
+        /// <summary>
+        /// Testing normal case of checking if a variable that is dependent to another multiple variable will change after the refering variable changes.
+        /// </summary>
+        [Test]
+        public void TestDependentVariablesMultiple()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+
+            // Create an expression with invalid expression
+            var cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+
+            var cell2 = spreadsheet.GetCell(0, 1);
+            cell2!.Text = "=A1";
+
+            var cell3 = spreadsheet.GetCell(0, 2);
+            cell3!.Text = "=A2";
+
+            var cell4 = spreadsheet.GetCell(0, 2);
+            cell4!.Text = "=A3";
+
+            var cell5 = spreadsheet.GetCell(0, 2);
+            cell5!.Text = "=A4";
+
+            var cell6 = spreadsheet.GetCell(0, 2);
+            cell6!.Text = "=A5";
+
+            var cell7 = spreadsheet.GetCell(0, 2);
+            cell7!.Text = "=A6";
+
+            cell1!.Text = "=5";
+
+            // Check if it was able to return the correct error type
+            Assert.That(cell7.Value, Is.EqualTo("5"));
+        }
+
+        /// <summary>
+        /// Testing edge case for checking dependent variables with circular reference.
+        /// </summary>
+		[Test]
+        public void TestDependentVariablesCircularReference()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+
+            // Create an expression with invalid expression
+            var cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+
+            var cell2 = spreadsheet.GetCell(0, 1);
+            cell2!.Text = "=A1";
+            cell1!.Text = "=A2";
+
+            // Check if it was able to return the correct error type
+            Assert.That(cell2.Value, Is.EqualTo("#Circular Reference!"));
         }
     }
 }
