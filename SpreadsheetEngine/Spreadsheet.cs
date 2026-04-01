@@ -156,38 +156,45 @@ namespace SpreadsheetEngine
             }
         }
 
+        /// <summary>
+        /// Determine if the current new expression causes a circular reference..
+        /// </summary>
+        /// <param name="referenceCellName"> The current referencing cell name.</param>
+        /// <param name="currentCellName"> The current cell name that we need to check.</param>
+        /// <param name="visitedCell"> Stores the cell names of the cell that we visited.</param>
+        /// <returns> true/false of either it was a circular reference or not.</returns>
         public bool CheckCircularReference(string referenceCellName, string currentCellName, HashSet<string> visitedCell)
         {
-            // Check if currentCellName is referenceCellName
-            if (currentCellName == referenceCellName)
+            // If the referenceCell and currentCell names are the same, return true
+            if (referenceCellName == currentCellName)
             {
                 return true;
-
             }
 
-            // Check if the referenceCell has a reference
+            // If we already visited this cell, return false so it won't loop forever
             if (visitedCell.Contains(referenceCellName))
             {
                 return false;
             }
 
-            //add the currect referencing cell into the visit cell
+            // Since we checked this reference Cell, add it to the visitedCell set
             visitedCell.Add(referenceCellName);
 
-            if (!this.reference.ContainsKey(referenceCellName))
+            // Make sure this referenceCellName exist in the reference dictionary
+            if (this.reference.ContainsKey(referenceCellName))
             {
-                return false;
-            }
-
-            foreach (string checkCell in this.reference[referenceCellName])
-            {
-                // recursively check for the checkCell's reference hashSet cells
-                if (this.CheckCircularReference(currentCellName, checkCell, visitedCell))
+                // For each cell inside the reference, repeat the process
+                foreach (string checkCell in this.reference[referenceCellName])
                 {
-                    return true;
+                    // Do the checkcircularreference method for this current cell.
+                    if (this.CheckCircularReference(checkCell, currentCellName, visitedCell))
+                    {
+                        return true;
+                    }
                 }
             }
 
+            // Otherwise, return false
             return false;
         }
 
@@ -217,10 +224,9 @@ namespace SpreadsheetEngine
             for (int i = 0; i < referenceList.Count; i++)
             {
                 HashSet<string> visited = new HashSet<string>();
-                if (CheckCircularReference(currentCellName, referenceList[i], visited))
+                if (this.CheckCircularReference(currentCellName, referenceList[i], visited))
                 {
                     return "#Circular Reference!";
-
                 }
             }
 
