@@ -410,6 +410,8 @@ namespace SpreadsheetEngine
             {
                 return;
             }
+
+            this.CellPropertyChanged?.Invoke(cell, e);
         }
 
         /// <summary>
