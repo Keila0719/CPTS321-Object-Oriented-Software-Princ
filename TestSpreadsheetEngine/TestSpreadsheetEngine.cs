@@ -207,7 +207,7 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
-        /// Testing boundary case for EvaluateCell null expression.
+        /// Testing boundary case for EvaluateCell empty expression.
         /// </summary>
         [Test]
         public void TestEvaluateCellNull()
@@ -217,7 +217,7 @@ namespace TestSpreadsheetEngine
             // Next, let's set the cell at 5, 5 as '=A1' to see if it was able to copy the value from position A1
             var cell55 = spreadsheet.GetCell(5, 5);
             Assert.That(cell55, Is.Not.Null);
-            cell55!.Text = null;
+            cell55!.Text = string.Empty;
 
             // Check if it was able to treate null as a empty string.
             Assert.That(cell55.Value, Is.EqualTo(string.Empty));

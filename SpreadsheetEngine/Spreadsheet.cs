@@ -329,6 +329,38 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
+        /// Updates the value of the cell that is referencing the currentCell.
+        /// </summary>
+        /// <param name="currentCell"> The cell name that is being referenced.</param>
+        private void UpdateReferenceCellValue(string currentCell)
+        {
+            // Check if there is a reference created for this currentCell
+            if (this.reference.ContainsKey(currentCell))
+            {
+                // Get each of the cell name of the cell that is referencing the current cell
+                foreach (string referenceName in this.reference[currentCell])
+                {
+                    // Get the cell of referenceName and convert it to spreadsheetCell so later we can set the value
+                    SpreadsheetCell referenceCell = (SpreadsheetCell)this.GetCell(referenceName);
+
+                    // Make sure if this cell's text starts with an =
+                    if (referenceCell != null && referenceCell.Text.Substring(0, 1).Equals("="))
+                    {
+                        // Evaluate the expression and set the new value back to its cell
+                        string newValue = this.EvaluateCell(referenceName, referenceCell.Text.Substring(1));
+
+                        referenceCell.SetValue(newValue);
+
+
+                        // Update the cell value of each cell that is referencing the current cell
+                        this.UpdateReferenceCellValue(referenceName);
+                        this.CellPropertyChanged?.Invoke(referenceCell, new PropertyChangedEventArgs("Value"));
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         /// Spreadsheet event handler that will handle the text and value setters.
         /// For this section, I have got some guidence from Professor Venera.
         /// </summary>
@@ -373,9 +405,9 @@ namespace SpreadsheetEngine
                         newValue = this.EvaluateCell(currentCellName, expression);
                     }
                 }
-
-                cell.SetValue(newValue);
             }
+
+            cell.SetValue(newValue);
 
             if (!string.IsNullOrEmpty(newValue))
             {
@@ -388,38 +420,6 @@ namespace SpreadsheetEngine
 
             // After changing the value of the cell, call the event
             this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
-        }
-
-        /// <summary>
-        /// Updates the value of the cell that is referencing the currentCell.
-        /// </summary>
-        /// <param name="currentCell"> The cell name that is being referenced.</param>
-        public void UpdateReferenceCellValue(string currentCell)
-        {
-            // Check if there is a reference created for this currentCell
-            if (this.reference.ContainsKey(currentCell))
-            {
-                // Get each of the cell name of the cell that is referencing the current cell
-                foreach (string referenceName in this.reference[currentCell])
-                {
-                    // Get the cell of referenceName and convert it to spreadsheetCell so later we can set the value
-                    SpreadsheetCell referenceCell = (SpreadsheetCell)this.GetCell(referenceName);
-
-                    // Make sure if this cell's text starts with an =
-                    if (referenceCell != null && referenceCell.Text.Substring(0, 1).Equals("="))
-                    {
-                        // Evaluate the expression and set the new value back to its cell
-                        string newValue = this.EvaluateCell(referenceName, referenceCell.Text.Substring(1));
-
-                        referenceCell.SetValue(newValue);
-
-
-                        // Update the cell value of each cell that is referencing the current cell
-                        this.UpdateReferenceCellValue(referenceName);
-                        this.CellPropertyChanged?.Invoke(referenceCell, new PropertyChangedEventArgs("Value"));
-                    }
-                }
-            }
         }
 
         /// <summary>
@@ -445,6 +445,7 @@ namespace SpreadsheetEngine
             public void SetValue(string newValue)
             {
                 this.value = newValue;
+                this.OnPropertyChanged(nameof(newValue));
             }
         }
     }
