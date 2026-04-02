@@ -39,13 +39,14 @@ namespace SpreadsheetEngine
             this.text = string.Empty;
         }
 
-        /// <inheritdoc/>
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        /// <summary>
-        /// Gets the number that the RowIndex is currently storing.
-        /// </summary>
-        public int RowIndex { get; }
+		public event PropertyChangedEventHandler? ValueChanged;
+
+		/// <summary>
+		/// Gets the number that the RowIndex is currently storing.
+		/// </summary>
+		public int RowIndex { get; }
 
         /// <summary>
         /// Gets the number that the ColumnIndex is currently storing.
@@ -87,5 +88,10 @@ namespace SpreadsheetEngine
         {
             this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-    }
+
+		protected void OnValueChanged(string propertyName)
+		{
+			this.ValueChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
 }

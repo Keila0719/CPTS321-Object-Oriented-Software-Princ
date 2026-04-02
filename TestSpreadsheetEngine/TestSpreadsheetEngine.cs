@@ -283,6 +283,23 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
+        /// Testing edge case for EvaluateCell when using unrecognized characters.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUnRecognize()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+
+            // let's set the cell at 5, 5 do simple addition
+            var cell55 = spreadsheet.GetCell(5, 5);
+            Assert.That(cell55, Is.Not.Null);
+            cell55!.Text = "=3^1";
+
+            // Check if it evaluated correctly
+            Assert.That(cell55.Value, Is.EqualTo("#NAME?"));
+        }
+
+        /// <summary>
         /// Testing normal case of checking if a variable that is dependent to another variable will change after the refering variable changes.
         /// </summary>
         [Test]
@@ -294,7 +311,7 @@ namespace TestSpreadsheetEngine
             var cell1 = spreadsheet.GetCell(0, 0);
             cell1!.Text = "=4";
 
-            var cell2 = spreadsheet.GetCell(0, 1);
+            var cell2 = spreadsheet.GetCell(1, 0);
             cell2!.Text = "=A1";
             cell1!.Text = "=5";
 
@@ -341,7 +358,7 @@ namespace TestSpreadsheetEngine
         /// <summary>
         /// Testing edge case for checking dependent variables with circular reference.
         /// </summary>
-		[Test]
+        [Test]
         public void TestDependentVariablesCircularReference()
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);

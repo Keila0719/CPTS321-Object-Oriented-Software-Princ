@@ -2,8 +2,6 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
-using System.ComponentModel.Design;
-
 namespace SpreadsheetEngine
 {
     /// <summary>
@@ -122,7 +120,7 @@ namespace SpreadsheetEngine
             // Split the postfix by the spaces and delete any empty entries because it can create them and cause errors
             string[] splittedPostfix = postfix.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-            if (!IsValidPostfix(splittedPostfix))
+            if (!this.IsValidPostfix(splittedPostfix))
             {
                 return null;
             }
@@ -160,17 +158,22 @@ namespace SpreadsheetEngine
             return this.root;
         }
 
+        /// <summary>
+        /// Determines if the current postfix is valid or not.
+        /// </summary>
+        /// <param name="postfix"> list of strings that stores each token of postfix.</param>
+        /// <returns> true or false of if it's valid or not.</returns>
         public bool IsValidPostfix(string[] postfix)
         {
             int operatorNum = 0;
             int operandNum = 0;
             foreach (string token in postfix)
             {
-                if (IsOperator(token))
+                if (this.IsOperator(token))
                 {
                     operatorNum++;
                 }
-                else if (IsOperand(token))
+                else if (this.IsOperand(token))
                 {
                     operandNum++;
                 }
@@ -198,7 +201,6 @@ namespace SpreadsheetEngine
         public bool IsValidExpression(string expression)
         {
             int num = 0;
-            int count = 0;
 
             // loop for all the letters in the expression
             for (int i = 0; i < expression.Length; i++)

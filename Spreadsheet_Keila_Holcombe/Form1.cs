@@ -161,10 +161,10 @@ namespace Spreadsheet_Keila_Holcombe
 
             if (this.dataGridView1.Rows[row].Cells[column].Value != null)
             {
-                // Set the expression of what user typed to this cell's text so the cell will evaluate the value
                 current = this.dataGridView1.Rows[row].Cells[column].Value.ToString();
             }
 
+            // Set the expression of what user typed to this cell's text so the cell will evaluate the value
             currentCell.Text = current;
 
             // Display the evaluated value
