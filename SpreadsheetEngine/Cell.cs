@@ -14,16 +14,16 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Stores the string of values. Represents the evaluated value of the cell.
         /// </summary>
-        #pragma warning disable SA1401 // Assignment requires protected field
+#pragma warning disable SA1401 // Assignment requires protected field
         protected string value;
-        #pragma warning restore SA1401
+#pragma warning restore SA1401
 
         /// <summary>
         /// Stores the string of texts.
         /// </summary>
-        #pragma warning disable SA1401 // Assignment requires protected field
+#pragma warning disable SA1401 // Assignment requires protected field
         protected string text;
-        #pragma warning restore SA1401
+#pragma warning restore SA1401
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Cell"/> class.
@@ -87,10 +87,5 @@ namespace SpreadsheetEngine
         {
             this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-
-		protected void NotifyPropertyChanged(string propertyName)
-		{
-			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
+    }
 }

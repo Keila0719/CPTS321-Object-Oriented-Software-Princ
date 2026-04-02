@@ -19,13 +19,16 @@ namespace SpreadsheetEngine
         {
         }
 
-		public override char Operator => '*';
+        /// <summary>
+        /// Gets the current operator as *.
+        /// </summary>
+        public override char Operator => '*';
 
-		/// <summary>
-		/// Evaluates the expression of when the OperatorNode is a multiplication.
-		/// </summary>
-		/// <returns>Evaluated value of the expression.</returns>
-		public override double Evaluate()
+        /// <summary>
+        /// Evaluates the expression of when the OperatorNode is a multiplication.
+        /// </summary>
+        /// <returns>Evaluated value of the expression.</returns>
+        public override double Evaluate()
         {
             if (this.Left is null || this.Right is null)
             {

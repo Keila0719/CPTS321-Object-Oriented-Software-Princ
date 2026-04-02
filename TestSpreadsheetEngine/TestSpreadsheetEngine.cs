@@ -239,7 +239,7 @@ namespace TestSpreadsheetEngine
             // Try to create an expression that reference a cell position out of bound
             var cell55 = spreadsheet.GetCell(5, 5);
             Assert.That(cell55, Is.Not.Null);
-            cell55!.Text = "=A1+AA203";
+            cell55!.Text = "=A1*AA203";
 
             // Check if it was able to return the correct error type
             Assert.That(cell55.Value, Is.EqualTo("#REF!"));

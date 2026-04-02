@@ -11,21 +11,23 @@ namespace SpreadsheetEngine
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SubtractionNode"/> class.
-        /// Initializes the base with the operators.
+        /// Initializes the base with the operator -.
         /// </summary>
-        /// <param name="operators"> character of the current operator.</param>
         public SubtractionNode()
             : base('-')
         {
         }
 
-		public override char Operator => '-';
+        /// <summary>
+        /// Gets the operator to be a negative.
+        /// </summary>
+        public override char Operator => '-';
 
-		/// <summary>
-		/// Evaluates the expression when the Operatornode is a subtraction.
-		/// </summary>
-		/// <returns>Evaluated value of the expression.</returns>
-		public override double Evaluate()
+        /// <summary>
+        /// Evaluates the expression when the Operatornode is a subtraction.
+        /// </summary>
+        /// <returns>Evaluated value of the expression.</returns>
+        public override double Evaluate()
         {
             if (this.Left is null || this.Right is null)
             {

@@ -2,6 +2,8 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 
+using System.ComponentModel.Design;
+
 namespace SpreadsheetEngine
 {
     /// <summary>
@@ -25,15 +27,6 @@ namespace SpreadsheetEngine
         private List<string> referencedCells = new List<string>();
 
         /// <summary>
-        /// Gets the list of cell references that are used by this cell.
-        /// </summary>
-        public List<string> GetVariableNames()
-        {
-            List<string> list = new List<string>(this.referencedCells);
-            return list;
-        }
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="ExpressionTree"/> class.
         /// Initializes the root by building the tree from the new expression.
         /// </summary>
@@ -42,6 +35,16 @@ namespace SpreadsheetEngine
         {
             Node? current = this.BuildExpressionTree(expression);
             this.root = current;
+        }
+
+        /// <summary>
+        /// Gets the list of cell references that are used by this cell.
+        /// </summary>
+        /// <returns> The current string list of the referenced cell of variable.</returns>
+        public List<string> GetVariableNames()
+        {
+            List<string> list = new List<string>(this.referencedCells);
+            return list;
         }
 
         /// <summary>
@@ -61,7 +64,7 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Gets the current vairiable to allow access.
         /// </summary>
-        /// <returns> current dictionary variable.</returns>
+        /// <returns> THe current dictionary variable.</returns>
         public Dictionary<string, double> GetVariable()
         {
             return this.variables;
@@ -119,11 +122,16 @@ namespace SpreadsheetEngine
             // Split the postfix by the spaces and delete any empty entries because it can create them and cause errors
             string[] splittedPostfix = postfix.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
+            if (!IsValidPostfix(splittedPostfix))
+            {
+                return null;
+            }
+
             // Foreach token in splittedPostfix, check if they are operator or value/variable and create a tree
             foreach (string token in splittedPostfix)
             {
                 // Check if current token is a operator
-                if (token.Length == 1 && this.IsOperator(token[0]))
+                if (token.Length == 1 && this.IsOperator(token[0].ToString()))
                 {
                     // Make that operator into a node
                     OperatorNode temp = nodeFactory.CreateOperatorNode(token[0]);
@@ -152,6 +160,36 @@ namespace SpreadsheetEngine
             return this.root;
         }
 
+        public bool IsValidPostfix(string[] postfix)
+        {
+            int operatorNum = 0;
+            int operandNum = 0;
+            foreach (string token in postfix)
+            {
+                if (IsOperator(token))
+                {
+                    operatorNum++;
+                }
+                else if (IsOperand(token))
+                {
+                    operandNum++;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            if (operatorNum == operandNum - 1)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
         /// <summary>
         /// Checks if the current expression has valid parenthasis. Meaning for every (, there is a ). Or if there is )(.
         /// </summary>
@@ -160,6 +198,7 @@ namespace SpreadsheetEngine
         public bool IsValidExpression(string expression)
         {
             int num = 0;
+            int count = 0;
 
             // loop for all the letters in the expression
             for (int i = 0; i < expression.Length; i++)
@@ -275,7 +314,7 @@ namespace SpreadsheetEngine
                 }
 
                 // Check if the current character is a operator
-                else if (this.IsOperator(infix[i]))
+                else if (this.IsOperator(infix[i].ToString()))
                 {
                     while (operators.Count > 0 && this.Precedence(operators.Peek()[0]) >= this.Precedence(infix[i]))
                     {
@@ -286,7 +325,7 @@ namespace SpreadsheetEngine
                 }
 
                 // This means that the current letter is a operand
-                else
+                else if (this.IsOperand(infix[i].ToString()))
                 {
                     string operand = string.Empty;
 
@@ -300,6 +339,11 @@ namespace SpreadsheetEngine
                     // Add that operand to the postfix
                     postfix += operand + " ";
                     i--;
+                }
+                else
+                {
+                    // Unhandled operation
+                    return string.Empty;
                 }
             }
 
@@ -320,6 +364,7 @@ namespace SpreadsheetEngine
 
         /// <summary>
         /// Checks which operator op is and return the level of precedence.
+        /// This was from Venera's example code.
         /// </summary>
         /// <param name="op"> The current operator that we are checking.</param>
         /// <returns> The level of precedence.</returns>
@@ -344,16 +389,46 @@ namespace SpreadsheetEngine
         /// </summary>
         /// <param name="current"> current character of the operator.</param>
         /// <returns> bool of if the current char is a operator.</returns>
-        public bool IsOperator(char current)
+        public bool IsOperator(string current)
         {
-            // Check if the current character is one of the operator
-            if (current == '+' || current == '-' || current == '*' || current == '/')
+            char[] currentChars = current.ToCharArray();
+            foreach (char c in currentChars)
             {
-                // return true if the current char is a operator
-                return true;
+                // Check if the current character is one of the operator
+                if (c == '+' || c == '-' || c == '*' || c == '/')
+                {
+                    // return true if the current char is a operator
+                    return true;
+                }
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/how-to-determine-whether-a-string-represents-a-numeric-value
+        /// </summary>
+        /// <param name="current"></param>
+        /// <returns></returns>
+        public bool IsOperand(string current)
+        {
+            char[] currentChars = current.ToCharArray();
+
+            if (double.TryParse(current, out double doubleValue))
+            {
+                return true;
+            }
+
+            bool check = true;
+            foreach (char c in currentChars)
+            {
+                if (!char.IsLetterOrDigit(c))
+                {
+                    check = false;
+                }
+            }
+
+            return check;
         }
 
         /// <summary>

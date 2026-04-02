@@ -135,6 +135,7 @@ namespace SpreadsheetEngine
             return this.GetCell(rowIndex, columnIndex);
         }
 
+
         /// <summary>
         /// This will update the reference dictionary by adding the current cell into each cell that is referencing. If there is no instance for the referenceCell,
         /// it will create one and add itself to it.
@@ -172,13 +173,16 @@ namespace SpreadsheetEngine
             }
 
             // If we already visited this cell, return false so it won't loop forever
-            if (visitedCell.Contains(referenceCellName))
+            else if (visitedCell.Contains(referenceCellName))
             {
                 return false;
             }
 
             // Since we checked this reference Cell, add it to the visitedCell set
-            visitedCell.Add(referenceCellName);
+            else
+            {
+                visitedCell.Add(referenceCellName);
+            }
 
             // Make sure this referenceCellName exist in the reference dictionary
             if (this.reference.ContainsKey(referenceCellName))
@@ -204,8 +208,7 @@ namespace SpreadsheetEngine
         /// </summary>
         /// /// <param name="currentCellName"> The name of the current cell that is being evaluated.</param>
         /// <param name="expression"> The expression of the current cell.</param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
+        /// <returns> String of the evaluated value.</returns>
         public string? EvaluateCell(string currentCellName, string expression)
         {
             // If the string is empty, it means it only had the =
@@ -226,6 +229,7 @@ namespace SpreadsheetEngine
                 HashSet<string> visited = new HashSet<string>();
                 if (this.CheckCircularReference(currentCellName, referenceList[i], visited))
                 {
+                    // This means there was a circular references.
                     return "#Circular Reference!";
                 }
             }
@@ -260,18 +264,18 @@ namespace SpreadsheetEngine
             }
 
             // Evaluate the tree
-            double? testValue = expressionTree.Evaluate();
+            double? newValue = expressionTree.Evaluate();
 
             // Check if it was an invalid formula
-            if (testValue == null)
+            if (newValue == null)
             {
                 // This will mean the entered formula was invalid
                 return "#NAME?";
             }
 
             // Return the evaluated value
-            string newValue = testValue.ToString();
-            return newValue;
+            string newStringValue = newValue.ToString();
+            return newStringValue;
         }
 
         /// <summary>
@@ -279,7 +283,7 @@ namespace SpreadsheetEngine
         /// </summary>
         /// <param name="row"> The current cell's row number.</param>
         /// <param name="column"> The current cell's column number.</param>
-        /// <returns></returns>
+        /// <returns> Name of the cell at position row, column.</returns>
         public string GetCellName(int row, int column)
         {
             // The place that will store the current cell's name.
@@ -308,7 +312,7 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Clear all the references that this current cell is doing inside the dictionary
         /// </summary>
-        /// <param name="currentCell"></param>
+        /// <param name="currentCell"> The name of the current cell.</param>
         public void ClearReference(string currentCell)
         {
             // Make sure there is something in the reference, if there is nothing, return and exit
@@ -370,7 +374,6 @@ namespace SpreadsheetEngine
                     }
                 }
 
-                // Store the new text to the cell's value
                 cell.SetValue(newValue);
             }
 
@@ -382,12 +385,13 @@ namespace SpreadsheetEngine
                     this.UpdateReferenceCellValue(currentCellName);
                 }
             }
+
             // After changing the value of the cell, call the event
             this.CellPropertyChanged(sender, new PropertyChangedEventArgs("Value"));
         }
 
         /// <summary>
-        /// Updates the value of the cell that is referencing the currentCell
+        /// Updates the value of the cell that is referencing the currentCell.
         /// </summary>
         /// <param name="currentCell"> The cell name that is being referenced.</param>
         public void UpdateReferenceCellValue(string currentCell)
@@ -399,14 +403,16 @@ namespace SpreadsheetEngine
                 foreach (string referenceName in this.reference[currentCell])
                 {
                     // Get the cell of referenceName and convert it to spreadsheetCell so later we can set the value
-                    SpreadsheetCell referenceCell = (SpreadsheetCell)GetCell(referenceName);
+                    SpreadsheetCell referenceCell = (SpreadsheetCell)this.GetCell(referenceName);
 
                     // Make sure if this cell's text starts with an =
                     if (referenceCell != null && referenceCell.Text.Substring(0, 1).Equals("="))
                     {
                         // Evaluate the expression and set the new value back to its cell
                         string newValue = this.EvaluateCell(referenceName, referenceCell.Text.Substring(1));
+
                         referenceCell.SetValue(newValue);
+
 
                         // Update the cell value of each cell that is referencing the current cell
                         this.UpdateReferenceCellValue(referenceName);
@@ -439,7 +445,6 @@ namespace SpreadsheetEngine
             public void SetValue(string newValue)
             {
                 this.value = newValue;
-                this.NotifyPropertyChanged("Value");
             }
         }
     }

@@ -34,7 +34,7 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// Gets or sets stores the operator char like +, -, *, /, etc by setting and getting the variable.
+        /// Gets the operator char like +, -, *, /, etc by setting and getting the variable.
         /// </summary>
         public abstract char Operator { get; }
 
