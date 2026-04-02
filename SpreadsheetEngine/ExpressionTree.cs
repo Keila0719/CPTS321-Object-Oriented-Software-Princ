@@ -111,7 +111,8 @@ namespace SpreadsheetEngine
             // If there is no operator, return the current expression as a node
             if (operation == '\0')
             {
-                this.root = this.CreateNode(expression);
+
+                this.root = this.CreateNode(postfix.Replace(" ", string.Empty));
                 return this.root;
             }
 
@@ -408,10 +409,11 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/how-to-determine-whether-a-string-represents-a-numeric-value
+        /// It will check if the current string is a operand and returns the bool.
+        /// https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/how-to-determine-whether-a-string-represents-a-numeric-value.
         /// </summary>
-        /// <param name="current"></param>
-        /// <returns></returns>
+        /// <param name="current"> The current string we are checking for.</param>
+        /// <returns> True or false about if the current string is an operand.</returns>
         public bool IsOperand(string current)
         {
             char[] currentChars = current.ToCharArray();

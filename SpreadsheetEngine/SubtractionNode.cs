@@ -19,7 +19,9 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// Gets the operator to be a negative.
+        /// Gets the operator character for this node.
+        /// Referenced the following to understand how to do it:
+        /// https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading.
         /// </summary>
         public override char Operator => '-';
 

@@ -18,6 +18,15 @@ namespace SpreadsheetEngine
         private Dictionary<char, Type> operators = new Dictionary<char, Type>();
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="OperatorNodeFactory"/> class.
+        /// Initializes the new operator factory.
+        /// </summary>
+        public OperatorNodeFactory()
+        {
+            this.TraverseAvailableOperators((op, type) => this.operators.Add(op, type));
+        }
+
+        /// <summary>
         /// This will understand which operation needs to happen with the type.
         /// </summary>
         /// <param name="op"> THe character that represent the current operator.</param>
@@ -25,12 +34,24 @@ namespace SpreadsheetEngine
         private delegate void OnOperator(char op, Type type);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OperatorNodeFactory"/> class.
-        /// Initializes the new operator factory.
+        /// Create a operator node for each type of operator.
         /// </summary>
-        public OperatorNodeFactory()
+        /// <param name="op"> character of operator.</param>
+        /// <returns>The node of the new created node for that operator.</returns>
+        /// <exception cref="NotSupportedException"> If there are other operator, return a exception.</exception>
+        public OperatorNode CreateOperatorNode(char op)
         {
-            this.TraverseAvailableOperators((op, type) => operators.Add(op, type));
+            if (this.operators.ContainsKey(op))
+            {
+                object? operatorNodeObject = System.Activator.CreateInstance(this.operators[op]);
+
+                if (operatorNodeObject is OperatorNode)
+                {
+                    return (OperatorNode)operatorNodeObject;
+                }
+            }
+
+            throw new Exception("Unhandled operator");
         }
 
         /// <summary>
@@ -51,51 +72,35 @@ namespace SpreadsheetEngine
                 // Iterate over those subclasses of OperatorNode
                 foreach (var type in operatorTypes)
                 {
-                    // for each subclass, retrieve the Operator property
-                    PropertyInfo operatorField = type.GetProperty("Operator");
+                    var op = type.GetProperty("Operator");
 
-                    if (operatorField != null)
+                    if (op != null)
                     {
-                        // Get the character of the Operator
-                        object instance = Activator.CreateInstance(type);
-                        object value = operatorField.GetValue(instance);
+                        // for each subclass, retrieve the Operator property
+                        PropertyInfo operatorField = op;
 
-                        // If “Operator” property is not static, you will need to create
-                        // an instance first and use the following code instead (or similar):
-                        // object value = operatorField.GetValue(Activator.CreateInstance(type,
-                        // new ConstantNode(0)));
-                        if (value is char)
+                        if (operatorField != null)
                         {
-                            char operatorSymbol = (char)value;
+                            // Get the character of the Operator
+                            object? instance = Activator.CreateInstance(type);
+                            object? value = operatorField.GetValue(instance);
 
-                            // And invoke the function passed as parameter
-                            // with the operator symbol and the operator class
-                            onOperator(operatorSymbol, type);
+                            // If “Operator” property is not static, you will need to create
+                            // an instance first and use the following code instead (or similar):
+                            // object value = operatorField.GetValue(Activator.CreateInstance(type,
+                            // new ConstantNode(0)));
+                            if (value is char)
+                            {
+                                char operatorSymbol = (char)value;
+
+                                // And invoke the function passed as parameter
+                                // with the operator symbol and the operator class
+                                onOperator(operatorSymbol, type);
+                            }
                         }
                     }
                 }
             }
-        }
-
-        /// <summary>
-        /// Create a operator node for each type of operator.
-        /// </summary>
-        /// <param name="op"> character of operator.</param>
-        /// <returns>The node of the new created node for that operator.</returns>
-        /// <exception cref="NotSupportedException"> If there are other operator, return a exception.</exception>
-        public OperatorNode CreateOperatorNode(char op)
-        {
-            if (this.operators.ContainsKey(op))
-            {
-                object operatorNodeObject = System.Activator.CreateInstance(operators[op]);
-
-                if (operatorNodeObject is OperatorNode)
-                {
-                    return (OperatorNode)operatorNodeObject;
-                }
-            }
-
-            throw new Exception("Unhandled operator");
         }
     }
 }

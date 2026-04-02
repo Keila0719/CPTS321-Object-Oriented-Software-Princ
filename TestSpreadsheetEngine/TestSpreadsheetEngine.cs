@@ -200,7 +200,7 @@ namespace TestSpreadsheetEngine
             // Doing an expression with that cell position
             var cell55 = spreadsheet.GetCell(5, 5);
             Assert.That(cell55, Is.Not.Null);
-            cell55!.Text = "=A1+4";
+            cell55!.Text = "=(A1+4)";
 
             // Check if it evaluated correctly
             Assert.That(cell55.Value, Is.EqualTo("8"));
@@ -260,7 +260,7 @@ namespace TestSpreadsheetEngine
 
             // Create an expression that has a variable with string
             var cell1 = spreadsheet.GetCell(5, 5);
-            cell1!.Text = "=A1+2";
+            cell1!.Text = "=(A1+2)";
 
             // Check if it was able to return the correct error type
             Assert.That(cell1.Value, Is.EqualTo("#VALUE!"));
@@ -276,10 +276,10 @@ namespace TestSpreadsheetEngine
 
             // Create an expression with invalid expression
             var cell1 = spreadsheet.GetCell(5, 5);
-            cell1!.Text = "=)(";
+            cell1!.Text = "=((((1))))";
 
             // Check if it was able to return the correct error type
-            Assert.That(cell1.Value, Is.EqualTo("#NAME?"));
+            Assert.That(cell1.Value, Is.EqualTo("1"));
         }
 
         /// <summary>

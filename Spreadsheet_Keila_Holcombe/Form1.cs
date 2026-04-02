@@ -122,25 +122,30 @@ namespace Spreadsheet_Keila_Holcombe
         }
 
         /// <summary>
+        /// It will get triggered when the user clicks out from the cell.
         /// Referenced the following:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.cellbeginedit?view=windowsdesktop-10.0&redirectedfrom=MSDN.
         /// </summary>
         /// <param name="sender">The DataGridView object.</param>
         /// <param name="e">Object of the Cell.</param>
-        private void dataGridView1_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
+        private void DataGridView1_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
         {
             // Get current the row and col
             int row = e.RowIndex;
             int column = e.ColumnIndex;
 
             // Get the cell at the position row and col
-            Cell currentCell = this.spreadsheet.GetCell(row, column);
+            Cell? currentCell = this.spreadsheet.GetCell(row, column);
 
-            // Set the current cell's text to the current value so the user can see what the original expression was.
-            this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Text;
+            if (currentCell != null)
+            {
+                // Set the current cell's text to the current value so the user can see what the original expression was.
+                this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Text;
+            }
         }
 
         /// <summary>
+        /// It will get triggered when the user click into the cell.
         /// Referenced the following:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.cellendedit?view=windowsdesktop-10.0&redirectedfrom=MSDN
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.cellendedit?view=windowsdesktop-10.0&redirectedfrom=MSDN
@@ -148,27 +153,40 @@ namespace Spreadsheet_Keila_Holcombe
         /// </summary>
         /// <param name="sender">The DataGribView object.</param>
         /// <param name="e">Object of the Cell.</param>
-        private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        private void DataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
+            if (e == null)
+            {
+                return;
+            }
+
+            if (sender == null)
+            {
+                return;
+            }
+
             // Get the current row and col
             int row = e.RowIndex;
             int column = e.ColumnIndex;
 
             // Get the cell at the current position
-            Cell currentCell = this.spreadsheet.GetCell(row, column);
+            Cell? currentCell = this.spreadsheet.GetCell(row, column);
 
-            string current = string.Empty;
-
-            if (this.dataGridView1.Rows[row].Cells[column].Value != null)
+            if (currentCell != null)
             {
-                current = this.dataGridView1.Rows[row].Cells[column].Value.ToString();
+                string? current = string.Empty;
+
+                current = this.dataGridView1.Rows[row]?.Cells[column]?.Value?.ToString();
+
+                if (current != null)
+                {
+                    // Set the expression of what user typed to this cell's text so the cell will evaluate the value
+                    currentCell.Text = current;
+                }
+
+                // Display the evaluated value
+                this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
             }
-
-            // Set the expression of what user typed to this cell's text so the cell will evaluate the value
-            currentCell.Text = current;
-
-            // Display the evaluated value
-            this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
         }
     }
 }

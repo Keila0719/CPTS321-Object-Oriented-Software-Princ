@@ -39,14 +39,20 @@ namespace SpreadsheetEngine
             this.text = string.Empty;
         }
 
+        /// <summary>
+        /// Event that will happen when the property of text is changed.
+        /// </summary>
         public event PropertyChangedEventHandler? PropertyChanged;
 
-		public event PropertyChangedEventHandler? ValueChanged;
+        /// <summary>
+        /// Event that will happen when the value is changed.
+        /// </summary>
+        public event PropertyChangedEventHandler? ValueChanged;
 
-		/// <summary>
-		/// Gets the number that the RowIndex is currently storing.
-		/// </summary>
-		public int RowIndex { get; }
+        /// <summary>
+        /// Gets the number that the RowIndex is currently storing.
+        /// </summary>
+        public int RowIndex { get; }
 
         /// <summary>
         /// Gets the number that the ColumnIndex is currently storing.
@@ -89,9 +95,13 @@ namespace SpreadsheetEngine
             this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-		protected void OnValueChanged(string propertyName)
-		{
-			this.ValueChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
+        /// <summary>
+        /// This will notigy that the value has changed.
+        /// </summary>
+        /// <param name="propertyName"> The property name of the string.</param>
+        protected void OnValueChanged(string propertyName)
+        {
+            this.ValueChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
 }

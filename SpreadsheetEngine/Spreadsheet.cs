@@ -18,7 +18,7 @@ namespace SpreadsheetEngine
         private readonly Cell[,] cells;
 
         /// <summary>
-        /// Stores each cell name and what they are referencing
+        /// Stores each cell name and what they are referencing.
         /// </summary>
         private Dictionary<string, HashSet<string>> reference = new Dictionary<string, HashSet<string>>();
 
@@ -136,12 +136,43 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
+        /// Get the current cell name that is under row and column.
+        /// </summary>
+        /// <param name="row"> The current cell's row number.</param>
+        /// <param name="column"> The current cell's column number.</param>
+        /// <returns> Name of the cell at position row, column.</returns>
+        public string GetCellName(int row, int column)
+        {
+            // The place that will store the current cell's name.
+            string currentCellName = string.Empty;
+
+            // Since the column is from 0 in the array but is from 1 (A) in the spreadsheet, increase it by 1.
+            column++;
+
+            // while column is greater than 0, calculate the character of the current column.
+            while (column > 0)
+            {
+                // Get the current column's letter one by one
+                currentCellName = (char)('A' + ((column - 1) % 26)) + currentCellName;
+
+                // Go to the next letter in case there are more than one letter
+                column = column / 26;
+            }
+
+            // Add the row at the end of the name. Add 1 since 0 is actually 1 in spreadsheet
+            currentCellName += row + 1;
+
+            // Return the name of the cell
+            return currentCellName;
+        }
+
+        /// <summary>
         /// This will update the reference dictionary by adding the current cell into each cell that is referencing. If there is no instance for the referenceCell,
         /// it will create one and add itself to it.
         /// </summary>
         /// <param name="referenceCell"> The name of the cell that is being referenced by currentcell.</param>
         /// <param name="currentCell"> The name of the current cell.</param>
-        public void UpdateReference(string referenceCell, string currentCell)
+        private void UpdateReference(string referenceCell, string currentCell)
         {
             // Check if the current reference exist in the dictionary or not
             if (this.reference.ContainsKey(referenceCell))
@@ -163,7 +194,7 @@ namespace SpreadsheetEngine
         /// <param name="currentCellName"> The current cell name that we need to check.</param>
         /// <param name="visitedCell"> Stores the cell names of the cell that we visited.</param>
         /// <returns> true/false of either it was a circular reference or not.</returns>
-        public bool CheckCircularReference(string referenceCellName, string currentCellName, HashSet<string> visitedCell)
+        private bool CheckCircularReference(string referenceCellName, string currentCellName, HashSet<string> visitedCell)
         {
             // If the referenceCell and currentCell names are the same, return true
             if (referenceCellName == currentCellName)
@@ -202,38 +233,7 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// Get the current cell name that is under row and column.
-        /// </summary>
-        /// <param name="row"> The current cell's row number.</param>
-        /// <param name="column"> The current cell's column number.</param>
-        /// <returns> Name of the cell at position row, column.</returns>
-        public string GetCellName(int row, int column)
-        {
-            // The place that will store the current cell's name.
-            string currentCellName = string.Empty;
-
-            // Since the column is from 0 in the array but is from 1 (A) in the spreadsheet, increase it by 1.
-            column++;
-
-            // while column is greater than 0, calculate the character of the current column.
-            while (column > 0)
-            {
-                // Get the current column's letter one by one
-                currentCellName = (char)('A' + ((column - 1) % 26)) + currentCellName;
-
-                // Go to the next letter in case there are more than one letter
-                column = column / 26;
-            }
-
-            // Add the row at the end of the name. Add 1 since 0 is actually 1 in spreadsheet
-            currentCellName += row + 1;
-
-            // Return the name of the cell
-            return currentCellName;
-        }
-
-        /// <summary>
-        /// Clear all the references that this current cell is doing inside the dictionary
+        /// Clear all the references that this current cell is doing inside the dictionary.
         /// </summary>
         /// <param name="currentCell"> The name of the current cell.</param>
         private void ClearReference(string currentCell)
@@ -263,17 +263,24 @@ namespace SpreadsheetEngine
                 // Get each of the cell name of the cell that is referencing the current cell
                 foreach (string referenceName in this.reference[currentCell].ToList())
                 {
-                    // Get the cell of referenceName and convert it to spreadsheetCell so later we can set the value
-                    SpreadsheetCell referenceCell = (SpreadsheetCell)this.GetCell(referenceName);
-
-                    // Make sure if this cell's text starts with an =
-                    if (referenceCell != null && referenceCell.Text.Substring(0, 1).Equals("="))
+                    Cell? temp = this.GetCell(referenceName);
+                    if (temp != null)
                     {
-                        // Evaluate the expression and set the new value back to its cell
-                        string newValue = this.EvaluateCell(referenceCell);
+                        // Get the cell of referenceName and convert it to spreadsheetCell so later we can set the value
+                        SpreadsheetCell? referenceCell = this.GetCell(referenceName) as SpreadsheetCell;
 
-                        // Update the cell value of each cell that is referencing the current cell;
-                        referenceCell.SetValue(newValue);
+                        // Make sure if this cell's text starts with an =
+                        if (referenceCell != null && referenceCell.Text.Substring(0, 1).Equals("="))
+                        {
+                            // Evaluate the expression and set the new value back to its cell
+                            string? newValue = this.EvaluateCell(referenceCell);
+
+                            if (newValue != null)
+                            {
+                                // Update the cell value of each cell that is referencing the current cell;
+                                referenceCell.SetValue(newValue);
+                            }
+                        }
                     }
                 }
             }
@@ -283,10 +290,9 @@ namespace SpreadsheetEngine
         /// Evaluate the current cell by using expressionTree class to help evaluate the expression. Checks if it's actually an expression by checking
         /// for = and replace the value with error case when it's doing some invalid things.
         /// </summary>
-        /// /// <param name="currentCellName"> The name of the current cell that is being evaluated.</param>
-        /// <param name="expression"> The expression of the current cell.</param>
+        /// <param name="cell"> The current cell that is going to be evaluated.</param>
         /// <returns> String of the evaluated value.</returns>
-        public string? EvaluateCell(Cell cell)
+        private string? EvaluateCell(Cell cell)
         {
             // Get the current cell's name
             string currentCellName = this.GetCellName(cell.RowIndex, cell.ColumnIndex);
@@ -316,8 +322,6 @@ namespace SpreadsheetEngine
 
             // Get the list of Cell that this tree is referencing
             List<string> referenceList = expressionTree.GetVariableNames();
-
-            // =A1+A2
 
             // For each cell that this tree is referencing, get the value and set that variable
             for (int i = 0; i < referenceList.Count; i++)
@@ -370,7 +374,7 @@ namespace SpreadsheetEngine
             }
 
             // Return the evaluated value
-            string newStringValue = newValue.ToString();
+            string? newStringValue = newValue.ToString();
 
             return newStringValue;
         }
@@ -431,7 +435,7 @@ namespace SpreadsheetEngine
             public void SetValue(string newValue)
             {
                 this.value = newValue;
-                this.OnPropertyChanged(nameof(Value));
+                this.OnPropertyChanged(nameof(this.Value));
             }
         }
     }
