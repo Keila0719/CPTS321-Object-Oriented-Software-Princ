@@ -306,11 +306,13 @@ namespace SpreadsheetEngine
                 return string.Empty;
             }
 
+            // CHecks if there is an equal sign, if not return that current cell as how it is
             if (!cell.Text.Substring(0, 1).Equals("="))
             {
                 return cell.Text;
             }
 
+            // Check if the expression, if there is nothing after =, that means it only has = and return that
             string expression = cell.Text.Substring(1);
             if (string.IsNullOrEmpty(expression))
             {
@@ -381,7 +383,7 @@ namespace SpreadsheetEngine
 
         /// <summary>
         /// Spreadsheet event handler that will handle the text and value setters.
-        /// For this section, I have got some guidence from Professor Venera.
+        /// For this section, I have got some guidence from Professor Venera and my good friend Philip.
         /// </summary>
         /// <param name="sender"> The cell that has changed.</param>
         /// <param name="e">The changing property.</param>
@@ -437,6 +439,8 @@ namespace SpreadsheetEngine
             public void SetValue(string newValue)
             {
                 this.value = newValue;
+
+                // Notify that the changes has been made to the value
                 this.OnPropertyChanged(nameof(this.Value));
             }
         }

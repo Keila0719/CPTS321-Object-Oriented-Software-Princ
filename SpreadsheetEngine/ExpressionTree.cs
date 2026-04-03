@@ -111,7 +111,6 @@ namespace SpreadsheetEngine
             // If there is no operator, return the current expression as a node
             if (operation == '\0')
             {
-
                 this.root = this.CreateNode(postfix.Replace(" ", string.Empty));
                 return this.root;
             }
