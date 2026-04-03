@@ -159,6 +159,19 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
+        /// Testing an edge case for evaluate() to see if it's able to handle un recognize operators.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUnHandleOperator()
+        {
+            string expression = "4^2";
+            ExpressionTree expressionTree = new ExpressionTree(expression);
+            double? testValue = expressionTree.Evaluate();
+
+            Assert.That(testValue, Is.Null);
+        }
+
+        /// <summary>
         /// Testing a normal case for SetVariable() to see if it's able to make a single character variable.
         /// </summary>
         [Test]

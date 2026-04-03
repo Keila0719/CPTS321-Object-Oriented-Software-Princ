@@ -14,10 +14,17 @@ namespace SpreadsheetEngine
         /// Initializes the base by storing the character of operator that will store '*'.
         /// </summary>
         /// <param name="operators"> character of the operator.</param>
-        public MultiplicationNode(char operators)
-            : base(operators)
+        public MultiplicationNode()
+            : base('*')
         {
         }
+
+        /// <summary>
+        /// Gets the operator character for this node.
+        /// Referenced the following to understand how to do it:
+        /// https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading.
+        /// </summary>
+        public override char Operator => '*';
 
         /// <summary>
         /// Evaluates the expression of when the OperatorNode is a multiplication.

@@ -11,13 +11,19 @@ namespace SpreadsheetEngine
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SubtractionNode"/> class.
-        /// Initializes the base with the operators.
+        /// Initializes the base with the operator -.
         /// </summary>
-        /// <param name="operators"> character of the current operator.</param>
-        public SubtractionNode(char operators)
-            : base(operators)
+        public SubtractionNode()
+            : base('-')
         {
         }
+
+        /// <summary>
+        /// Gets the operator character for this node.
+        /// Referenced the following to understand how to do it:
+        /// https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading.
+        /// </summary>
+        public override char Operator => '-';
 
         /// <summary>
         /// Evaluates the expression when the Operatornode is a subtraction.

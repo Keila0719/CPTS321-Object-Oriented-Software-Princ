@@ -14,16 +14,16 @@ namespace SpreadsheetEngine
         /// <summary>
         /// Stores the string of values. Represents the evaluated value of the cell.
         /// </summary>
-        #pragma warning disable SA1401 // Assignment requires protected field
+#pragma warning disable SA1401 // Assignment requires protected field
         protected string value;
-        #pragma warning restore SA1401
+#pragma warning restore SA1401
 
         /// <summary>
         /// Stores the string of texts.
         /// </summary>
-        #pragma warning disable SA1401 // Assignment requires protected field
+#pragma warning disable SA1401 // Assignment requires protected field
         protected string text;
-        #pragma warning restore SA1401
+#pragma warning restore SA1401
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Cell"/> class.
@@ -39,8 +39,15 @@ namespace SpreadsheetEngine
             this.text = string.Empty;
         }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// Event that will happen when the property of text is changed.
+        /// </summary>
         public event PropertyChangedEventHandler? PropertyChanged;
+
+        /// <summary>
+        /// Event that will happen when the value is changed.
+        /// </summary>
+        public event PropertyChangedEventHandler? ValueChanged;
 
         /// <summary>
         /// Gets the number that the RowIndex is currently storing.
@@ -86,6 +93,15 @@ namespace SpreadsheetEngine
         protected void OnPropertyChanged(string propertyName)
         {
             this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        /// <summary>
+        /// This will notigy that the value has changed.
+        /// </summary>
+        /// <param name="propertyName"> The property name of the string.</param>
+        protected void OnValueChanged(string propertyName)
+        {
+            this.ValueChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

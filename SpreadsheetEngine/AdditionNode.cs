@@ -14,10 +14,17 @@ namespace SpreadsheetEngine
         /// Initializes the base operator by the char operator which is '+'.
         /// </summary>
         /// <param name="operators"> character of the current operator.</param>
-        public AdditionNode(char operators)
-            : base(operators)
+        public AdditionNode()
+            : base('+')
         {
         }
+
+        /// <summary>
+        /// Gets the operator character for this node.
+        /// Referenced the following to understand how to do it:
+        /// https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/operator-overloading.
+        /// </summary>
+        public override char Operator => '+';
 
         /// <summary>
         /// Evaluates the expression when the operatorNode stores an addition.
