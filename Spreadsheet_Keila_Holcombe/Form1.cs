@@ -178,11 +178,10 @@ namespace Spreadsheet_Keila_Holcombe
 
                 current = this.dataGridView1.Rows[row]?.Cells[column]?.Value?.ToString();
 
-                if (current != null)
-                {
-                    // Set the expression of what user typed to this cell's text so the cell will evaluate the value
-                    currentCell.Text = current;
-                }
+                // Set the expression of what user typed to this cell's text so the cell will evaluate the value
+#pragma warning disable CS8601 // Possible null reference assignment.
+                currentCell.Text = current;
+#pragma warning restore CS8601 // Possible null reference assignment.
 
                 // Display the evaluated value
                 this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
