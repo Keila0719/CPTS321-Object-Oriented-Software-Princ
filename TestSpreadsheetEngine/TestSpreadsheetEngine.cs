@@ -496,5 +496,46 @@ namespace TestSpreadsheetEngine
             spreadsheet.ExecuteRedo();
             Assert.That(cell1?.Text, Is.EqualTo(string.Empty));
         }
+
+        /// <summary>
+        /// Testing normal case for changing color.
+        /// </summary>
+        [Test]
+        public void TestChangeColor()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.BGColor = 0xFFFFFFFF;
+
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFFFFFFFF));
+        }
+
+        /// <summary>
+        /// Testing boundary case for changing color multiple times.
+        /// </summary>
+		[Test]
+        public void TestChangeColorMultipleTimes()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell cell = spreadsheet.GetCell(0, 0)!;
+
+            cell.BGColor = 0xFFFFFFFF;
+            cell.BGColor = 0xFF0000FF;
+
+            Assert.That(cell.BGColor, Is.EqualTo(0xFF0000FF));
+        }
+
+        /// <summary>
+        /// Testing edge case for changing BGColor as a null.
+        /// </summary>
+		[Test]
+        public void TestChangeColorNull()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.BGColor = null;
+
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFFFFFFFF));
+        }
     }
 }
