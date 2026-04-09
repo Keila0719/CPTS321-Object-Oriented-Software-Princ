@@ -22,6 +22,15 @@ namespace SpreadsheetEngine
         /// </summary>
         private Dictionary<string, HashSet<string>> reference = new Dictionary<string, HashSet<string>>();
 
+        /// <summary>
+        /// Stack where it will store each previous changes.
+        /// </summary>
+        private Stack<IUndoRedoCommand> undoStack;
+
+        /// <summary>
+        /// Stach where it will store each future changes.
+        /// </summary>
+        private Stack<IUndoRedoCommand> redoStack;
 
         /// <summary>
         /// This is used to not add undo changes when user presses undo.
@@ -40,6 +49,8 @@ namespace SpreadsheetEngine
             this.RowCount = rows;
             this.ColumnCount = columns;
             this.cells = new Cell[rows, columns];
+            this.undoStack = new Stack<IUndoRedoCommand>();
+            this.redoStack = new Stack<IUndoRedoCommand>();
             this.undoAdded = false;
 
             // For each cell in the spreadsheet, initialize them
@@ -229,6 +240,79 @@ namespace SpreadsheetEngine
                 ColorCommand newColor = new (currentCells, previousColor, currentColor);
                 this.AddUndo(newColor);
             }
+        }
+
+        /// <summary>
+        /// Allows to add the current changes to the undo stack.
+        /// </summary>
+        /// <param name="data"> The changes that just happened.</param>
+        public void AddUndo(IUndoRedoCommand data)
+        {
+            // Push the changes to the stack
+            this.undoStack.Push(data);
+
+            // Since when we have new changes, it will clear the redo stack
+            this.redoStack.Clear();
+        }
+
+        /// <summary>
+        /// Allows us to add the undo changes to the redo changes.
+        /// </summary>
+        /// <param name="data"> The changes from undo.</param>
+        public void AddRedo(IUndoRedoCommand data)
+        {
+            // Push that changes to the stack
+            this.redoStack.Push(data);
+        }
+
+        /// <summary>
+        /// Execute the redo action and update each cell to the changes in the redo stack.
+        /// </summary>
+        public void ExecuteRedo()
+        {
+            // Check if the current redo stack is empty or not, if empty return
+            if (this.redoStack.Count() == 0)
+            {
+                return;
+            }
+
+            // Get and remove the change information from the redostack
+            IUndoRedoCommand current = this.redoStack.Pop();
+
+            // To make sure this change doesn't get added as a new change, make undoAdded as true
+            this.undoAdded = true;
+
+            // Execute the redo action depending on their command type
+            current.ExecuteRedo();
+            this.undoAdded = false;
+
+            // Push the current state before executing the redo to undo stack
+            this.undoStack.Push(current);
+        }
+
+        /// <summary>
+        /// Execute the undo action and update each cell to the changes in the undo stack.
+        /// </summary>
+        public void ExecuteUndo()
+        {
+            // Check if the current undo stack is empty or not, if empty return
+            if (this.undoStack.Count() == 0)
+            {
+                return;
+            }
+
+            // Get and remove the changed information from the undostack
+            IUndoRedoCommand current = this.undoStack.Pop();
+
+            // Since we need to also come back to current instance, add the current situation to redostack
+            this.AddRedo(current);
+
+            // To make sure the changes happened here don't get added as a new change, make undoAdded as true
+            this.undoAdded = true;
+
+            // Execute the undo action depending on their command type
+            current.ExecuteUndo();
+            this.undoAdded = false;
         }
 
         /// <summary>
@@ -463,6 +547,13 @@ namespace SpreadsheetEngine
             {
                 string? newValue = this.EvaluateCell(cell);
 
+                // Check if this is a undo action
+                if (!this.undoAdded)
+                {
+                    // Add the current change to the undo stack
+                    TextCommand newText = new (cell, cell.Text);
+                    this.AddUndo(newText);
+                }
 
                 if (!string.IsNullOrEmpty(newValue))
                 {
