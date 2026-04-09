@@ -65,6 +65,12 @@ namespace Spreadsheet_Keila_Holcombe
                 // inserting letters with ASCII numbers
                 this.dataGridView1.Rows[i].HeaderCell.Value = (i + 1).ToString();
             }
+
+            // Making it so that the button is disable and initialize the text
+            this.undoToolStripMenuItem.Enabled = false;
+            this.redoCellTextChangeToolStripMenuItem.Enabled = false;
+            this.undoToolStripMenuItem.Text = "Undo: Nothing to undo";
+            this.redoCellTextChangeToolStripMenuItem.Text = "Redo: Nothing to redo";
         }
 
         /// <summary>
@@ -101,6 +107,10 @@ namespace Spreadsheet_Keila_Holcombe
         /// An event that is triggered when the cell is changed.
         /// For the following code, I referenced:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridviewrow.cells?view=windowsdesktop-10.0.
+        /// I referenced this to learn how to convert Uint -> Color:
+        /// https://stackoverflow.com/questions/1328220/split-argb-into-byte-values.
+        /// Referenced the following to learn how to enable or disable the button:
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.control.enabled?view=windowsdesktop-10.0.
         /// </summary>
         /// <param name="sender">Object of the Cell.</param>
         /// <param name="e"> The changed value.</param>
@@ -115,9 +125,46 @@ namespace Spreadsheet_Keila_Holcombe
             int column = currentCell.ColumnIndex;
 
             // Check if the property name of e is value
-            if (e.PropertyName == "Value")
+            if (e.PropertyName == "Value" || e.PropertyName == "Text")
             {
                 this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
+            }
+
+            // Check if the property name of e is BGColor
+            if (e.PropertyName == "BGColor")
+            {
+                // Change the uint to Color by getting their byte value
+                byte b = (byte)(currentCell.BGColor & 0xFF);
+                byte g = (byte)((currentCell.BGColor >> 8) & 0xFF);
+                byte r = (byte)((currentCell.BGColor >> 16) & 0xFF);
+                byte a = (byte)((currentCell.BGColor >> 24) & 0xFF);
+
+                Color color = Color.FromArgb(a, r, g, b);
+                this.dataGridView1.Rows[row].Cells[column].Style.BackColor = color;
+            }
+
+            // Update the button of each redo and undo
+            this.undoToolStripMenuItem.Text = this.spreadsheet.GetUndoText();
+            this.redoCellTextChangeToolStripMenuItem.Text = this.spreadsheet.GetRedoText();
+
+            // If the text is nothing to undo, disable the button
+            if (this.undoToolStripMenuItem.Text == "Undo: Nothing to undo")
+            {
+                this.undoToolStripMenuItem.Enabled = false;
+            }
+            else
+            {
+                this.undoToolStripMenuItem.Enabled = true;
+            }
+
+            // If the text is nothing to redo, disable the button
+            if (this.redoCellTextChangeToolStripMenuItem.Text == "Redo: Nothing to redo")
+            {
+                this.redoCellTextChangeToolStripMenuItem.Enabled = false;
+            }
+            else
+            {
+                this.redoCellTextChangeToolStripMenuItem.Enabled = true;
             }
         }
 
@@ -185,6 +232,115 @@ namespace Spreadsheet_Keila_Holcombe
 
                 // Display the evaluated value
                 this.dataGridView1.Rows[row].Cells[column].Value = currentCell.Value;
+            }
+        }
+
+        /// <summary>
+        /// When the user chooses to press the undo button, execute the undo method to bring the spreadsheet to the previous state.
+        /// </summary>
+        /// <param name="sender">Object of the button.</param>
+        /// <param name="e">Event data of the button clicked.</param>
+        private void UndoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // Check if sender is null
+            if (sender == null)
+            {
+                return;
+            }
+
+            // Check if e is null
+            if (e == null)
+            {
+                return;
+            }
+
+            // Execute the undo action
+            this.spreadsheet.ExecuteUndo();
+        }
+
+        /// <summary>
+        /// When the user chooses to press the redo button, execute the redo method to bring the spreadsheet to the future state.
+        /// </summary>
+        /// <param name="sender">Object of the button.</param>
+        /// <param name="e">Event data of the button clicked.</param>
+        private void RedoCellTextChangeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // check if the sender is null
+            if (sender == null)
+            {
+                return;
+            }
+
+            // Check if e is null
+            if (e == null)
+            {
+                return;
+            }
+
+            // Execute the redo action
+            this.spreadsheet.ExecuteRedo();
+        }
+
+        /// <summary>
+        /// When the user chooses to change the color of the cell, it will allow them to select the color and change it.
+        /// I have referenced the following website to learn how to use the color thing:
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.colordialog?view=windowsdesktop-10.0&redirectedfrom=MSDN
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.drawing.color?view=net-10.0&redirectedfrom=MSDN
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.drawing.color.fromargb?view=net-10.0&redirectedfrom=MSDN#System_Drawing_Color_FromArgb_System_Int32_.
+        /// </summary>
+        /// <param name="sender">Object of the button.</param>
+        /// <param name="e">Event data of the button clicked.</param>
+        private void ChangeBGColor_Click(object sender, EventArgs e)
+        {
+            if (this.dataGridView1.SelectedCells.Count == 0)
+            {
+                return;
+            }
+
+            if (sender == null)
+            {
+                return;
+            }
+
+            if (e == null)
+            {
+                return;
+            }
+
+            using (ColorDialog myDialog = new ColorDialog())
+            {
+                // Keeps the user from selecting a custom color.
+                myDialog.AllowFullOpen = false;
+
+                // Allows the user to get help. (The default is false.)
+                myDialog.ShowHelp = true;
+
+                if (myDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // Get the color that the user selected
+                    Color color = myDialog.Color;
+
+                    // Change the color to uint
+                    uint currentColor = (uint)color.ToArgb();
+                    List<Cell> currentCells = new List<Cell>();
+
+                    // For each currentCell, get the Cell and add it to the list
+                    foreach (DataGridViewCell currentCell in this.dataGridView1.SelectedCells)
+                    {
+                        int row = currentCell.RowIndex;
+                        int column = currentCell.ColumnIndex;
+
+                        Cell? cell = this.spreadsheet?.GetCell(row, column);
+
+                        if (cell != null)
+                        {
+                            currentCells.Add(cell);
+                        }
+                    }
+
+                    // Execute the changecolor action
+                    this.spreadsheet?.ChangeColor(currentCells, currentColor);
+                }
             }
         }
     }

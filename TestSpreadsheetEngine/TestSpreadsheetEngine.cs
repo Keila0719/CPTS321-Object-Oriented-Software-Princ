@@ -374,5 +374,185 @@ namespace TestSpreadsheetEngine
             // Check if it was able to return the correct error type
             Assert.That(cell1.Value, Is.EqualTo("#Circular Reference!"));
         }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a undo for text works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoText()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.Text = "=23";
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a undo for color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoColor()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            List<Cell?> cell = new List<Cell?>();
+
+            cell?.Add(cell1);
+
+#pragma warning disable CS8604 // Possible null reference argument.
+#pragma warning disable CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+            spreadsheet.ChangeColor(cell, 0xFF0000FF);
+            spreadsheet.ChangeColor(cell, 0xFF00000F);
+#pragma warning restore CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+#pragma warning restore CS8604 // Possible null reference argument.
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFF0000FF));
+        }
+
+        /// <summary>
+        /// Testing for boundary case of what will happen if an undo of mix of text and color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoMix()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            List<Cell> cell = new List<Cell>();
+
+            cell.Add(cell1);
+            spreadsheet.ChangeColor(cell, 0xFF0000FF);
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for edge case of what will happen when doing an undo on empty stack.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoEmpty()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1?.Text, Is.EqualTo(string.Empty));
+        }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a redo for text works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoText()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.Text = "=23";
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a redo for color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoColor()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            List<Cell?> cell = new List<Cell?>();
+            cell?.Add(cell1);
+
+#pragma warning disable CS8604 // Possible null reference argument.
+#pragma warning disable CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+            spreadsheet.ChangeColor(cell, 0xFF0000FF);
+            spreadsheet.ChangeColor(cell, 0xFF00000F);
+#pragma warning restore CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+#pragma warning restore CS8604 // Possible null reference argument.
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFF0000FF));
+        }
+
+        /// <summary>
+        /// Testing for boundary case of what will happen if an redi of mix of text and color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoMix()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.BGColor = 0xFFFFFFFF;
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for edge case of what will happen when doing an redo on empty stack.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoEmpty()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1?.Text, Is.EqualTo(string.Empty));
+        }
+
+        /// <summary>
+        /// Testing normal case for changing color.
+        /// </summary>
+        [Test]
+        public void TestChangeColor()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.BGColor = 0xFFFFFFFF;
+
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFFFFFFFF));
+        }
+
+        /// <summary>
+        /// Testing boundary case for changing color multiple times.
+        /// </summary>
+        [Test]
+        public void TestChangeColorMultipleTimes()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell = spreadsheet.GetCell(0, 0);
+
+            cell!.BGColor = 0xFFFFFFFF;
+            cell!.BGColor = 0xFF0000FF;
+
+            Assert.That(cell.BGColor, Is.EqualTo(0xFF0000FF));
+        }
+
+        /// <summary>
+        /// Testing edge case checking what BGColor would be without changing anything.
+        /// </summary>
+        [Test]
+        public void TestChangeColorNull()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFFFFFFFF));
+        }
     }
 }
