@@ -2,15 +2,13 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 using SpreadsheetEngine;
-using NUnit.Framework;
-using System.Drawing;
+
 namespace TestSpreadsheetEngine
 {
-	/// <summary>
-	/// Allow to test methods inside the expression functions.
-	/// </summary>
-	[TestFixture]
-	public class TestSpreadsheetEngine
+    /// <summary>
+    /// Allow to test methods inside the expression functions.
+    /// </summary>
+    public class TestSpreadsheetEngine
     {
         /// <summary>
         /// Testing normal case of the GetCell(int row, int col) method by using position inside the
@@ -400,14 +398,19 @@ namespace TestSpreadsheetEngine
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
-            List <Cell> cell = new List<Cell>();
+            List<Cell?> cell = new List<Cell?>();
 
-            cell.Add(cell1);
+            cell?.Add(cell1);
+
+#pragma warning disable CS8604 // Possible null reference argument.
+#pragma warning disable CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
             spreadsheet.ChangeColor(cell, 0xFF0000FF);
-			spreadsheet.ChangeColor(cell, 0xFF00000F);
+            spreadsheet.ChangeColor(cell, 0xFF00000F);
+#pragma warning restore CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+#pragma warning restore CS8604 // Possible null reference argument.
 
-			spreadsheet.ExecuteUndo();
-            Assert.That(cell1.BGColor, Is.EqualTo(0xFF0000FF));
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFF0000FF));
         }
 
         /// <summary>
@@ -419,12 +422,12 @@ namespace TestSpreadsheetEngine
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
             cell1!.Text = "=4";
-			List<Cell> cell = new List<Cell>();
+            List<Cell> cell = new List<Cell>();
 
-			cell.Add(cell1);
-			spreadsheet.ChangeColor(cell, 0xFF0000FF);
+            cell.Add(cell1);
+            spreadsheet.ChangeColor(cell, 0xFF0000FF);
 
-			spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
             Assert.That(cell1.Text, Is.EqualTo("=4"));
         }
 
@@ -466,15 +469,20 @@ namespace TestSpreadsheetEngine
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
-            List<Cell> cell = new List<Cell>();
-			cell.Add(cell1);
-			spreadsheet.ChangeColor(cell, 0xFF0000FF);
-			spreadsheet.ChangeColor(cell, 0xFF00000F);
+            List<Cell?> cell = new List<Cell?>();
+            cell?.Add(cell1);
 
-			spreadsheet.ExecuteUndo();
-			spreadsheet.ExecuteUndo();
+#pragma warning disable CS8604 // Possible null reference argument.
+#pragma warning disable CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+            spreadsheet.ChangeColor(cell, 0xFF0000FF);
+            spreadsheet.ChangeColor(cell, 0xFF00000F);
+#pragma warning restore CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
+#pragma warning restore CS8604 // Possible null reference argument.
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
             spreadsheet.ExecuteRedo();
-            Assert.That(cell1.BGColor, Is.EqualTo(0xFF0000FF));
+            Assert.That(cell1?.BGColor, Is.EqualTo(0xFF0000FF));
         }
 
         /// <summary>
