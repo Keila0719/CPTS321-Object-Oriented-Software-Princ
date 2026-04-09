@@ -26,6 +26,27 @@ namespace SpreadsheetEngine
 #pragma warning restore SA1401
 
         /// <summary>
+        /// Stores the previous text of the cell.
+        /// </summary>
+#pragma warning disable SA1401 // Assignment requires protected field
+        protected string previousText;
+#pragma warning restore SA1401
+
+        /// <summary>
+        /// Stores the uint of the bgcolor.
+        /// </summary>
+#pragma warning disable SA1401 // Assignment requires protected field
+        protected uint bgColor;
+#pragma warning restore SA1401
+
+        /// <summary>
+        /// Stores the previous uint of the cell.
+        /// </summary>
+#pragma warning disable SA1401 // Assignment requires protected field
+        protected uint previousBGColor;
+#pragma warning restore SA1401
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="Cell"/> class.
         /// This will initialize the RowIndex and Column Index.
         /// </summary>
@@ -37,6 +58,9 @@ namespace SpreadsheetEngine
             this.ColumnIndex = columnIndex;
             this.value = string.Empty;
             this.text = string.Empty;
+            this.bgColor = 0xFFFFFFFF;
+            this.previousText = string.Empty;
+            this.previousBGColor = 0xFFFFFFFF;
         }
 
         /// <summary>
@@ -60,6 +84,38 @@ namespace SpreadsheetEngine
         public int ColumnIndex { get; }
 
         /// <summary>
+        /// Gets the current cell's previous text.
+        /// </summary>
+        public string PreviousText
+        {
+            get => this.previousText;
+        }
+
+        /// <summary>
+        /// Gets the current cell's previous bgcolor.
+        /// </summary>
+        public uint PreviousBGColor
+        {
+            get => this.previousBGColor;
+        }
+
+        /// <summary>
+        /// Gets or sets the color value to the current bgcolor.
+        /// </summary>
+        public uint BGColor
+        {
+            get => this.bgColor;
+
+            set
+            {
+                // Save the previous BGcolor
+                this.previousBGColor = this.BGColor;
+                this.bgColor = value;
+                this.OnPropertyChanged(nameof(this.BGColor));
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the text variable or sets the text variable after checking with the value.
         /// </summary>
         public string Text
@@ -73,6 +129,8 @@ namespace SpreadsheetEngine
                     return;
                 }
 
+                // Save what the previous text was
+                this.previousText = this.text;
                 this.text = value;
                 this.OnPropertyChanged(nameof(this.Text));
             }
