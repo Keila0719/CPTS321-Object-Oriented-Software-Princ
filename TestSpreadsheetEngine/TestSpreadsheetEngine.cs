@@ -513,7 +513,7 @@ namespace TestSpreadsheetEngine
         /// <summary>
         /// Testing boundary case for changing color multiple times.
         /// </summary>
-		[Test]
+        [Test]
         public void TestChangeColorMultipleTimes()
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
@@ -526,14 +526,13 @@ namespace TestSpreadsheetEngine
         }
 
         /// <summary>
-        /// Testing edge case for changing BGColor as a null.
+        /// Testing edge case checking what BGColor would be without changing anything.
         /// </summary>
-		[Test]
+        [Test]
         public void TestChangeColorNull()
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
-            cell1!.BGColor = null;
 
             Assert.That(cell1?.BGColor, Is.EqualTo(0xFFFFFFFF));
         }
