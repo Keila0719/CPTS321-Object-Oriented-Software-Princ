@@ -236,6 +236,52 @@ namespace Spreadsheet_Keila_Holcombe
         }
 
         /// <summary>
+        /// When the user chooses to press the undo button, execute the undo method to bring the spreadsheet to the previous state.
+        /// </summary>
+        /// <param name="sender">Object of the button.</param>
+        /// <param name="e">Event data of the button clicked.</param>
+        private void UndoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // Check if sender is null
+            if (sender == null)
+            {
+                return;
+            }
+
+            // Check if e is null
+            if (e == null)
+            {
+                return;
+            }
+
+            // Execute the undo action
+            this.spreadsheet.ExecuteUndo();
+        }
+
+        /// <summary>
+        /// When the user chooses to press the redo button, execute the redo method to bring the spreadsheet to the future state.
+        /// </summary>
+        /// <param name="sender">Object of the button.</param>
+        /// <param name="e">Event data of the button clicked.</param>
+        private void RedoCellTextChangeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // check if the sender is null
+            if (sender == null)
+            {
+                return;
+            }
+
+            // Check if e is null
+            if (e == null)
+            {
+                return;
+            }
+
+            // Execute the redo action
+            this.spreadsheet.ExecuteRedo();
+        }
+
+        /// <summary>
         /// When the user chooses to change the color of the cell, it will allow them to select the color and change it.
         /// I have referenced the following website to learn how to use the color thing:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.colordialog?view=windowsdesktop-10.0&redirectedfrom=MSDN
