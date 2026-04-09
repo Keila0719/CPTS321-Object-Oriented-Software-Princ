@@ -374,5 +374,127 @@ namespace TestSpreadsheetEngine
             // Check if it was able to return the correct error type
             Assert.That(cell1.Value, Is.EqualTo("#Circular Reference!"));
         }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a undo for text works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoText()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.Text = "=23";
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a undo for color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoColor()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.BGColor = 0xFFFFFFFF;
+            cell1!.BGColor = 0xFF0000FF;
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1.BGColor, Is.EqualTo(0xFFFFFFFF));
+        }
+
+        /// <summary>
+        /// Testing for boundary case of what will happen if an undo of mix of text and color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoMix()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.BGColor = 0xFFFFFFFF;
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for edge case of what will happen when doing an undo on empty stack.
+        /// </summary>
+        [Test]
+        public void TestEvaluateUndoEmpty()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+
+            spreadsheet.ExecuteUndo();
+            Assert.That(cell1?.Text, Is.EqualTo(string.Empty));
+        }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a redo for text works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoText()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.Text = "=23";
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for normal case of what will happen if a redo for color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoColor()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.BGColor = 0xFFFFFFFF;
+            cell1!.BGColor = 0xFF0000FF;
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1.BGColor, Is.EqualTo(0xFFFFFFFF));
+        }
+
+        /// <summary>
+        /// Testing for boundary case of what will happen if an redi of mix of text and color works.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoMix()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+            cell1!.Text = "=4";
+            cell1!.BGColor = 0xFFFFFFFF;
+
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteUndo();
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1.Text, Is.EqualTo("=4"));
+        }
+
+        /// <summary>
+        /// Testing for edge case of what will happen when doing an redo on empty stack.
+        /// </summary>
+        [Test]
+        public void TestEvaluateRedoEmpty()
+        {
+            Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+            Cell? cell1 = spreadsheet.GetCell(0, 0);
+
+            spreadsheet.ExecuteRedo();
+            Assert.That(cell1?.Text, Is.EqualTo(string.Empty));
+        }
     }
 }
