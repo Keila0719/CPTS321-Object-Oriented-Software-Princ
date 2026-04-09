@@ -2,13 +2,15 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 using SpreadsheetEngine;
-
+using NUnit.Framework;
+using System.Drawing;
 namespace TestSpreadsheetEngine
 {
-    /// <summary>
-    /// Allow to test methods inside the expression functions.
-    /// </summary>
-    public class TestSpreadsheetEngine
+	/// <summary>
+	/// Allow to test methods inside the expression functions.
+	/// </summary>
+	[TestFixture]
+	public class TestSpreadsheetEngine
     {
         /// <summary>
         /// Testing normal case of the GetCell(int row, int col) method by using position inside the
@@ -398,11 +400,14 @@ namespace TestSpreadsheetEngine
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
-            cell1!.BGColor = 0xFFFFFFFF;
-            cell1!.BGColor = 0xFF0000FF;
+            List <Cell> cell = new List<Cell>();
 
-            spreadsheet.ExecuteUndo();
-            Assert.That(cell1.BGColor, Is.EqualTo(0xFFFFFFFF));
+            cell.Add(cell1);
+            spreadsheet.ChangeColor(cell, 0xFF0000FF);
+			spreadsheet.ChangeColor(cell, 0xFF00000F);
+
+			spreadsheet.ExecuteUndo();
+            Assert.That(cell1.BGColor, Is.EqualTo(0xFF0000FF));
         }
 
         /// <summary>
@@ -414,9 +419,12 @@ namespace TestSpreadsheetEngine
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
             cell1!.Text = "=4";
-            cell1!.BGColor = 0xFFFFFFFF;
+			List<Cell> cell = new List<Cell>();
 
-            spreadsheet.ExecuteUndo();
+			cell.Add(cell1);
+			spreadsheet.ChangeColor(cell, 0xFF0000FF);
+
+			spreadsheet.ExecuteUndo();
             Assert.That(cell1.Text, Is.EqualTo("=4"));
         }
 
@@ -458,13 +466,15 @@ namespace TestSpreadsheetEngine
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
             Cell? cell1 = spreadsheet.GetCell(0, 0);
-            cell1!.BGColor = 0xFFFFFFFF;
-            cell1!.BGColor = 0xFF0000FF;
+            List<Cell> cell = new List<Cell>();
+			cell.Add(cell1);
+			spreadsheet.ChangeColor(cell, 0xFF0000FF);
+			spreadsheet.ChangeColor(cell, 0xFF00000F);
 
-            spreadsheet.ExecuteUndo();
-            spreadsheet.ExecuteUndo();
+			spreadsheet.ExecuteUndo();
+			spreadsheet.ExecuteUndo();
             spreadsheet.ExecuteRedo();
-            Assert.That(cell1.BGColor, Is.EqualTo(0xFFFFFFFF));
+            Assert.That(cell1.BGColor, Is.EqualTo(0xFF0000FF));
         }
 
         /// <summary>
@@ -517,10 +527,10 @@ namespace TestSpreadsheetEngine
         public void TestChangeColorMultipleTimes()
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
-            Cell cell = spreadsheet.GetCell(0, 0)!;
+            Cell? cell = spreadsheet.GetCell(0, 0);
 
-            cell.BGColor = 0xFFFFFFFF;
-            cell.BGColor = 0xFF0000FF;
+            cell!.BGColor = 0xFFFFFFFF;
+            cell!.BGColor = 0xFF0000FF;
 
             Assert.That(cell.BGColor, Is.EqualTo(0xFF0000FF));
         }

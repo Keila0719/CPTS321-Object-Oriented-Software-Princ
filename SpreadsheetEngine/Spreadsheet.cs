@@ -545,7 +545,9 @@ namespace SpreadsheetEngine
             // Check if the property name is text or value, if not return
             if (e.PropertyName == "Text")
             {
-                string? newValue = this.EvaluateCell(cell);
+                string? newValue = string.Empty;
+
+                newValue = this.EvaluateCell(cell);
 
                 // Check if this is a undo action
                 if (!this.undoAdded)
@@ -566,8 +568,11 @@ namespace SpreadsheetEngine
             }
             else if (e.PropertyName == "Value")
             {
-                // Re-calculate the cells that was referencing the current cell
-                this.UpdateReferenceCellValue(this.GetCellName(cell.RowIndex, cell.ColumnIndex));
+                if (cell.Value != "#Circular Reference!")
+                {
+                    // Re-calculate the cells that was referencing the current cell
+                    this.UpdateReferenceCellValue(this.GetCellName(cell.RowIndex, cell.ColumnIndex));
+                }
             }
             else if (e.PropertyName == "BGColor")
             {
