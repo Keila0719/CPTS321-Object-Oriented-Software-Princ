@@ -237,7 +237,7 @@ namespace SpreadsheetEngine
             // If this is not an undo action, add the current changes to undo stack.
             if (!this.undoAdded)
             {
-                ColorCommand newColor = new (currentCells, previousColor, currentColor);
+                ColorCommand newColor = new(currentCells, previousColor, currentColor);
                 this.AddUndo(newColor);
             }
         }
@@ -553,7 +553,7 @@ namespace SpreadsheetEngine
                 if (!this.undoAdded)
                 {
                     // Add the current change to the undo stack
-                    TextCommand newText = new (cell, cell.Text);
+                    TextCommand newText = new(cell, cell.Text);
                     this.AddUndo(newText);
                 }
 
