@@ -2,6 +2,7 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 using System.ComponentModel;
+using System.Xml;
 
 namespace SpreadsheetEngine
 {
@@ -315,6 +316,106 @@ namespace SpreadsheetEngine
             this.undoAdded = false;
         }
 
+        public void ClearCells()
+        {
+            for (int row = 0; row < this.RowCount; row++)
+            {
+                for (int col = 0; col < this.ColumnCount; col++)
+                {
+                    Cell? currentCell = GetCell(row, col);
+                    currentCell.Text = string.Empty;
+                    currentCell.BGColor = 0xFFFFFFFF;
+                }
+            }
+        }
+
+        /// <summary>
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader?view=net-10.0&redirectedfrom=MSDN.
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader.getattribute?view=net-10.0
+        /// </summary>
+        public async Task LoadFile(Stream stream)
+        {
+            XmlReaderSettings settings = new XmlReaderSettings();
+            stream.Position = 0;
+            this.ClearCells();
+
+            using (XmlReader reader = XmlReader.Create(stream, settings))
+            {
+                while (reader.Read())
+                {
+                    if (reader.Name == "cell")
+                    {
+                        string cellName = reader.GetAttribute("name");
+                        Cell? currentCell = GetCell(cellName);
+                        if (Convert.ToUInt32(reader.GetAttribute("bgcolor")) != 0)
+                        {
+                            currentCell.BGColor = Convert.ToUInt32(reader.GetAttribute("bgcolor"));
+                        }
+                        currentCell.Text = reader.GetAttribute("text");
+                    }
+                }
+            }
+
+            // Clear everything from both stack
+            this.redoStack.Clear();
+            this.undoStack.Clear();
+        }
+
+        /// <summary>
+        /// https://stackoverflow.com/questions/16435735/xmlwriter-writestartelement-with-a-tag-name-and-string-to-indicate-tag-name
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlwriter.writeattributestring?view=net-10.0
+        /// </summary>
+        /// <param name="stream"></param>
+        public void SaveFile(Stream stream)
+        {
+            XmlWriterSettings settings = new XmlWriterSettings();
+
+            using (XmlWriter writer = XmlWriter.Create(stream, settings))
+            {
+                writer.WriteStartDocument();
+                writer.WriteStartElement("spreadsheet");
+
+                // For each of the cell in spreadsheet, check if it has been modified.
+                for (int row = 0; row < this.RowCount; row++)
+                {
+                    for (int col = 0; col < this.ColumnCount; col++)
+                    {
+                        Cell cell = GetCell(row, col);
+
+                        // If both information is modified
+                        if (!string.IsNullOrEmpty(cell.Text) && cell.BGColor != 0xFFFFFFFF)
+                        {
+                            writer.WriteStartElement("cell");
+                            writer.WriteAttributeString("name", this.GetCellName(row, col));
+                            writer.WriteAttributeString("bgcolor", cell.BGColor.ToString());
+                            writer.WriteAttributeString("text", cell.Text);
+                            writer.WriteEndElement();
+                        }
+                        // If only the string is modified
+                        else if (!string.IsNullOrEmpty(cell.Text))
+                        {
+                            writer.WriteStartElement("cell");
+                            writer.WriteAttributeString("name", this.GetCellName(row, col));
+                            writer.WriteAttributeString("text", cell.Text);
+                            writer.WriteEndElement();
+                        }
+                        // If only the BGColor is modified
+                        else if (cell.BGColor != 0xFFFFFFFF)
+                        {
+                            writer.WriteStartElement("cell");
+                            writer.WriteAttributeString("name", this.GetCellName(row, col));
+                            writer.WriteAttributeString("bgcolor", cell.BGColor.ToString());
+                            writer.WriteEndElement();
+                        }
+                    }
+                }
+
+                // End the spreadsheet element
+                writer.WriteEndElement();
+                writer.WriteEndDocument();
+            }
+        }
+
         /// <summary>
         /// This will update the reference dictionary by adding the current cell into each cell that is referencing. If there is no instance for the referenceCell,
         /// it will create one and add itself to it.
@@ -492,7 +593,8 @@ namespace SpreadsheetEngine
                 if (currentCell == null)
                 {
                     // This will mean that cell doesn't exist in the spreadsheet, invalid reference
-                    return "#REF!";
+                    // return "#REF!";
+                    throw new InvalidCellReferenceException("Exception: Invalid Reference");
                 }
 
                 this.UpdateReference(referenceList[i], currentCellName);
@@ -500,14 +602,16 @@ namespace SpreadsheetEngine
                 if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
                 {
                     // This means there was a circular references.
-                    return "#Circular Reference!";
+                    // return "#Circular Reference!";
+                    throw new CircularReferenceException("Exception: Circular Reference");
                 }
 
                 // Check if the string currentValue is able to convert to a numerical value
                 if (!double.TryParse(currentValue, out double doubleValue))
                 {
                     // This will mean wrong data type
-                    return "#VALUE!";
+                    // return "#VALUE!";
+                    throw new InvalidTypeException("Exception: Invalid Type");
                 }
 
                 // Set that reference name and value as variable
@@ -521,7 +625,8 @@ namespace SpreadsheetEngine
             if (newValue == null)
             {
                 // This will mean the entered formula was invalid
-                return "#NAME?";
+                // return "#NAME?";
+                throw new InvalidExpressionException("Exception: Invalid Expression");
             }
 
             // Return the evaluated value
@@ -547,7 +652,27 @@ namespace SpreadsheetEngine
             {
                 string? newValue = string.Empty;
 
-                newValue = this.EvaluateCell(cell);
+                // Try doing the evaluation and if there was exception, change the newValue as exception text
+                try
+                {
+                    newValue = this.EvaluateCell(cell);
+                }
+                catch (CircularReferenceException)
+                {
+                    newValue = "#Circular Reference!";
+                }
+                catch (InvalidCellReferenceException)
+                {
+                    newValue = "#REF!";
+                }
+                catch (InvalidTypeException)
+                {
+                    newValue = "#VALUE!";
+                }
+                catch (InvalidExpressionException)
+                {
+                    newValue = "#NAME?";
+                }
 
                 // Check if this is a undo action
                 if (!this.undoAdded)
