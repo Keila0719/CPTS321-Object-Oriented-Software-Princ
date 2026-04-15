@@ -343,5 +343,48 @@ namespace Spreadsheet_Keila_Holcombe
                 }
             }
         }
+
+        /// <summary>
+        /// Loads the chosen xml file and apply to the current spreadsheet.
+        /// Referenced the following on how to do the load:
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0.
+        /// </summary>
+        /// <param name="sender"> Object of the button.</param>
+        /// <param name="e"> Event data of the button.</param>
+        private void LoadFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.InitialDirectory = AppContext.BaseDirectory;
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                using (FileStream file = new FileStream(openFileDialog.FileName, FileMode.Open))
+                {
+                    this.spreadsheet.LoadFile(file);
+                }
+            }
+        }
+
+        /// <summary>
+        /// When the user clicks the save button, it saves the spreadsheet as a xml file.
+        /// Referenced the following:
+        /// https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/how-to-save-files-using-the-savefiledialog-component.
+        /// </summary>
+        /// <param name="sender"> Object of the button.</param>
+        /// <param name="e"> Event data of the button. </param>
+        private void SaveFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog1 = new SaveFileDialog();
+            saveFileDialog1.Filter = "Xml Files | *.xml";
+            saveFileDialog1.Title = "Save as Xml file";
+
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                using (FileStream file = new FileStream(saveFileDialog1.FileName, FileMode.Create))
+                {
+                    this.spreadsheet.SaveFile(file);
+                }
+            }
+        }
     }
 }

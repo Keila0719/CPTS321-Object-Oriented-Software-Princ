@@ -2,6 +2,7 @@
 // Copyright (c) Keila Holcombe. All rights reserved.
 // </copyright>
 using System.ComponentModel;
+using System.Xml;
 
 namespace SpreadsheetEngine
 {
@@ -23,19 +24,9 @@ namespace SpreadsheetEngine
         private Dictionary<string, HashSet<string>> reference = new Dictionary<string, HashSet<string>>();
 
         /// <summary>
-        /// Stack where it will store each previous changes.
+        /// Manages undo and redo operations.
         /// </summary>
-        private Stack<IUndoRedoCommand> undoStack;
-
-        /// <summary>
-        /// Stach where it will store each future changes.
-        /// </summary>
-        private Stack<IUndoRedoCommand> redoStack;
-
-        /// <summary>
-        /// This is used to not add undo changes when user presses undo.
-        /// </summary>
-        private bool undoAdded;
+        private UndoRedoManager undoRedoManager = new UndoRedoManager();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Spreadsheet"/> class.
@@ -49,9 +40,7 @@ namespace SpreadsheetEngine
             this.RowCount = rows;
             this.ColumnCount = columns;
             this.cells = new Cell[rows, columns];
-            this.undoStack = new Stack<IUndoRedoCommand>();
-            this.redoStack = new Stack<IUndoRedoCommand>();
-            this.undoAdded = false;
+            this.undoRedoManager.UndoAdded = false;
 
             // For each cell in the spreadsheet, initialize them
             for (int row = 0; row < rows; row++)
@@ -185,40 +174,6 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
-        /// It will look at the undostack and return the correct text for the redo button.
-        /// </summary>
-        /// <returns> The text that should go on the redo button. </returns>
-        public string GetRedoText()
-        {
-            // Check if it's empty
-            if (this.redoStack.Count == 0)
-            {
-                return "Redo: Nothing to redo";
-            }
-
-            // Construct the button text by getting the type of the command
-            string redoText = this.redoStack.Peek().GetType();
-            return "Redo " + redoText + " Change";
-        }
-
-        /// <summary>
-        /// It will look at the undostack and return the correct text for the undo button.
-        /// </summary>
-        /// <returns> The text that should go on the undo button. </returns>
-        public string GetUndoText()
-        {
-            // Check if it's empty
-            if (this.undoStack.Count == 0)
-            {
-                return "Undo: Nothing to undo";
-            }
-
-            // Construct the button text by getting the type of the command
-            string redoText = this.undoStack.Peek().GetType();
-            return "Undo " + redoText + " Change";
-        }
-
-        /// <summary>
         /// This will change the color of each selected cells.
         /// </summary>
         /// <param name="currentCells"> This represents the selected cells.</param>
@@ -235,11 +190,29 @@ namespace SpreadsheetEngine
             }
 
             // If this is not an undo action, add the current changes to undo stack.
-            if (!this.undoAdded)
+            if (!this.undoRedoManager.UndoAdded)
             {
                 ColorCommand newColor = new (currentCells, previousColor, currentColor);
                 this.AddUndo(newColor);
             }
+        }
+
+        /// <summary>
+        /// It will look at the undostack and return the correct text for the redo button.
+        /// </summary>
+        /// <returns> The text that should go on the redo button. </returns>
+        public string GetRedoText()
+        {
+            return this.undoRedoManager.GetRedoText();
+        }
+
+        /// <summary>
+        /// It will look at the undostack and return the correct text for the redo button.
+        /// </summary>
+        /// <returns> The text that should go on the redo button. </returns>
+        public string GetUndoText()
+        {
+            return this.undoRedoManager.GetUndoText();
         }
 
         /// <summary>
@@ -248,11 +221,7 @@ namespace SpreadsheetEngine
         /// <param name="data"> The changes that just happened.</param>
         public void AddUndo(IUndoRedoCommand data)
         {
-            // Push the changes to the stack
-            this.undoStack.Push(data);
-
-            // Since when we have new changes, it will clear the redo stack
-            this.redoStack.Clear();
+            this.undoRedoManager.AddUndo(data);
         }
 
         /// <summary>
@@ -261,8 +230,7 @@ namespace SpreadsheetEngine
         /// <param name="data"> The changes from undo.</param>
         public void AddRedo(IUndoRedoCommand data)
         {
-            // Push that changes to the stack
-            this.redoStack.Push(data);
+            this.undoRedoManager.AddRedo(data);
         }
 
         /// <summary>
@@ -270,24 +238,7 @@ namespace SpreadsheetEngine
         /// </summary>
         public void ExecuteRedo()
         {
-            // Check if the current redo stack is empty or not, if empty return
-            if (this.redoStack.Count() == 0)
-            {
-                return;
-            }
-
-            // Get and remove the change information from the redostack
-            IUndoRedoCommand current = this.redoStack.Pop();
-
-            // To make sure this change doesn't get added as a new change, make undoAdded as true
-            this.undoAdded = true;
-
-            // Execute the redo action depending on their command type
-            current.ExecuteRedo();
-            this.undoAdded = false;
-
-            // Push the current state before executing the redo to undo stack
-            this.undoStack.Push(current);
+            this.undoRedoManager.ExecuteRedo();
         }
 
         /// <summary>
@@ -295,24 +246,128 @@ namespace SpreadsheetEngine
         /// </summary>
         public void ExecuteUndo()
         {
-            // Check if the current undo stack is empty or not, if empty return
-            if (this.undoStack.Count() == 0)
+            this.undoRedoManager.ExecuteUndo();
+        }
+
+        /// <summary>
+        /// Clear the text and BGColor of all cells in the spreadsheet.
+        /// </summary>
+        public void ClearCells()
+        {
+            for (int row = 0; row < this.RowCount; row++)
             {
-                return;
+                for (int col = 0; col < this.ColumnCount; col++)
+                {
+                    Cell? currentCell = this.GetCell(row, col);
+                    currentCell?.Text = string.Empty;
+                    currentCell?.BGColor = 0xFFFFFFFF;
+                }
+            }
+        }
+
+        /// <summary>
+        /// It will accept the file stream and open the xml file.
+        /// Referenced the following to learn about how to load xml files:
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader?view=net-10.0&redirectedfrom=MSDN.
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader.getattribute?view=net-10.0.
+        /// </summary>
+        /// <param name="stream"> The file stream of the xml file.</param>
+        public void LoadFile(Stream stream)
+        {
+            XmlReaderSettings settings = new XmlReaderSettings();
+            stream.Position = 0;
+            this.ClearCells();
+
+            using (XmlReader? reader = XmlReader.Create(stream, settings))
+            {
+                while (reader?.Read() == true)
+                {
+                    if (reader.Name == "cell")
+                    {
+                        string? cellName = string.Empty;
+                        cellName = reader?.GetAttribute("name");
+                        if (cellName != null)
+                        {
+                            Cell? currentCell = this.GetCell(cellName);
+
+                            if (Convert.ToUInt32(reader?.GetAttribute("bgcolor")) != 0)
+                            {
+                                currentCell?.BGColor = Convert.ToUInt32(reader?.GetAttribute("bgcolor"));
+                            }
+
+                            string? text = string.Empty;
+                            if (reader?.GetAttribute("text") != null)
+                            {
+                                text = reader?.GetAttribute("text");
+                            }
+
+                            currentCell?.Text = text ?? string.Empty;
+                        }
+                    }
+                }
             }
 
-            // Get and remove the changed information from the undostack
-            IUndoRedoCommand current = this.undoStack.Pop();
+            // Clear everything from both stack
+            this.undoRedoManager.ClearStacks();
+        }
 
-            // Since we need to also come back to current instance, add the current situation to redostack
-            this.AddRedo(current);
+        /// <summary>
+        /// It will accept the stream that it will be saved to and store saved information to that stream
+        /// Referenced the following to learn about how to save as a xml file:
+        /// https://stackoverflow.com/questions/16435735/xmlwriter-writestartelement-with-a-tag-name-and-string-to-indicate-tag-name
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlwriter.writeattributestring?view=net-10.0.
+        /// </summary>
+        /// <param name="stream">The file that is going to stored.</param>
+        public void SaveFile(Stream stream)
+        {
+            XmlWriterSettings settings = new XmlWriterSettings();
 
-            // To make sure the changes happened here don't get added as a new change, make undoAdded as true
-            this.undoAdded = true;
+            using (XmlWriter writer = XmlWriter.Create(stream, settings))
+            {
+                writer.WriteStartDocument();
+                writer.WriteStartElement("spreadsheet");
 
-            // Execute the undo action depending on their command type
-            current.ExecuteUndo();
-            this.undoAdded = false;
+                // For each of the cell in spreadsheet, check if it has been modified.
+                for (int row = 0; row < this.RowCount; row++)
+                {
+                    for (int col = 0; col < this.ColumnCount; col++)
+                    {
+                        Cell? cell = this.GetCell(row, col);
+
+                        // If both information is modified
+                        if (!string.IsNullOrEmpty(cell?.Text) && cell.BGColor != 0xFFFFFFFF)
+                        {
+                            writer.WriteStartElement("cell");
+                            writer.WriteAttributeString("name", this.GetCellName(row, col));
+                            writer.WriteAttributeString("bgcolor", cell.BGColor.ToString());
+                            writer.WriteAttributeString("text", cell.Text);
+                            writer.WriteEndElement();
+                        }
+
+                        // If only the string is modified
+                        else if (!string.IsNullOrEmpty(cell?.Text))
+                        {
+                            writer.WriteStartElement("cell");
+                            writer.WriteAttributeString("name", this.GetCellName(row, col));
+                            writer.WriteAttributeString("text", cell.Text);
+                            writer.WriteEndElement();
+                        }
+
+                        // If only the BGColor is modified
+                        else if (cell?.BGColor != 0xFFFFFFFF)
+                        {
+                            writer.WriteStartElement("cell");
+                            writer.WriteAttributeString("name", this.GetCellName(row, col));
+                            writer.WriteAttributeString("bgcolor", cell?.BGColor.ToString());
+                            writer.WriteEndElement();
+                        }
+                    }
+                }
+
+                // End the spreadsheet element
+                writer.WriteEndElement();
+                writer.WriteEndDocument();
+            }
         }
 
         /// <summary>
@@ -492,7 +547,8 @@ namespace SpreadsheetEngine
                 if (currentCell == null)
                 {
                     // This will mean that cell doesn't exist in the spreadsheet, invalid reference
-                    return "#REF!";
+                    // return "#REF!";
+                    throw new InvalidCellReferenceException("Exception: Invalid Reference");
                 }
 
                 this.UpdateReference(referenceList[i], currentCellName);
@@ -500,14 +556,16 @@ namespace SpreadsheetEngine
                 if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
                 {
                     // This means there was a circular references.
-                    return "#Circular Reference!";
+                    // return "#Circular Reference!";
+                    throw new CircularReferenceException("Exception: Circular Reference");
                 }
 
                 // Check if the string currentValue is able to convert to a numerical value
                 if (!double.TryParse(currentValue, out double doubleValue))
                 {
                     // This will mean wrong data type
-                    return "#VALUE!";
+                    // return "#VALUE!";
+                    throw new InvalidTypeException("Exception: Invalid Type");
                 }
 
                 // Set that reference name and value as variable
@@ -521,7 +579,8 @@ namespace SpreadsheetEngine
             if (newValue == null)
             {
                 // This will mean the entered formula was invalid
-                return "#NAME?";
+                // return "#NAME?";
+                throw new InvalidExpressionException("Exception: Invalid Expression");
             }
 
             // Return the evaluated value
@@ -547,10 +606,30 @@ namespace SpreadsheetEngine
             {
                 string? newValue = string.Empty;
 
-                newValue = this.EvaluateCell(cell);
+                // Try doing the evaluation and if there was exception, change the newValue as exception text
+                try
+                {
+                    newValue = this.EvaluateCell(cell);
+                }
+                catch (CircularReferenceException)
+                {
+                    newValue = "#Circular Reference!";
+                }
+                catch (InvalidCellReferenceException)
+                {
+                    newValue = "#REF!";
+                }
+                catch (InvalidTypeException)
+                {
+                    newValue = "#VALUE!";
+                }
+                catch (InvalidExpressionException)
+                {
+                    newValue = "#NAME?";
+                }
 
                 // Check if this is a undo action
-                if (!this.undoAdded)
+                if (!this.undoRedoManager.UndoAdded)
                 {
                     // Add the current change to the undo stack
                     TextCommand newText = new (cell, cell.Text);
@@ -586,7 +665,7 @@ namespace SpreadsheetEngine
             }
 
             // After adding the current changes, make it to false so no other changes will be added by doing redo or undo
-            this.undoAdded = false;
+            this.undoRedoManager.UndoAdded = false;
             this.CellPropertyChanged?.Invoke(cell, e);
         }
 

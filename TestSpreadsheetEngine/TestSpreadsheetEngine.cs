@@ -554,5 +554,73 @@ namespace TestSpreadsheetEngine
 
             Assert.That(cell1?.BGColor, Is.EqualTo(0xFFFFFFFF));
         }
+
+        /// <summary>
+        /// Testing normal case for saving and loading by simply saving information and loading to a new spreadsheet.
+        /// </summary>
+        [Test]
+        public void TestSaveLoadspreadsheet()
+        {
+            Spreadsheet original = new Spreadsheet(50, 26);
+
+            Cell? a1 = original.GetCell(0, 0);
+            Cell? b2 = original.GetCell(1, 1);
+
+            a1?.Text = "Hello";
+            b2?.Text = "=A1";
+
+            using MemoryStream stream = new MemoryStream();
+            original?.SaveFile(stream);
+
+            Spreadsheet? loadedSheet = new Spreadsheet(50, 26);
+            loadedSheet?.LoadFile(stream);
+
+            Cell? loadedA1 = loadedSheet?.GetCell(0, 0);
+
+            Assert.That(loadedA1?.Text, Is.EqualTo("Hello"));
+        }
+
+        /// <summary>
+        /// Testing boundary case for saving and loading to a changed spreadsheet and see if it overwrite.
+        /// </summary>
+        [Test]
+        public void TestSaveLoadChangedspreadsheet()
+        {
+            Spreadsheet original = new Spreadsheet(50, 26);
+
+            Cell? a1 = original.GetCell(0, 0);
+            Cell? b2 = original.GetCell(1, 1);
+
+            a1?.Text = "Hello";
+            b2?.Text = "=A1";
+
+            using MemoryStream stream = new MemoryStream();
+            original.SaveFile(stream);
+
+            Spreadsheet loadedSheet = new Spreadsheet(50, 26);
+
+            Cell? loadedA1 = loadedSheet.GetCell(0, 0);
+            loadedA1?.Text = "Changed?";
+            loadedSheet?.LoadFile(stream);
+
+            Assert.That(loadedA1?.Text, Is.EqualTo("Hello"));
+        }
+
+        /// <summary>
+        /// Testing Edge Case for testing when Saving empty spreadsheet and chack if it loads coreectly.
+        /// </summary>
+        [Test]
+        public void TestSaveLoadNoChangedspreadsheet()
+        {
+            Spreadsheet original = new Spreadsheet(50, 26);
+            using MemoryStream stream = new MemoryStream();
+            original.SaveFile(stream);
+            Spreadsheet loadedSheet = new Spreadsheet(50, 26);
+
+            Cell? loadedA1 = loadedSheet?.GetCell(0, 0);
+            loadedSheet?.LoadFile(stream);
+
+            Assert.That(loadedA1?.Text, Is.EqualTo(string.Empty));
+        }
     }
 }
