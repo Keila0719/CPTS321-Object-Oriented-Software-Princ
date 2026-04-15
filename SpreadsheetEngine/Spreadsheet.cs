@@ -477,7 +477,28 @@ namespace SpreadsheetEngine
                         if (referenceCell != null && referenceCell.Text.Substring(0, 1).Equals("="))
                         {
                             // Evaluate the expression and set the new value back to its cell
-                            string? newValue = this.EvaluateCell(referenceCell);
+                            string? newValue = string.Empty;
+
+                            try
+                            {
+                                newValue = this.EvaluateCell(referenceCell);
+                            }
+                            catch (CircularReferenceException)
+                            {
+                                newValue = "#Circular Reference!";
+                            }
+                            catch (InvalidCellReferenceException)
+                            {
+                                newValue = "#REF!";
+                            }
+                            catch (InvalidTypeException)
+                            {
+                                newValue = "#VALUE!";
+                            }
+                            catch (InvalidExpressionException)
+                            {
+                                newValue = "#NAME?";
+                            }
 
                             if (newValue != null)
                             {
