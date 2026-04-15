@@ -143,6 +143,14 @@ namespace Spreadsheet_Keila_Holcombe
                 this.dataGridView1.Rows[row].Cells[column].Style.BackColor = color;
             }
 
+            this.UpdateUndoRedoButtons();
+        }
+
+        /// <summary>
+        /// Updates the undo and redo button on the spreadsheet.
+        /// </summary>
+        private void UpdateUndoRedoButtons()
+        {
             // Update the button of each redo and undo
             this.undoToolStripMenuItem.Text = this.spreadsheet.GetUndoText();
             this.redoCellTextChangeToolStripMenuItem.Text = this.spreadsheet.GetRedoText();
@@ -340,6 +348,7 @@ namespace Spreadsheet_Keila_Holcombe
 
                     // Execute the changecolor action
                     this.spreadsheet?.ChangeColor(currentCells, currentColor);
+                    this.UpdateUndoRedoButtons();
                 }
             }
         }
@@ -363,6 +372,8 @@ namespace Spreadsheet_Keila_Holcombe
                     this.spreadsheet.LoadFile(file);
                 }
             }
+
+            this.UpdateUndoRedoButtons();
         }
 
         /// <summary>
