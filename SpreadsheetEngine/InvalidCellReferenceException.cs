@@ -6,6 +6,7 @@ namespace SpreadsheetEngine
 {
     /// <summary>
     /// This exception is thrown when there is a invalid reference in the cell.
+    /// Referenced class powerpoint.
     /// </summary>
     public class InvalidCellReferenceException : Exception
     {

@@ -6,6 +6,7 @@ namespace SpreadsheetEngine
 {
     /// <summary>
     /// The exception that is thrown when there is a invalid type.
+    /// Referenced class powerpoint.
     /// </summary>
     public class InvalidTypeException : Exception
     {
