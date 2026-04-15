@@ -617,10 +617,10 @@ namespace TestSpreadsheetEngine
             original.SaveFile(stream);
             Spreadsheet loadedSheet = new Spreadsheet(50, 26);
 
-            Cell loadedA1 = loadedSheet.GetCell(0, 0);
-            loadedSheet.LoadFile(stream);
+            Cell? loadedA1 = loadedSheet?.GetCell(0, 0);
+            loadedSheet?.LoadFile(stream);
 
-            Assert.That(loadedA1.Text, Is.EqualTo(string.Empty));
+            Assert.That(loadedA1?.Text, Is.EqualTo(string.Empty));
         }
     }
 }

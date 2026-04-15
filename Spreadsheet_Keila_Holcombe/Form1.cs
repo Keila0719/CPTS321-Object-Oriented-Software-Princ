@@ -347,11 +347,11 @@ namespace Spreadsheet_Keila_Holcombe
         /// <summary>
         /// Loads the chosen xml file and apply to the current spreadsheet.
         /// Referenced the following on how to do the load:
-        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0.
         /// </summary>
         /// <param name="sender"> Object of the button.</param>
         /// <param name="e"> Event data of the button.</param>
-        private void loadFileToolStripMenuItem_Click(object sender, EventArgs e)
+        private void LoadFileToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.InitialDirectory = AppContext.BaseDirectory;
@@ -372,7 +372,7 @@ namespace Spreadsheet_Keila_Holcombe
         /// </summary>
         /// <param name="sender"> Object of the button.</param>
         /// <param name="e"> Event data of the button. </param>
-        private void saveFileToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveFileToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SaveFileDialog saveFileDialog1 = new SaveFileDialog();
             saveFileDialog1.Filter = "Xml Files | *.xml";

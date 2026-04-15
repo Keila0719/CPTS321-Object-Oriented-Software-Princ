@@ -129,14 +129,14 @@
             loadFileToolStripMenuItem.Name = "loadFileToolStripMenuItem";
             loadFileToolStripMenuItem.Size = new Size(224, 26);
             loadFileToolStripMenuItem.Text = "Load File";
-            loadFileToolStripMenuItem.Click += loadFileToolStripMenuItem_Click;
+            loadFileToolStripMenuItem.Click += LoadFileToolStripMenuItem_Click;
             // 
             // saveFileToolStripMenuItem
             // 
             saveFileToolStripMenuItem.Name = "saveFileToolStripMenuItem";
             saveFileToolStripMenuItem.Size = new Size(224, 26);
             saveFileToolStripMenuItem.Text = "Save File";
-            saveFileToolStripMenuItem.Click += saveFileToolStripMenuItem_Click;
+            saveFileToolStripMenuItem.Click += SaveFileToolStripMenuItem_Click;
             // 
             // Form1
             // 

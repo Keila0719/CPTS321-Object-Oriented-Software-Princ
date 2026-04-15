@@ -192,7 +192,7 @@ namespace SpreadsheetEngine
             // If this is not an undo action, add the current changes to undo stack.
             if (!this.undoRedoManager.UndoAdded)
             {
-                ColorCommand newColor = new(currentCells, previousColor, currentColor);
+                ColorCommand newColor = new (currentCells, previousColor, currentColor);
                 this.AddUndo(newColor);
             }
         }
@@ -249,42 +249,60 @@ namespace SpreadsheetEngine
             this.undoRedoManager.ExecuteUndo();
         }
 
+        /// <summary>
+        /// Clear the text and BGColor of all cells in the spreadsheet.
+        /// </summary>
         public void ClearCells()
         {
             for (int row = 0; row < this.RowCount; row++)
             {
                 for (int col = 0; col < this.ColumnCount; col++)
                 {
-                    Cell? currentCell = GetCell(row, col);
-                    currentCell.Text = string.Empty;
-                    currentCell.BGColor = 0xFFFFFFFF;
+                    Cell? currentCell = this.GetCell(row, col);
+                    currentCell?.Text = string.Empty;
+                    currentCell?.BGColor = 0xFFFFFFFF;
                 }
             }
         }
 
         /// <summary>
+        /// It will accept the file stream and open the xml file.
+        /// Referenced the following to learn about how to load xml files:
         /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader?view=net-10.0&redirectedfrom=MSDN.
-        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader.getattribute?view=net-10.0
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlreader.getattribute?view=net-10.0.
         /// </summary>
-        public async Task LoadFile(Stream stream)
+        /// <param name="stream"> The file stream of the xml file.</param>
+        public void LoadFile(Stream stream)
         {
             XmlReaderSettings settings = new XmlReaderSettings();
             stream.Position = 0;
             this.ClearCells();
 
-            using (XmlReader reader = XmlReader.Create(stream, settings))
+            using (XmlReader? reader = XmlReader.Create(stream, settings))
             {
-                while (reader.Read())
+                while (reader?.Read() == true)
                 {
                     if (reader.Name == "cell")
                     {
-                        string cellName = reader.GetAttribute("name");
-                        Cell? currentCell = GetCell(cellName);
-                        if (Convert.ToUInt32(reader.GetAttribute("bgcolor")) != 0)
+                        string? cellName = string.Empty;
+                        cellName = reader?.GetAttribute("name");
+                        if (cellName != null)
                         {
-                            currentCell.BGColor = Convert.ToUInt32(reader.GetAttribute("bgcolor"));
+                            Cell? currentCell = this.GetCell(cellName);
+
+                            if (Convert.ToUInt32(reader?.GetAttribute("bgcolor")) != 0)
+                            {
+                                currentCell?.BGColor = Convert.ToUInt32(reader?.GetAttribute("bgcolor"));
+                            }
+
+                            string? text = string.Empty;
+                            if (reader?.GetAttribute("text") != null)
+                            {
+                                text = reader?.GetAttribute("text");
+                            }
+
+                            currentCell?.Text = text ?? string.Empty;
                         }
-                        currentCell.Text = reader.GetAttribute("text");
                     }
                 }
             }
@@ -294,10 +312,12 @@ namespace SpreadsheetEngine
         }
 
         /// <summary>
+        /// It will accept the stream that it will be saved to and store saved information to that stream
+        /// Referenced the following to learn about how to save as a xml file:
         /// https://stackoverflow.com/questions/16435735/xmlwriter-writestartelement-with-a-tag-name-and-string-to-indicate-tag-name
-        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlwriter.writeattributestring?view=net-10.0
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmlwriter.writeattributestring?view=net-10.0.
         /// </summary>
-        /// <param name="stream"></param>
+        /// <param name="stream">The file that is going to stored.</param>
         public void SaveFile(Stream stream)
         {
             XmlWriterSettings settings = new XmlWriterSettings();
@@ -312,10 +332,10 @@ namespace SpreadsheetEngine
                 {
                     for (int col = 0; col < this.ColumnCount; col++)
                     {
-                        Cell cell = GetCell(row, col);
+                        Cell? cell = this.GetCell(row, col);
 
                         // If both information is modified
-                        if (!string.IsNullOrEmpty(cell.Text) && cell.BGColor != 0xFFFFFFFF)
+                        if (!string.IsNullOrEmpty(cell?.Text) && cell.BGColor != 0xFFFFFFFF)
                         {
                             writer.WriteStartElement("cell");
                             writer.WriteAttributeString("name", this.GetCellName(row, col));
@@ -323,20 +343,22 @@ namespace SpreadsheetEngine
                             writer.WriteAttributeString("text", cell.Text);
                             writer.WriteEndElement();
                         }
+
                         // If only the string is modified
-                        else if (!string.IsNullOrEmpty(cell.Text))
+                        else if (!string.IsNullOrEmpty(cell?.Text))
                         {
                             writer.WriteStartElement("cell");
                             writer.WriteAttributeString("name", this.GetCellName(row, col));
                             writer.WriteAttributeString("text", cell.Text);
                             writer.WriteEndElement();
                         }
+
                         // If only the BGColor is modified
-                        else if (cell.BGColor != 0xFFFFFFFF)
+                        else if (cell?.BGColor != 0xFFFFFFFF)
                         {
                             writer.WriteStartElement("cell");
                             writer.WriteAttributeString("name", this.GetCellName(row, col));
-                            writer.WriteAttributeString("bgcolor", cell.BGColor.ToString());
+                            writer.WriteAttributeString("bgcolor", cell?.BGColor.ToString());
                             writer.WriteEndElement();
                         }
                     }
@@ -610,7 +632,7 @@ namespace SpreadsheetEngine
                 if (!this.undoRedoManager.UndoAdded)
                 {
                     // Add the current change to the undo stack
-                    TextCommand newText = new(cell, cell.Text);
+                    TextCommand newText = new (cell, cell.Text);
                     this.AddUndo(newText);
                 }
 
