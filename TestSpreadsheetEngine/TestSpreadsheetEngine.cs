@@ -635,5 +635,18 @@ namespace TestSpreadsheetEngine
 
             Assert.That(cell1?.Value, Is.EqualTo("#Self Reference!"));
         }
-    }
+
+		/// <summary>
+		/// Testing edge case of evaluate where it checks for Self Reference.
+		/// </summary>
+		[Test]
+		public void TestSelfReferenceExpression()
+		{
+			Spreadsheet spreadsheet = new Spreadsheet(50, 26);
+			Cell? cell1 = spreadsheet.GetCell(0, 0);
+			cell1!.Text = "=101+(322*B2/A1)";
+
+			Assert.That(cell1?.Value, Is.EqualTo("#Self Reference!"));
+		}
+	}
 }

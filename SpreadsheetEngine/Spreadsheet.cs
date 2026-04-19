@@ -554,6 +554,18 @@ namespace SpreadsheetEngine
             // Get the list of Cell that this tree is referencing
             List<string> referenceList = expressionTree.GetVariableNames();
 
+            foreach (string reference in referenceList)
+            {
+                if (this.GetCell(reference) != null)
+                {
+                    if (this.GetCellName(this.GetCell(reference).RowIndex, this.GetCell(reference).ColumnIndex) == currentCellName)
+                    {
+                        throw new SelfReferenceException("Exception: Self Reference");
+                    }
+
+                }
+            }
+
             // For each cell that this tree is referencing, get the value and set that variable
             for (int i = 0; i < referenceList.Count; i++)
             {
@@ -576,19 +588,16 @@ namespace SpreadsheetEngine
                     throw new InvalidCellReferenceException("Exception: Invalid Reference");
                 }
 
-				if (GetCellName(currentCell.RowIndex, currentCell.ColumnIndex) == currentCellName)
-				{
-					throw new SelfReferenceException("Exception: Self Reference");
-				}
 
-				this.UpdateReference(referenceList[i], currentCellName);
-
-				if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
+                if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
                 {
                     // This means there was a circular references.
                     // return "#Circular Reference!";
                     throw new CircularReferenceException("Exception: Circular Reference");
                 }
+
+
+                this.UpdateReference(referenceList[i], currentCellName);
 
                 // Check if the string currentValue is able to convert to a numerical value
                 if (!double.TryParse(currentValue, out double doubleValue))
