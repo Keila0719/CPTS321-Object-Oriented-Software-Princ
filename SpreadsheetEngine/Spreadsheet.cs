@@ -192,7 +192,7 @@ namespace SpreadsheetEngine
             // If this is not an undo action, add the current changes to undo stack.
             if (!this.undoRedoManager.UndoAdded)
             {
-                ColorCommand newColor = new(currentCells, previousColor, currentColor);
+                ColorCommand newColor = new (currentCells, previousColor, currentColor);
                 this.AddUndo(newColor);
             }
         }
@@ -556,13 +556,14 @@ namespace SpreadsheetEngine
 
             foreach (string reference in referenceList)
             {
-                if (this.GetCell(reference) != null)
+                Cell? currentCell = this.GetCell(reference);
+
+                if (currentCell != null)
                 {
-                    if (this.GetCellName(this.GetCell(reference).RowIndex, this.GetCell(reference).ColumnIndex) == currentCellName)
+                    if (this.GetCellName(currentCell.RowIndex, currentCell.ColumnIndex) == currentCellName)
                     {
                         throw new SelfReferenceException("Exception: Self Reference");
                     }
-
                 }
             }
 
@@ -588,14 +589,12 @@ namespace SpreadsheetEngine
                     throw new InvalidCellReferenceException("Exception: Invalid Reference");
                 }
 
-
                 if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
                 {
                     // This means there was a circular references.
                     // return "#Circular Reference!";
                     throw new CircularReferenceException("Exception: Circular Reference");
                 }
-
 
                 this.UpdateReference(referenceList[i], currentCellName);
 
@@ -675,7 +674,7 @@ namespace SpreadsheetEngine
                 if (!this.undoRedoManager.UndoAdded)
                 {
                     // Add the current change to the undo stack
-                    TextCommand newText = new(cell, cell.Text);
+                    TextCommand newText = new (cell, cell.Text);
                     this.AddUndo(newText);
                 }
 

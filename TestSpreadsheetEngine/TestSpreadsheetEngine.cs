@@ -652,7 +652,7 @@ namespace TestSpreadsheetEngine
         /// <summary>
         /// Testing edge case to check if the current cell won't change if referencing cell is self referencing.
         /// </summary>
-		[Test]
+        [Test]
         public void TestSelfReferenceDontChange()
         {
             Spreadsheet spreadsheet = new Spreadsheet(50, 26);
