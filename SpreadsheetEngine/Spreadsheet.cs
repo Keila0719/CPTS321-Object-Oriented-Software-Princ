@@ -690,7 +690,7 @@ namespace SpreadsheetEngine
             }
             else if (e.PropertyName == "Value")
             {
-                if (cell.Value != "#Circular Reference!" && cell.Value != "#Self Reference")
+                if (cell.Value != "#Circular Reference!" && cell.Value != "#Self Reference!")
                 {
                     // Re-calculate the cells that was referencing the current cell
                     this.UpdateReferenceCellValue(this.GetCellName(cell.RowIndex, cell.ColumnIndex));
