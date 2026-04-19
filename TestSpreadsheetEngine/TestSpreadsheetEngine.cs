@@ -633,7 +633,7 @@ namespace TestSpreadsheetEngine
             Cell? cell1 = spreadsheet.GetCell(0, 0);
             cell1!.Text = "=A1";
 
-            Assert.That(cell1?.Text, Is.EqualTo("#SelfReference!"));
+            Assert.That(cell1?.Value, Is.EqualTo("#Self Reference!"));
         }
     }
 }

@@ -192,7 +192,7 @@ namespace SpreadsheetEngine
             // If this is not an undo action, add the current changes to undo stack.
             if (!this.undoRedoManager.UndoAdded)
             {
-                ColorCommand newColor = new (currentCells, previousColor, currentColor);
+                ColorCommand newColor = new(currentCells, previousColor, currentColor);
                 this.AddUndo(newColor);
             }
         }
@@ -495,6 +495,10 @@ namespace SpreadsheetEngine
                             {
                                 newValue = "#VALUE!";
                             }
+                            catch (SelfReferenceException)
+                            {
+                                newValue = "#Self Reference!";
+                            }
                             catch (InvalidExpressionException)
                             {
                                 newValue = "#NAME?";
@@ -572,9 +576,14 @@ namespace SpreadsheetEngine
                     throw new InvalidCellReferenceException("Exception: Invalid Reference");
                 }
 
-                this.UpdateReference(referenceList[i], currentCellName);
+				if (GetCellName(currentCell.RowIndex, currentCell.ColumnIndex) == currentCellName)
+				{
+					throw new SelfReferenceException("Exception: Self Reference");
+				}
 
-                if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
+				this.UpdateReference(referenceList[i], currentCellName);
+
+				if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
                 {
                     // This means there was a circular references.
                     // return "#Circular Reference!";
@@ -644,6 +653,10 @@ namespace SpreadsheetEngine
                 {
                     newValue = "#VALUE!";
                 }
+                catch (SelfReferenceException)
+                {
+                    newValue = "#Self Reference!";
+                }
                 catch (InvalidExpressionException)
                 {
                     newValue = "#NAME?";
@@ -653,7 +666,7 @@ namespace SpreadsheetEngine
                 if (!this.undoRedoManager.UndoAdded)
                 {
                     // Add the current change to the undo stack
-                    TextCommand newText = new (cell, cell.Text);
+                    TextCommand newText = new(cell, cell.Text);
                     this.AddUndo(newText);
                 }
 
@@ -668,7 +681,7 @@ namespace SpreadsheetEngine
             }
             else if (e.PropertyName == "Value")
             {
-                if (cell.Value != "#Circular Reference!")
+                if (cell.Value != "#Circular Reference!" && cell.Value != "#Self Reference")
                 {
                     // Re-calculate the cells that was referencing the current cell
                     this.UpdateReferenceCellValue(this.GetCellName(cell.RowIndex, cell.ColumnIndex));
