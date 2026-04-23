@@ -515,6 +515,60 @@ namespace SpreadsheetEngine
             }
         }
 
+        private bool CheckWithinRange(string cellName)
+        {
+            // Check if the string is empty or not. If empty, return null.
+            if (cellName == string.Empty)
+            {
+                return false;
+            }
+
+            int index = 0;
+
+            // Count how many letters are in the cell name
+            while (index < cellName.Length && char.IsLetter(cellName[index]))
+            {
+                index++;
+            }
+
+            // Parsing the string seprate the column and row
+            string columnPart = cellName.Substring(0, index);
+            string rowPart = cellName.Substring(index);
+
+            // Try to convert the string row to int row
+            if (!int.TryParse(rowPart, out int rowIndex))
+            {
+                return false;
+            }
+
+            // Since the spreadsheet starts by 1 but array starts from 0, decrease the row index by 1
+            rowIndex -= 1;
+
+            int columnIndex = 0;
+
+            // Since we have a string of column, change it to ASCII number for each letter and subtract it by 'A' to get the columnIndex
+            for (int i = 0; i < columnPart.Length; i++)
+            {
+                columnIndex *= 26;
+                columnIndex += columnPart[i] - 'A' + 1;
+            }
+
+            // Same reason as rowIndex, decrease by 1 to set it the first to be 0.
+            columnIndex -= 1;
+
+            // Check if the current cell is within the boundrary.
+            if (columnIndex >= 0 && columnIndex < this.ColumnCount)
+            {
+                if (rowIndex >= 0 && rowIndex < this.RowCount)
+                {
+                    return true;
+                }
+            }
+
+            // If they are not in bounds, return false
+            return false;
+        }
+
         /// <summary>
         /// Evaluate the current cell by using expressionTree class to help evaluate the expression. Checks if it's actually an expression by checking
         /// for = and replace the value with error case when it's doing some invalid things.
@@ -584,9 +638,8 @@ namespace SpreadsheetEngine
                 // Check if the referencing cell is a invalid reference or not
                 if (currentCell == null)
                 {
-                    // This will mean that cell doesn't exist in the spreadsheet, invalid reference
-                    // return "#REF!";
-                    throw new InvalidCellReferenceException("Exception: Invalid Reference");
+                        // return "#REF!";
+                        throw new InvalidCellReferenceException("Exception: Invalid Reference");
                 }
 
                 if (this.CheckCircularReference(currentCellName, referenceList[i], new HashSet<string>()))
@@ -601,9 +654,18 @@ namespace SpreadsheetEngine
                 // Check if the string currentValue is able to convert to a numerical value
                 if (!double.TryParse(currentValue, out double doubleValue))
                 {
-                    // This will mean wrong data type
-                    // return "#VALUE!";
-                    throw new InvalidTypeException("Exception: Invalid Type");
+                    // Check if it's a non-existing cell reference
+                    if (this.CheckWithinRange(currentCellName))
+                    {
+                        // We will need to treate the cell with no values or non numerical as 0.
+                        expressionTree.SetVariable(referenceList[i], 0);
+                    }
+                    else
+                    {
+                        // This will mean wrong data type
+                        // return "#VALUE!";
+                        throw new InvalidTypeException("Exception: Invalid Type");
+                    }
                 }
 
                 // Set that reference name and value as variable
