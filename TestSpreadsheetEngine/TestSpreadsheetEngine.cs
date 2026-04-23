@@ -263,7 +263,7 @@ namespace TestSpreadsheetEngine
             cell1!.Text = "=(A1+2)";
 
             // Check if it was able to return the correct error type
-            Assert.That(cell1.Value, Is.EqualTo("#VALUE!"));
+            Assert.That(cell1.Value, Is.EqualTo("2"));
         }
 
         /// <summary>

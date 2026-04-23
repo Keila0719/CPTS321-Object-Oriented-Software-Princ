@@ -515,6 +515,11 @@ namespace SpreadsheetEngine
             }
         }
 
+        /// <summary>
+        /// Check if the current cell name is withing the spreadsheet grid.
+        /// </summary>
+        /// <param name="cellName"> The current CellName it's checking.</param>
+        /// <returns> True if the cell is within the range, otherwise false.</returns>
         private bool CheckWithinRange(string cellName)
         {
             // Check if the string is empty or not. If empty, return null.
